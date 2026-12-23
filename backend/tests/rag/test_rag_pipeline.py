@@ -189,6 +189,10 @@ class CitationTests(unittest.TestCase):
         self.assertEqual(cited, [1, 2])
         self.assertEqual(invalid, [7])
 
+    def test_gpt_oss_citation_style_is_converted_and_checked(self):
+        clean, cited, invalid = grounding.verify_citations("A holds\u30101\u2020L23-L30\u3011\u30103\u3011, B\u30109\u2020source\u3011.", 3)
+        self.assertEqual((clean, cited, invalid), ("A holds[1][3], B.", [1, 3], [9]))
+
     def test_ranges_and_lists_expand(self):
         _clean, cited, invalid = grounding.verify_citations("See [1-3] and [2, 4].", 4)
         self.assertEqual(cited, [1, 2, 3, 4])

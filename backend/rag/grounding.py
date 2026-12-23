@@ -76,6 +76,7 @@ def user_message(question: str, blocks: list) -> str:
 # Citation verification
 # --------------------------------------------------------------------------------------
 _CODE_SPLIT = re.compile(r"(```.*?```|`[^`\n]*`)", re.S)
+_GPT_OSS_CITE = re.compile(r"\u3010(\d{1,3})(?:\u2020[^\u3011\n]{0,80})?\u3011")     # GPT-OSS models write \u30101\u2020L23-L30\u3011 for [1]
 _CITE = re.compile(r"\[(\d{1,3}(?:\s*(?:,|;|-|–|—)\s*\d{1,3})*)\](?!\()")
 
 
@@ -110,7 +111,7 @@ def verify_citations(answer: str, n_blocks: int) -> tuple[str, list[int], list[i
 
     parts = _CODE_SPLIT.split(answer or "")
     for i in range(0, len(parts), 2):
-        parts[i] = _CITE.sub(fix, parts[i])
+        parts[i] = _CITE.sub(fix, _GPT_OSS_CITE.sub(r"[\1]", parts[i]))
     clean = "".join(parts)
     clean = re.sub(r"[ \t]+([.,;:!?])", r"\1", clean) if invalid else clean
     clean = re.sub(r"[ \t]{2,}", " ", clean) if invalid else clean
