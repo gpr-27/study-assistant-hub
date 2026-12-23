@@ -3,7 +3,11 @@
 A study companion that works from your own lecture PDFs. Upload your notes and chat with them, or turn them into
 quizzes, flashcards, mock exams, study plans and more. Answers about your notes cite the page they came from.
 
-Live app: <https://study-assistant-hub.vercel.app>
+[![CI](https://github.com/gpr-27/study-assistant-hub/actions/workflows/ci.yml/badge.svg)](https://github.com/gpr-27/study-assistant-hub/actions/workflows/ci.yml)
+
+**[Live app](https://study-assistant-hub.vercel.app)** (try it as a guest) · **[Evaluation results](https://study-assistant-hub.vercel.app/evals.html)** ·
+[Architecture](docs/ARCHITECTURE.md) · [How it was evaluated](docs/EVALUATION.md) · [Performance](docs/PERFORMANCE.md) ·
+[Security](docs/SECURITY.md) · [Deployment](docs/DEPLOYMENT.md)
 
 ## What it does
 
