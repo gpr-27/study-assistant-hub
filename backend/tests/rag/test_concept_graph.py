@@ -234,8 +234,10 @@ class FusionTests(unittest.TestCase):
         q = "deadlock"
         qv = _embed_text(q)
         base = [i for i, _s, _m in self.idx.rank(q, qv, 12, "hybrid")]
+        with mock.patch.object(self.idx, "_graph_ranked", return_value=[(base[-1], 1.0)]):    # fixed input: real ties differ by platform
+            boosted = [i for i, _s, _m in self.idx.rank(q, qv, 12, "hybrid+graph")]
+        self.assertLess(boosted.index(base[-1]), len(base) - 1)
         fused = [i for i, _s, _m in self.idx.rank(q, qv, 12, "hybrid+graph")]
-        self.assertNotEqual(base, fused)
         gr = {i for i, _ in self.idx.graph().rank_chunks(q, 30)}
         self.assertTrue(set(fused) & gr)
         self.assertEqual({m for _i, _s, m in self.idx.rank(q, qv, 5, "hybrid+graph")}, {"hybrid"})
