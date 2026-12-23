@@ -1,6 +1,6 @@
 # 0002: Exact in-memory search instead of FAISS or a vector database
 
-Status: accepted, 2026-12-23. Benchmark: `scripts/bench_vector_search.py`, results in `evals/results/vector_search.json`.
+Status: accepted, 2026-12-23. Benchmark: `backend/scripts/bench_vector_search.py`, results in `evals/results/vector_search.json`.
 
 ## Context
 

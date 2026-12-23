@@ -34,7 +34,7 @@ with canned replies and all other network access blocked. No real model was call
 
 ## Decision
 
-1. **Add Ragas as an optional tool for the faithfulness cross-check only**, pinned in `requirements-eval.txt`. It uses
+1. **Add Ragas as an optional tool for the faithfulness cross-check only**, pinned in the header of `evals/ragas_check.py`. It uses
    the same rule as our judge and lists the claims it rejects. Its calls go through our own `llm_chain`, so there is no
    second key setup and no hidden retry.
 2. **Use scikit-learn to check the arithmetic.** On 300 random cases our weighted kappa and micro precision, recall and
@@ -55,8 +55,7 @@ with canned replies and all other network access blocked. No real model was call
   spots. Human labels are still the stronger check.
 - Ragas has no "disclosed" label. It counts openly general knowledge as unsupported, so it will score those answers
   lower than our judge. Compare the rejected claims, not only the averages.
-- Ragas had no stable release between 2026-01-13 and 2026-11-14. If it stalls or breaks, delete the adapter and
-  `requirements-eval.txt`; nothing else depends on them.
+- Ragas had no stable release between 2026-01-13 and 2026-11-14. If it stalls or breaks, delete `evals/ragas_check.py`; nothing else depends on them.
 
 ## Sources
 

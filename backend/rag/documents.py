@@ -182,8 +182,8 @@ def _safe_component(value: str, *, kind: str) -> str:
 
 
 # ---- user-subject namespacing ----
-# Uploaded subjects are stored as  documents/user__{owner}__{subject}/
-# Bundled subjects have NO prefix:  documents/Mathematics/
+# Uploaded subjects are stored as  data/documents/user__{owner}__{subject}/
+# Bundled subjects have NO prefix:  data/documents/Mathematics/
 # Clerk user ids look like user_abc123 (single underscores only), so the double-
 # underscore separator is unambiguous and safe in a directory name.
 _USER_PREFIX = "user__"
@@ -661,7 +661,7 @@ def save_pdf(subject: str, filename: str, data: bytes, owner: str | None = None)
     """Save uploaded PDF bytes and return the stored filename.
 
     When owner is provided the PDF is saved under the user-namespaced subject
-    directory (``documents/user__{owner}__{subject}/``).
+    directory (``data/documents/user__{owner}__{subject}/``).
     Raises DocumentError for empty or non-PDF content.
     """
     if not data:

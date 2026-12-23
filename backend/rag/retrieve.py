@@ -13,7 +13,7 @@ Flow (``gather_lists`` -> ``build``):
         ─▶ ``Retrieval`` (blocks in relevance order + confidence)
 
 A "searcher" wraps whatever the caller holds: a ``vector_store.Retriever`` (direct index access →
-scored pool, chunk neighbours), or any object with ``invoke(query)`` (tests/fakes → plain top-k, no
+scored pool, chunk neighbours), or any object with ``invoke(query)`` (backend/tests/fakes → plain top-k, no
 neighbours). Several searchers = cross-subject search, fused by RRF; each candidate remembers its
 searcher so owner isolation is simply "only searchers built for this owner are ever passed in".
 """

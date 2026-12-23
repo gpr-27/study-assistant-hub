@@ -5,7 +5,7 @@
     python -m evals.run --live --suite judge         # real models; spends tokens on the keys in .env
     python -m evals.run --live --limit 8 --json out.json
     python -m evals.run --live --suite rag --answers out.json   # judge saved answers again, regenerate only failed ones
-    python -m evals.run --fake                       # live code path against scripts/fake_providers.py (plumbing only)
+    python -m evals.run --fake                       # live code path against backend/scripts/fake_providers.py (plumbing only)
 
 Suites
   retrieval  hit@k, MRR, recall@k on the bundled subjects (cached query vectors)          offline

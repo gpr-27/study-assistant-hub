@@ -42,17 +42,16 @@ PDFs need a text layer. Scanned PDFs contain no readable text.
 
 ## Quick start
 
-You need Python 3.12 and a Gemini API key, which is used for embeddings. That key alone can also run the chat models.
+You need [uv](https://docs.astral.sh/uv/) and a Gemini API key, which is used for embeddings. That key alone can also run the chat models.
 Add an Anthropic or Groq key if you want to generate from PDFs you upload: by default, uploaded content is not sent to
 the Gemini chat models.
 
 ```bash
 git clone https://github.com/gpr-27/study-assistant-hub.git
 cd study-assistant-hub
-python3.12 -m venv .venv
-.venv/bin/pip install -r requirements-dev.txt
+uv sync                       # Python 3.12 and the exact locked packages, in .venv
 cp .env.example .env          # then set GEMINI_API_KEY (and any other keys)
-.venv/bin/python run.py       # http://127.0.0.1:8000
+uv run run.py                 # http://127.0.0.1:8000
 ```
 
 Two sample subjects, Mathematics and Operating System, are included with ready-made search indexes. Without MongoDB and
@@ -101,35 +100,35 @@ common ones with comments. At startup `run.py` checks the configuration and prin
 ## Project structure
 
 ```
-api/index.py        Vercel entry point (imports the FastAPI app)
-backend/
-  main.py           app setup, middleware, error handling, health and cron routes
-  core/             configuration, auth, schemas, limits, privacy rules
-  llm/              LLM provider chain, spend guards, embeddings
-  rag/              documents, search index, retrieval, grounding, chat pipeline
-  storage/          MongoDB persistence and caches
-  routers/          one file per API area
-  services/         the logic behind each tool
-frontend/           single-page app (index.html and assets/), evaluation page
-documents/          bundled sample PDFs
-data/index/         prebuilt search indexes for the samples
-evals/              evaluation runner, LLM judge, metrics, datasets, results
-scripts/            build, indexing and load-test scripts
-docs/               architecture, deployment, evaluation, performance, security, decisions
-tests/              pytest suite, in folders that mirror the backend
-run.py              local development server
+backend/      the API and everything it runs on
+  core/         configuration, login, limits, privacy, tracing
+  llm/          model fallback chain, embeddings, spending guards
+  rag/          PDF reading, search index, retrieval, grounded answers
+  routers/      one file per API area
+  services/     the logic behind each tool
+  storage/      MongoDB and caches
+  scripts/      build, indexing, load tests, benchmarks
+  tests/        test suite, in folders that mirror the above
+frontend/     the web app and the evaluation page
+evals/        evaluation: datasets, judge, metrics, saved results
+data/         sample PDFs and their search indexes
+docs/         architecture, deployment, evaluation, performance, security, decisions
+api/          one-file entry point that Vercel requires
 ```
+
+At the top level: `run.py` starts the app locally, `pyproject.toml` and `uv.lock` hold the dependencies and tool settings, and `vercel.json`
+configures the deployment.
 
 ## Tests
 
 ```bash
-.venv/bin/python -m pytest -q
+uv run pytest -q
 ```
 
 The LLM is mocked, so the tests need no API keys. Every push runs, in GitHub Actions: lint and security rules (Ruff), a scan of the
 pinned dependencies for known vulnerabilities, all tests, the evaluation gate, and a build of the Docker image.
 
-Dependencies are edited in `requirements.in` and pinned in `requirements.txt`; the first lines of `requirements.in` have the command.
+Dependencies and tool settings are in `pyproject.toml`; `uv.lock` pins every version.
 
 ## Deployment
 
@@ -140,7 +139,7 @@ The app runs on Vercel: static files from the CDN and `/api/*` from one Python f
 To run it anywhere else, use the container:
 
 ```bash
-docker build -t study-assistant . && docker run --env-file .env -p 8000:8000 study-assistant
+docker build -f backend/Dockerfile -t study-assistant . && docker run --env-file .env -p 8000:8000 study-assistant
 ```
 
 ## Author

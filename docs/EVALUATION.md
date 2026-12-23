@@ -13,8 +13,8 @@ generated from `evals/results/`: `frontend/evals.html`.
 | `python -m evals.benchmark --split held_out --repeat 2` | Gemini key for embeddings, Claude Code | benchmark answers, judged; each repeat is saved, and a stopped run resumes |
 | `python -m evals.safety --label after` | Claude Code | red-team cases |
 | `python -m evals.generators` | Claude Code | quiz and flashcard quality |
-| `python -m evals.ragas_check <results file>` | `requirements-eval.txt` | second opinion on faithfulness |
-| `python scripts/bench_vector_search.py` | `faiss-cpu`, `chromadb` | NumPy against FAISS and Chroma ([decision](decisions/0002-vector-search.md)) |
+| `python -m evals.ragas_check <results file>` | `uv run --with ...`, see the file header | second opinion on faithfulness |
+| `python backend/scripts/bench_vector_search.py` | `faiss-cpu`, `chromadb` | NumPy against FAISS and Chroma ([decision](decisions/0002-vector-search.md)) |
 | `python -m evals.report` | nothing | rebuild the results page |
 
 By default Claude Haiku both writes the answers, through the app's real prompts and search, and judges them. It runs through the Claude
@@ -184,5 +184,7 @@ BM25 does not help while embeddings work. It stays because it is the fallback wh
   none of this is human agreement. The Hindi and Telugu questions need a native speaker.
 - Two subjects and small sets: 60 held-out questions cannot show differences of a few points.
 - The Haiku runs were repeated three times, but Haiku also judged them. The Gemini, model-comparison and red-team runs were done once.
+- Through the Claude Code CLI, Haiku took a few vague questions ("the stack") for coding questions when it had no notes. Without the six questions
+  affected, the gain over the model alone is 13 points instead of 14 (2 to 25).
 - The red-team prompt was tuned on the same cases it was scored on.
 - Not evaluated: mind map, planner, exam predictor and teach-back quality; retrieval on large or scanned uploads.

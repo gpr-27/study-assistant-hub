@@ -1,4 +1,4 @@
-# Files NOT uploaded to Vercel. Keep frontend/ and scripts/ (the build needs them); the Python
+# Files NOT uploaded to Vercel. Keep frontend/ and backend/scripts/ (the build needs them); the Python
 # function bundle is trimmed separately via vercel.json "functions.excludeFiles".
 .git
 .venv
@@ -15,8 +15,7 @@ __pycache__
 .screens
 node_modules
 dist
-notes
-tests
+backend/tests
 .github
 # Per-user private data never ships
-documents/user__*
+data/documents/user__*

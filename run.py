@@ -2,7 +2,7 @@
 
 Production runs on Vercel (static frontend + the serverless function api/index.py); this script
 is the dev entry point only. For a closer-to-production local run use `vercel dev` (see
-docs/DEPLOYMENT.md). Requires the dev dependencies:  pip install -r requirements-dev.txt
+docs/DEPLOYMENT.md). Install first:  uv sync
 
 Host, port, and auto-reload come entirely from configuration (backend.core.config,
 which reads .env) — nothing about the environment is hardcoded here. The server
@@ -24,7 +24,7 @@ def _reexec_in_venv_if_needed() -> None:
     ModuleNotFoundError (fastapi, uvicorn, …) and leaves nothing serving,
     which shows up in the browser as ERR_CONNECTION_REFUSED. (A dangling .venv symlink -- e.g.
     after the base Python was upgraded -- is skipped: recreate it with
-    `python3.12 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt`.)
+    `uv sync`.)
     """
     if not VENV_PYTHON.exists():
         return

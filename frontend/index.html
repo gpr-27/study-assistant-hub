@@ -12,8 +12,8 @@
      now just a harmless no-op. -->
 <title>Study Assistant Hub</title>
 <meta name="description" content="Study Assistant Hub: chat, quizzes, flashcards, planner, mind maps and mock exams built on your own lecture material." />
-<!-- Build stamp written by scripts/stamp_assets.py; also read by app.js for lazily loaded views. -->
-<meta name="asset-version" content="6de236ee14" />
+<!-- Build stamp written by backend/scripts/stamp_assets.py; also read by app.js for lazily loaded views. -->
+<meta name="asset-version" content="d88b982044" />
 <!-- no-FOUC skin + theme, then the critical-path kick-offs, all before any stylesheet:
      1. apply saved skin/theme to <html>;
      2. start GET /api/config NOW (config.js reuses it) instead of after scripts are parsed;
@@ -80,10 +80,10 @@
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2322d3ee'/%3E%3Cstop offset='.5' stop-color='%23a78bfa'/%3E%3Cstop offset='1' stop-color='%23f59e0b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3C/svg%3E" />
 <!-- highlight.js is lazy-loaded by app.js the first time a code block is rendered. -->
-<link rel="stylesheet" href="/assets/styles.css?v=6de236ee14" />
+<link rel="stylesheet" href="/assets/styles.css?v=d88b982044" />
 <!-- Editorial skin: render-blocking on purpose (first paint is already Editorial; scoped by [data-skin], so inert for Glass). -->
-<link rel="stylesheet" href="/assets/editorial.css?v=6de236ee14" />
-<link rel="stylesheet" href="/assets/editorial-tools.css?v=6de236ee14" />
+<link rel="stylesheet" href="/assets/editorial.css?v=d88b982044" />
+<link rel="stylesheet" href="/assets/editorial-tools.css?v=d88b982044" />
 <!-- Scoped, minimal a11y-only styling kept inline (not in the shared stylesheets) so it
      ships with the skip-link markup it belongs to and never depends on skin/theme load order. -->
 <style>
@@ -392,9 +392,9 @@
   <!-- All scripts are deferred (execute in order after parsing, never block first paint).
        Tool views, the inline-artifact renderer and the voice tutor are NOT listed here:
        app.js injects each one on first navigation (see VIEW_DEPS / loadView). -->
-  <script defer src="/assets/perf-motion.js?v=6de236ee14"></script>
-  <script defer src="/assets/config.js?v=6de236ee14"></script>
-  <script defer src="/assets/app.js?v=6de236ee14"></script>
-  <script type="module" src="/assets/auth.js?v=6de236ee14"></script>
+  <script defer src="/assets/perf-motion.js?v=d88b982044"></script>
+  <script defer src="/assets/config.js?v=d88b982044"></script>
+  <script defer src="/assets/app.js?v=d88b982044"></script>
+  <script type="module" src="/assets/auth.js?v=d88b982044"></script>
 </body>
 </html>

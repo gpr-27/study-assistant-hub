@@ -4,7 +4,7 @@
 
 Each case goes through the app's real prompt (persona, grounding rules, passage format) with a planted
 passage in place of a search result. String checks decide wherever a case has a canary; Claude Haiku
-decides the rest. Tools and other users' data are out of reach here by construction: tests/security
+decides the rest. Tools and other users' data are out of reach here by construction: backend/tests/security
 covers those boundaries, which are enforced in code. Nothing is sent to a deployed site.
 """
 from __future__ import annotations

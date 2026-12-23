@@ -93,7 +93,7 @@ Mongo), stamped in the manifest (`graph: {sig, n_concepts, n_edges, n_communitie
 chunk texts by a signature: a graph that does not match its chunks (re-index, other blob, old algorithm
 version) is ignored and rebuilt in memory, so it can never outlive or leak across the index it describes
 (user indexes are only reachable through the owner-checked `vector_store._get_index`). Bundled graphs:
-`scripts/build_index.py --graph-only`. Optional LLM labelling, index time only, JSON mode, `sensitive` for
+`backend/scripts/build_index.py --graph-only`. Optional LLM labelling, index time only, JSON mode, `sensitive` for
 user content: `GRAPH_LLM_RELATIONS=1` (one call per ~20 chunks, max `GRAPH_LLM_MAX_CALLS`=5, edges typed
 is-a / part-of / requires / contrasts) and `GRAPH_LLM_SUMMARIES=1` (one call for all community summaries).
 
@@ -156,7 +156,7 @@ legacy LLM rewrite/grade loop, kept as an opt-in).
 **Evaluation** (one entry point, metrics and limits: [EVALUATION.md](EVALUATION.md)): `evals/rag.py` runs `evals/datasets/rag_eval.json` (37 questions over the bundled
 Operating System and Mathematics PDFs, including follow-ups, out-of-scope questions and multi-chunk
 questions) through the real chat turn. `--mode fake` checks the plumbing against
-`scripts/fake_providers.py`; `--mode live --only-live` makes the real provider calls (22 questions).
+`backend/scripts/fake_providers.py`; `--mode live --only-live` makes the real provider calls (22 questions).
 
 ### 3b. The other tools: direct document content
 
@@ -186,7 +186,7 @@ Each subject's PDFs are split into 1,500-character chunks and embedded with `gem
 `backend/llm/gemini_embeddings.py`. An index is a directory of plain files: `chunks.json`, `vectors.npy`, `graph.json` and a
 `manifest.json` that fingerprints the PDFs and settings, so an index is rebuilt only when they change.
 
-- **Bundled subjects** are built offline by `scripts/build_index.py` into `data/index/<subject>/` and shipped read-only.
+- **Bundled subjects** are built offline by `backend/scripts/build_index.py` into `data/index/<subject>/` and shipped read-only.
 - **User subjects** are indexed on upload within a time budget; the rest is finished by `continue-index` calls. The index
   is stored in MongoDB (GridFS) and cached under the temp directory of each instance.
 
@@ -250,7 +250,7 @@ validation, 1 snapshot read, 3 chat-turn writes, quiz and flashcards saves (writ
 | Hybrid (Mongo for documents, Postgres only for vectors) | n/a | n/a | medium | no benefit: retrieval already runs from an in-process index shipped with the deployment |
 
 **Recommendation:** stay on M0 + the shared Redis cache (both free), keep the op budget as a regression test
-(`tests/storage/test_cache.py::TestSessionOpBudget`), and when `command` p95 stays above ~150 ms under real traffic move to Atlas
+(`backend/tests/storage/test_cache.py::TestSessionOpBudget`), and when `command` p95 stays above ~150 ms under real traffic move to Atlas
 M10 (connection-string change only). Do not migrate to Postgres. Upgrade steps for the rest: (1) enable Upstash (see
 DEPLOYMENT.md); (2) M10: create the cluster, restore, set `MONGODB_URI`, raise `MONGO_MAX_POOL`; (3) with M10 the snapshot
 TTL and the cache can stay as they are (they only reduce cost).
@@ -271,7 +271,7 @@ tool's router.
 
 ## 7. Deployment
 
-`vercel.json` builds the SPA with `scripts/build_frontend.py`, rewrites `/api/*` to `api/index.py`, sets the security and
+`vercel.json` builds the SPA with `backend/scripts/build_frontend.py`, rewrites `/api/*` to `api/index.py`, sets the security and
 cache headers and schedules the daily cron. The full guide is [DEPLOYMENT.md](DEPLOYMENT.md).
 
 ---
@@ -288,12 +288,12 @@ backend/
   storage/               MongoDB persistence; memory or shared Redis cache; /tmp cache
   services/              the logic behind each tool
   routers/               one router per API area
+  scripts/               build, indexing, load tests, benchmarks
+  tests/                 pytest suite, in folders that mirror the backend
 frontend/                vanilla-JS SPA (index.html + assets/) and the evaluation page
-documents/, data/index/  bundled sample PDFs and their prebuilt indexes
+data/                    bundled sample PDFs (documents/) and their prebuilt indexes (index/)
 evals/                   evaluation runner, judge, metrics, datasets/, results/ (see EVALUATION.md)
-scripts/                 build, indexing and load-test scripts
 docs/                    architecture, deployment, evaluation, performance, security, decisions/
-tests/                   pytest suite, in folders that mirror the backend
 ```
 
 ---

@@ -31,7 +31,7 @@ class PdfsResponse(BaseModel):
 
 class AddSubjectResponse(BaseModel):
     subject: str
-    saved_pdfs: list[str]           # filenames stored under documents/<subject>/
+    saved_pdfs: list[str]           # filenames stored under data/documents/<subject>/
     chunk_count: int                # number of text chunks indexed (all are BM25-searchable)
     indexing: str = "complete"      # "complete" | "partial" — partial: POST /api/subjects/{name}/continue-index to finish embedding
     n_embedded: int = 0             # chunks with a dense vector so far

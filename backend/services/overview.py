@@ -5,7 +5,7 @@ what the materials cover plus a few tappable "starter question" chips.
 
 Request-path rules (this is hit on every session open):
   1. BUNDLED subjects ship a pre-baked ``data/index/<subject>/overview.json`` (written by
-     ``scripts/prebake_overviews.py`` at build time). Reading it is a pure file read — no PDF
+     ``backend/scripts/prebake_overviews.py`` at build time). Reading it is a pure file read — no PDF
      parse, no embedding, NO LLM call. That is the normal case.
   2. Otherwise a bounded in-process TTL cache (per owner + subject/topic + PDF fingerprint).
   3. Only when both miss is ONE bounded LLM call made through ``backend.llm.llm_chain`` (JSON mode,

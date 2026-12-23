@@ -74,7 +74,7 @@ The findings are kept as they were first written. What the fixes do, and what th
   waits for the 7-day limit unless all chats are cleared.
 - **F11**: request lines show the route pattern, such as `/api/history/{kind}`. Other log lines can still name a subject or file.
 
-Each fix has tests in `tests/security`. A test for a problem that is still open is marked as an expected failure; when the
+Each fix has tests in `backend/tests/security`. A test for a problem that is still open is marked as an expected failure; when the
 problem is fixed the suite reports it, so the marker has to be removed. F4 and the open parts of F10 have no such test.
 
 ## Risks that remain after the fixes
@@ -87,6 +87,6 @@ problem is fixed the suite reports it, so the marker has to be removed. F4 and t
 
 ## Running the checks
 
-    MONGODB_URI="" .venv/bin/python -m pytest -q tests/security
+    MONGODB_URI="" .venv/bin/python -m pytest -q backend/tests/security
 
 The renderer tests need `node` and are skipped without it.

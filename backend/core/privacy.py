@@ -9,7 +9,7 @@ sensitive. ``ALLOW_GEMINI_FOR_USER_CONTENT=1`` lifts the restriction (default OF
 Mechanism: a request-scoped :class:`~contextvars.ContextVar`. A route (or chat session) calls
 :func:`mark` once, and every LLM call made afterwards in that request - however deep in the
 services - reads :func:`current`. No per-service signature changes, and a forgotten call site fails
-safe only if it is also reading :func:`current` (``tests/test_privacy.py`` covers each flow).
+safe only if it is also reading :func:`current` (``backend/tests/test_privacy.py`` covers each flow).
 """
 from __future__ import annotations
 

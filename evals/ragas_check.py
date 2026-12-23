@@ -1,7 +1,11 @@
 """Second opinion on faithfulness: score saved answers with Ragas and compare with our own judge.
 
-    pip install -r requirements-eval.txt             # in a separate virtualenv; not needed by the app
-    python -m evals.ragas_check evals/results/benchmark/<run>.json
+    uv run --isolated --with ragas==0.4.4 --with scikit-learn==1.10.0 --with langchain==1.7.1 \\
+      --with langchain-core==1.9.6 --with langchain-community==0.4.2 --with langchain-openai==1.8.11 \\
+      --with instructor==1.18.0 --with openai==3.76.1 --with datasets==5.2.0 \\
+      python -m evals.ragas_check evals/results/benchmark/<run>.json
+
+The versions are pinned because Ragas leaves them open. The app needs none of these (about 100 packages).
 
 Ragas has no "disclosed" label, so a claim the answer openly marks as general knowledge counts as
 unsupported there. See docs/decisions/0001-evaluation-frameworks.md.

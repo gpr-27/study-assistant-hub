@@ -4,7 +4,7 @@ Load tests ran on one busy laptop against the real MongoDB Atlas free tier with 
 measure the app, not the models. Real model latency is in [EVALUATION.md](EVALUATION.md).
 
 ```bash
-.venv/bin/python scripts/loadtest.py --help     # needs MONGODB_URI in .env; creates throwaway guests and deletes them
+.venv/bin/python backend/scripts/loadtest.py --help     # needs MONGODB_URI in .env; creates throwaway guests and deletes them
 ```
 
 ## Measured

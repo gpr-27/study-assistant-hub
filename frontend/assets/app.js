@@ -36,7 +36,7 @@
     setTimeout(resolve, 4000);
   });
 
-  // Asset version stamp (written into <meta name="asset-version"> by scripts/stamp_assets.py)
+  // Asset version stamp (written into <meta name="asset-version"> by backend/scripts/stamp_assets.py)
   // so lazily injected view scripts share the same long-cache-safe ?v= as the eager ones.
   const ASSET_V = (() => {
     const m = document.querySelector('meta[name="asset-version"]');

@@ -28,11 +28,17 @@ render-upload.env
 
 # User-uploaded subjects (per-user private data; in production these live in MongoDB
 # and are re-hydrated on demand). Only bundled demo subjects are committed.
-documents/user__*/
+data/documents/user__*/
 
 # Vercel
 .vercel/
 dist/
+
+# Private interview notes
+docs/private/
+
+# Tool caches
+.ruff_cache/
 
 # Playwright MCP scratch
 .playwright-mcp/

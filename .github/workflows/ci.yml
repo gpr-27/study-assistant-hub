@@ -19,9 +19,11 @@ jobs:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
       - name: Lint
-        run: uvx ruff@0.17.8 check .
+        run: uv run ruff check .
       - name: Known vulnerabilities in the pinned dependencies
-        run: uvx pip-audit -r requirements.txt --no-deps --disable-pip
+        run: |
+          uv export --locked --no-dev --no-hashes -o /tmp/requirements.txt -q
+          uvx pip-audit -r /tmp/requirements.txt --no-deps --disable-pip
 
   image:
     runs-on: ubuntu-latest
@@ -29,7 +31,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Build the image and check that it answers
         run: |
-          docker build -t app .
+          docker build -f backend/Dockerfile -t app .
           docker run -d --name app -e GEMINI_API_KEY=placeholder -p 8000:8000 app   # it will not start without a key
           for i in $(seq 20); do curl -fs localhost:8000/api/health && exit 0; sleep 1; done
           docker logs app; exit 1
@@ -39,29 +41,22 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"  # matches .python-version / the Vercel runtime
-          cache: pip
-          cache-dependency-path: requirements-dev.txt
-
-      - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install -r requirements-dev.txt
+      - uses: astral-sh/setup-uv@v6
+      - name: Install the locked dependencies
+        run: uv sync --locked
 
       - name: Build static frontend (what Vercel runs)
-        run: python scripts/build_frontend.py --out dist
+        run: uv run python backend/scripts/build_frontend.py --out dist
 
       - name: Import the serverless entrypoint
-        run: python -c "import api.index"
+        run: uv run python -c "import api.index"
 
       - name: Run tests
-        # The suite is hermetic — env is seeded in tests/__init__.py (no secrets,
+        # The suite is hermetic — env is seeded in backend/tests/__init__.py (no secrets,
         # no network, no real model, the LLM is mocked).
-        run: python -m pytest -q
+        run: uv run python -m pytest -q
 
       - name: Evaluation gate (offline)
         # Retrieval quality, tool-gate recall and fallback grading against evals/thresholds.json.
         # No secrets, no network; the live suites (LLM judge) are run by hand, see docs/EVALUATION.md.
-        run: python -m evals.run --check
+        run: uv run python -m evals.run --check

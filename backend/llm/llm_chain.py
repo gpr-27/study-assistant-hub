@@ -64,7 +64,7 @@ ANTHROPIC_VERSION = "2023-06-01"
 
 def _test_base() -> str:
     """TEST-ONLY: when ``LLM_CHAIN_TEST_BASE_URL`` is set (e.g. ``http://127.0.0.1:8890`` pointing
-    at ``scripts/fake_providers.py``) all three providers are reached at that host with their real
+    at ``backend/scripts/fake_providers.py``) all three providers are reached at that host with their real
     path layouts. Always ignored on Vercel, so a stray variable can never redirect production
     traffic (or keys) to another host."""
     if os.environ.get("VERCEL"):

@@ -7,7 +7,7 @@ Layout of one index (a directory, identical for bundled and user subjects)::
     manifest.json  model, dim, chunker settings, counts, source-file fingerprint, version
 
 * **Bundled subjects** (Mathematics, Operating System) are pre-built OFFLINE by
-  ``scripts/build_index.py`` into ``data/index/<subject>/`` and shipped read-only.
+  ``backend/scripts/build_index.py`` into ``data/index/<subject>/`` and shipped read-only.
   At runtime they are memory-mapped lazily; nothing is ever embedded for them in a
   request (a missing bundled index degrades to lexical retrieval built from the PDFs).
 * **User subjects** are indexed when uploaded (bounded by a time budget; chunks that

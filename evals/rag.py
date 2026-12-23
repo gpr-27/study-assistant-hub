@@ -18,7 +18,7 @@ Metrics
   pre-gen ms      time from the start of the turn to the ``generate`` step (fast path, no LLM before it)
   aux LLM calls   blocking LLM calls made before generation (0 on the fast path)
 
-Fake mode starts ``scripts/fake_providers.py`` and points the chain at it, so no keys or spend are used:
+Fake mode starts ``backend/scripts/fake_providers.py`` and points the chain at it, so no keys or spend are used:
 its answers are canned, so only the plumbing and the retrieval numbers are meaningful there.
 """
 from __future__ import annotations
@@ -63,7 +63,7 @@ def _setup_env(mode: str) -> None:
 
 
 def _start_fake_server() -> subprocess.Popen:
-    proc = subprocess.Popen([sys.executable, str(ROOT / "scripts" / "fake_providers.py"), "--port", str(FAKE_PORT),
+    proc = subprocess.Popen([sys.executable, str(ROOT / "backend" / "scripts" / "fake_providers.py"), "--port", str(FAKE_PORT),
                              "--latency-ms", "150", "--token-ms", "2"],
                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     for _ in range(100):

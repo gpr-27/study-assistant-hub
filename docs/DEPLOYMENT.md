@@ -14,14 +14,14 @@ browser --> Vercel CDN --- /, /assets/* ---> dist/ (built from frontend/)
 ## What `vercel.json` does
 | Setting | Value / reason |
 |---|---|
-| `buildCommand` | `python3 scripts/build_frontend.py --out dist` copies `frontend/` to `dist/`, stamps every `/assets/...` URL with a content hash (`?v=`, via `scripts/stamp_assets.py`) (one build step; `frontend/` sources are never modified). |
+| `buildCommand` | `python3 backend/scripts/build_frontend.py --out dist` copies `frontend/` to `dist/`, stamps every `/assets/...` URL with a content hash (`?v=`, via `backend/scripts/stamp_assets.py`) (one build step; `frontend/` sources are never modified). |
 | `outputDirectory` | `dist` (static files; nothing else is served from the filesystem). |
 | `rewrites` | `/api/:path*` -> `/api/index` (the single FastAPI function; original path is preserved). |
 | `headers` | `/assets/*?v=...` -> `public, max-age=31536000, immutable`; assets requested without `?v` and `/` -> `max-age=0, must-revalidate`; security headers + a `Content-Security-Policy` on non-API paths (allows jsDelivr, cdnjs, Google Fonts, Clerk `*.clerk.accounts.dev` / `*.clerk.com`, Cloudflare Turnstile). **If you switch Clerk to a production instance with a custom domain (`clerk.<yourdomain>`), add that host to `script-src`, `connect-src` and `frame-src` in `vercel.json`.** All API responses (including `/api/config`) get `Cache-Control: no-store` from the app. |
 | `functions.api/index.py` | `maxDuration: 60`; `excludeFiles` keeps tests, `evals/`, `frontend/`, per-user data and docs out of the bundle. |
 | `regions` | `["bom1"]` (Mumbai) - the Atlas `Cluster0` is AWS `ap-south-1`; the DB is hit several times per request, the LLM once, so co-locate with the DB. Change it if you move the cluster. |
 | `crons` | `17 3 * * *` -> `GET /api/cron/janitor` (reaps data of TTL-expired guests, ensures Mongo indexes). Hobby plans allow daily crons only. |
-| `.python-version` | `3.12`. |
+| `pyproject.toml`, `uv.lock` | Python 3.12 and the exact package versions. |
 
 **Memory/CPU**: with Fluid Compute (default for new projects) memory is set in the dashboard, not
 `vercel.json`: *Project -> Settings -> Functions -> Memory* = **Standard (1 GB / 1 vCPU)** is plenty.
@@ -80,14 +80,14 @@ Rollback: `vercel rollback` (or promote a previous deployment in the dashboard).
 ## Running locally
 * **Plain dev server** (single process serves SPA + API, auto-reload):
   ```bash
-  python3.12 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt
+  uv sync
   cp .env.example .env            # fill in keys
   .venv/bin/python run.py         # http://127.0.0.1:8000
   ```
 * **Vercel parity** (`vercel dev` builds `dist/`, runs `api/index.py` through the Python runtime):
   ```bash
   vercel link && vercel env pull .env.local     # pulls dev env into a git-ignored file
-  python3 scripts/build_frontend.py             # vercel dev serves dist/, so build it first
+  python3 backend/scripts/build_frontend.py             # vercel dev serves dist/, so build it first
   vercel dev                                    # http://localhost:3000
   ```
 * **Import cost**: `.venv/bin/python -X importtime -c "import api.index"` lists the slowest imports.
@@ -102,7 +102,7 @@ Every paid endpoint spends real LLM money, so there are three layers:
    scan-notes, insights and chat overview. Over the limit: `429 {"detail": ...}` with `Retry-After` (no `llm`
    block, no model was involved). Serverless instances do not share memory, so the real ceiling is
    "limit x live instances" - that is why layer 2 exists. `RATE_LIMIT_DISABLED=1` switches it off for load
-   tests (`scripts/loadtest.py` sets it for its own server) and is **ignored whenever `VERCEL` is set**.
+   tests (`backend/scripts/loadtest.py` sets it for its own server) and is **ignored whenever `VERCEL` is set**.
 2. **Vercel Firewall rate limits** (edge, shared by all instances). Recommended rules (*Project -> Firewall ->
    Configure -> Custom Rules*, action **Rate Limit**, key **IP**, window = fixed/sliding as offered):
 

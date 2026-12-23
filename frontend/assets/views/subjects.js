@@ -1,7 +1,7 @@
 /* ============================================================
    Add a Subject view — window.Views.subjects
    Type a subject name, attach one or more PDFs, and create it.
-   The PDFs are saved into documents/<subject>/ and embedded once
+   The PDFs are saved into data/documents/<subject>/ and embedded once
    (persisted to disk), so every tool can use the new subject and
    later runs load the index instead of rebuilding it.
    Adding with an existing subject name appends PDFs to it.

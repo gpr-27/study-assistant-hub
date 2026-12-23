@@ -47,7 +47,7 @@ log = logging.getLogger("backend.core.config")
 # Paths — derived from the repository layout, NOT environment-specific.
 # ---------------------------------------------------------------------------
 ROOT_DIR: Path = _REPO_ROOT
-DOCUMENTS_DIR: Path = ROOT_DIR / "documents"
+DOCUMENTS_DIR: Path = ROOT_DIR / "data" / "documents"
 FRONTEND_DIR: Path = ROOT_DIR / "frontend"
 
 
@@ -67,7 +67,7 @@ VALID_ENVIRONMENTS: tuple[str, ...] = (ENV_DEVELOPMENT, ENV_PRODUCTION)
 SUPPORTED_PROVIDERS: tuple[str, ...] = ("chain", "groq", "anthropic", "gemini")
 
 # The provider chain's API-key env vars, in strict priority order (step 1 -> 5). This must
-# match backend.llm.llm_chain.STEPS (asserted by tests/test_llm_chain.py). Values are read LIVE
+# match backend.llm.llm_chain.STEPS (asserted by backend/tests/test_llm_chain.py). Values are read LIVE
 # from the environment (never cached, never logged, never exposed — only booleans leave here).
 CHAIN_KEY_ENV: tuple[tuple[int, str, str], ...] = (
     (1, "Anthropic", "ANTHROPIC_API_KEY"),
