@@ -16,7 +16,7 @@ import threading
 import uuid
 from collections import OrderedDict
 
-from backend import config, privacy
+from backend.core import privacy
 from backend.services import grading, srs
 
 CARD_TYPES = ("basic", "reversed", "cloze", "mcq", "typed")
@@ -99,6 +99,17 @@ def parse_bulk(text: str) -> list[dict]:
 _HEAD = ("front", "back", "tags", "type", "hint", "explanation", "topic")
 
 
+# A spreadsheet runs a cell starting with one of these as a formula; a leading ' makes it plain text. Cells that
+# already look quoted get one more ', so parse_csv can always remove exactly one.
+_CSV_FORMULA = re.compile(r"'*[=+\-@\t\r\n]")
+_CSV_QUOTED = re.compile(r"'+[=+\-@\t\r\n]")
+
+
+def _csv_safe(cell) -> str:
+    cell = str(cell)
+    return "'" + cell if _CSV_FORMULA.match(cell) else cell
+
+
 def parse_csv(text: str) -> list[dict]:
     """CSV (or Anki TSV) with columns front, back[, tags, type, hint, explanation, topic]; a header row is optional."""
     sample = (text or "")[:2000]
@@ -107,6 +118,8 @@ def parse_csv(text: str) -> list[dict]:
     if rows and [c.strip().lower() for c in rows[0][:2]] == ["front", "back"]:
         cols = [c.strip().lower() for c in rows[0]]
         rows = rows[1:]
+        if cols == list(_HEAD):             # our own export: undo _csv_safe
+            rows = [[c[1:] if _CSV_QUOTED.match(c) else c for c in r] for r in rows]
     else:
         cols = list(_HEAD)
     out = []
@@ -124,8 +137,9 @@ def export_csv(cards: list[dict]) -> str:
     w = csv.writer(buf)
     w.writerow(_HEAD)
     for c in cards:
-        w.writerow([c.get("front", ""), c.get("back", ""), " ".join(c.get("tags") or []), c.get("type", "basic"),
-                    c.get("hint", ""), c.get("explanation", ""), c.get("topic", "")])
+        w.writerow([_csv_safe(v) for v in (
+            c.get("front", ""), c.get("back", ""), " ".join(c.get("tags") or []), c.get("type", "basic"),
+            c.get("hint", ""), c.get("explanation", ""), c.get("topic", ""))])
     return buf.getvalue()
 
 
@@ -167,7 +181,7 @@ def _embeddings(texts: list[str]):
     if privacy.policy_active():
         return None
     try:
-        from backend import gemini_embeddings as ge
+        from backend.llm import gemini_embeddings as ge
         if not ge.have_keys():
             return None
         hashes = [hashlib.sha1(t.encode()).hexdigest() for t in texts]
@@ -188,31 +202,45 @@ def _embeddings(texts: list[str]):
 
 def find_duplicates(new: list[dict], existing: list[dict], *, semantic: bool = True) -> list[dict]:
     """``[{index, match_id, match_front, how}]`` for each new card that duplicates an existing / earlier-new one."""
-    pool = list(existing)
-    keys = {_key(c): c for c in pool}
-    out: list[dict] = []
+    import numpy as np
+
+    # Rows are the existing cards, then the new ones. A new card can only match rows that are already ``live``.
+    cards, n_old = [*existing, *new], len(existing)
+    row_keys = [_key(c) for c in cards]
+    live = np.arange(len(cards)) < n_old
+    keys = dict(zip(row_keys[:n_old], existing))
+    stems = [grading._stems(k) for k in row_keys]
+    sizes = np.array([len(s) for s in stems])
+    rows_with: dict[str, list[int]] = {}
+    for row, words in enumerate(stems):
+        for w in words:
+            rows_with.setdefault(w, []).append(row)
+    postings = {w: np.array(rows) for w, rows in rows_with.items()}
     vecs = None
-    if semantic and new and pool:
-        vecs = _embeddings([_key(c) for c in new] + [_key(c) for c in pool[:1000]])
+    if semantic and new and existing:
+        vecs = _embeddings(row_keys[n_old:] + row_keys[:min(n_old, 1000)])
+    if vecs is not None:
+        vecs = np.asarray(vecs, dtype=np.float64)
+        vecs = np.concatenate([vecs[len(new):], vecs[:len(new)]])      # same order as the rows (first 1000 old cards)
+    out: list[dict] = []
     for i, c in enumerate(new):
-        k = _key(c)
-        hit, how = keys.get(k), "exact"
-        if hit is None:
-            for p in pool:
-                if _jaccard(k, _key(p)) >= DUP_JACCARD:
-                    hit, how = p, "similar"
-                    break
+        row = n_old + i
+        hit, how = keys.get(row_keys[row]), "exact"
+        if hit is None and stems[row]:
+            shared = np.bincount(np.concatenate([postings[w] for w in stems[row]]), minlength=len(cards))
+            match = np.flatnonzero(live & (shared / (sizes + sizes[row] - shared) >= DUP_JACCARD))
+            if match.size:
+                hit, how = cards[match[0]], "similar"
         if hit is None and vecs is not None:
-            for j, p in enumerate(pool[:1000]):
-                v, w = vecs[i], vecs[len(new) + j]
-                if float(sum(a * b for a, b in zip(v, w))) >= DUP_COSINE:
-                    hit, how = p, "semantic"
-                    break
+            pool = np.flatnonzero(live)[:1000]
+            match = pool[vecs[pool] @ vecs[min(n_old, 1000) + i] >= DUP_COSINE]
+            if match.size:
+                hit, how = cards[match[0]], "semantic"
         if hit is not None:
             out.append({"index": i, "match_id": hit.get("id"), "match_front": hit.get("front"), "how": how})
         else:
-            pool.append(c)
-            keys[k] = c
+            live[row] = True
+            keys[row_keys[row]] = c
     return out
 
 

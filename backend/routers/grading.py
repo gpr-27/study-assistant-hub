@@ -18,10 +18,11 @@ from typing import Any, Literal
 from fastapi import APIRouter, Depends, HTTPException, Path, Query
 from pydantic import BaseModel, Field
 
-from backend import db, privacy
-from backend.auth import current_owner
-from backend.ratelimit import rate_limit
+from backend.core import privacy
+from backend.core.auth import current_owner
+from backend.core.ratelimit import rate_limit
 from backend.services import attempts, grading, review
+from backend.storage import db
 
 router = APIRouter(tags=["grading"])
 

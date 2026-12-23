@@ -23,7 +23,7 @@
     if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
   }
 
-  function histButton(anchorPanel) {
+  function histButton() {
     const btn = el(`<button class="icon-btn ib-outline" type="button" aria-label="Open past exams" title="Open past exams">${window.ui.iconHtml("history")}</button>`);
     btn.addEventListener("click", (e) =>
       window.ui.openHistoryDrawer("exams", {
@@ -86,7 +86,7 @@
       </div>
     `);
     root.append(panel);
-    panel.querySelector("#ex-hist-slot").append(histButton(panel));
+    panel.querySelector("#ex-hist-slot").append(histButton());
 
     const srcSeg = panel.querySelector("#ex-src");
     const srcCtl = panel.querySelector("#ex-srcctl");
@@ -360,7 +360,7 @@
           attempt_id: attemptId, duration_seconds: Math.round((Date.now() - startedAt) / 1000),
           generated_llm: llm || undefined,       // lets the saved report name who wrote the paper
         };
-        const GradeUI = await GU();
+        await GU();
         const result = await window.api.post("/grade", payload);
         if (result && result.saved) toast("Exam report saved to history.", "ok");
         window.api.invalidate && window.api.invalidate("/progress");
@@ -402,7 +402,7 @@
         <div id="ex-result"></div>
       </div>`);
     root.append(panel);
-    panel.querySelector("#ex-rep-hist").append(histButton(panel));
+    panel.querySelector("#ex-rep-hist").append(histButton());
     const box = panel.querySelector("#ex-result");
     try {
       const GradeUI = await GU();
@@ -453,7 +453,7 @@
       if (gen) panel.insertBefore(gen, anchor);
       if (gr) panel.insertBefore(gr, anchor);
     }
-    panel.querySelector("#ex-rep-hist").append(histButton(panel));
+    panel.querySelector("#ex-rep-hist").append(histButton());
 
     const topicsBox = panel.querySelector("#ex-topics");
     if (topicRows.length) {

@@ -8,7 +8,7 @@
                                                (Sign in · Create account · Continue as guest).
      • Signed IN (Clerk) OR a live guest    -> hide the gate, reveal the full app.
 
-   Identities, in priority order (must mirror backend/auth.py):
+   Identities, in priority order (must mirror backend/core/auth.py):
      1. Clerk user  — session token sent as Authorization: Bearer <jwt> (by app.js).
      2. Guest       — "guest_<uuid>" kept in localStorage, sent as X-Guest-Id (by app.js).
 
@@ -320,7 +320,6 @@ async function boot() {
   // Auth surface for the API layer (app.js): token + guest id. Works with and without the Clerk SDK:
   // before it loads (lean mode) there is no Clerk session, so getToken() resolves null.
   window.Auth = {
-    get clerk() { return clerk; },
     getToken: () => (clerk && clerk.session ? clerk.session.getToken() : Promise.resolve(null)),
     getGuestId,
     get userId() { return clerk && clerk.user ? clerk.user.id : null; },

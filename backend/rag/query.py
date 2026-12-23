@@ -14,7 +14,7 @@ import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from backend import config
+from backend.core import config
 
 _QUESTION_WORDS = frozenset(
     "what whats which who whom whose why how when where is are was were do does did can could would "
@@ -33,14 +33,14 @@ _WORD = re.compile(r"[A-Za-z][A-Za-z0-9'\-]*|\d+(?:\.\d+)?")
 
 
 def _stems(text: str) -> list[str]:
-    from backend import vector_store
+    from backend.rag import vector_store
 
     return vector_store.tokenize(text)
 
 
 def content_terms(text: str) -> list[str]:
     """Surface content words (lower-cased, no question/stop words), in order, de-duplicated."""
-    from backend import vector_store
+    from backend.rag import vector_store
 
     seen: set[str] = set()
     out: list[str] = []

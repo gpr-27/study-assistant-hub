@@ -14,14 +14,15 @@ import asyncio
 from fastapi import APIRouter, Depends, File, HTTPException, UploadFile
 from pydantic import BaseModel
 
-from backend import config, db
-from backend.auth import current_owner
+from backend.core import config
+from backend.core.auth import current_owner
 from backend.services.scannotes import (
     ScanNotesError,
     ScanUnavailableError,
     require_vision,
     transcribe_pages,
 )
+from backend.storage import db
 
 router = APIRouter(prefix="/api/scannotes", tags=["scannotes"])
 
@@ -85,7 +86,7 @@ async def extract_notes(
         raise HTTPException(
             status_code=422, detail=f"Too many images — up to {_MAX_IMAGES} photos per scan."
         )
-    # Fail fast with a clear 503 before reading any bytes (mirrors require_groq_key).
+    # Fail fast with a clear 503 before reading any bytes.
     try:
         require_vision()
     except ScanUnavailableError as exc:

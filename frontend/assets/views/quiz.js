@@ -6,7 +6,7 @@
    ============================================================ */
 (() => {
   "use strict";
-  const { el, clear, esc, spinner, empty, toast } = window.ui;
+  const { el, clear, esc, spinner, toast } = window.ui;
   const KEYS = ["A", "B", "C", "D"];
   const DIFFICULTIES = ["easy", "medium", "hard"];
 

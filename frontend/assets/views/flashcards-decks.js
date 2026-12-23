@@ -103,7 +103,7 @@
       });
       more.append(moreBtn, moreNote);
       root.append(more);
-      root.append(adder(id, deck));
+      root.append(adder(id));
       root.append(importer(id, deck));
 
       const cards = el(`<div class="stack-sm" aria-live="polite"></div>`);
@@ -169,7 +169,7 @@
       return f;
     }
 
-    function adder(id, deck) {
+    function adder(id) {
       const d = el(`<details class="panel-soft"><summary style="cursor:pointer;font-weight:600">Add a card</summary></details>`);
       const form = cardForm(); const save = el(`<button class="btn-accent" type="button">Add card</button>`);
       const note = el(`<div class="hint" role="status" aria-live="polite"></div>`);

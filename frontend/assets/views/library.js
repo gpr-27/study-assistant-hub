@@ -6,7 +6,7 @@
    ============================================================ */
 (() => {
   "use strict";
-  const { el, clear, esc, empty, toast } = window.ui;
+  const { el, clear, esc, toast } = window.ui;
 
   const KIND_ICON = {
     chats: "chat", quizzes: "help", attempts: "target", flashcards: "layers", exams: "graduation-cap",

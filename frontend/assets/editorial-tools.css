@@ -40,16 +40,10 @@
   --ed-surface-soft:  #f5f0e8;
   --ed-surface-card:  #efe9de;
   --ed-cream-strong:  #e8e0d2;
-  --ed-dark:          #181715;
-  --ed-dark-elev:     #252320;
-  --ed-on-dark:       #faf9f5;
-  --ed-on-dark-soft:  #a09d96;
   --ed-coral:         #a45437;
   --ed-coral-active:  #86442d;
   --ed-teal:          #5db8a6;
-  --ed-amber:         #e8a55a;
   --ed-hairline:      #e6dfd8;
-  --ed-hairline-soft: #ebe6df;
   --ed-shadow:        0 1px 3px rgba(20, 20, 19, .08);
   --ed-shadow-soft:   0 1px 2px rgba(20, 20, 19, .06);
 
@@ -57,7 +51,6 @@
   --ed-coral-h:   16 50% 43%;
   --ed-coral-a-h: 16 50% 36%;
   --ed-teal-h:    168 36% 54%;
-  --ed-amber-h:   33 75% 63%;
   --ed-ink-h:     60 3% 8%;
   --ed-muted-h:   45 4% 41%;
   --ed-success-h: 134 36% 54%;
@@ -94,10 +87,8 @@
 /* Thread + messages -------------------------------------------------- */
 [data-skin="editorial"] .thread { background: var(--ed-canvas); }
 
-/* User bubble: warm coral fill, white text, flat. The .me/.user pairing
-   is covered defensively — current DOM uses `.msg.me`. */
-[data-skin="editorial"] .msg.me,
-[data-skin="editorial"] .msg.user {
+/* User bubble: warm coral fill, white text, flat. */
+[data-skin="editorial"] .msg.me {
   color: #fff;
   background: var(--ed-coral);
   box-shadow: var(--ed-shadow-soft);
@@ -126,23 +117,7 @@
 /* Composer: hairline divider, flat */
 [data-skin="editorial"] .composer { border-top: 1px solid var(--ed-hairline); }
 
-/* Message footer: copy + sources ------------------------------------- */
-[data-skin="editorial"] .msg-copy {
-  color: hsl(var(--ink-faint));
-  border: 1px solid var(--ed-hairline);
-  background: var(--ed-canvas);
-}
-[data-skin="editorial"] .msg-copy:hover {
-  color: hsl(var(--ink));
-  background: var(--ed-surface-soft);
-  border-color: hsl(var(--ed-muted-h) / .5);
-}
-[data-skin="editorial"] .msg-copy.copied {
-  color: #fff;
-  background: var(--ed-coral);
-  border-color: var(--ed-coral-active);
-}
-
+/* Message footer: sources ------------------------------------- */
 [data-skin="editorial"] .msg-source-chip {
   border: 1px solid var(--ed-hairline);
   background: var(--ed-surface-soft);
@@ -276,27 +251,7 @@
   color: hsl(var(--ed-warning-h)); background: hsl(var(--ed-warning-h) / .16); border: 1px solid hsl(var(--ed-warning-h) / .42);
 }
 
-/* raw-prompt reveal */
-[data-skin="editorial"] .trace-prompt-btn {
-  color: hsl(var(--ink-faint));
-  border: 1px dashed hsl(var(--ed-muted-h) / .4);
-}
-[data-skin="editorial"] .trace-prompt-btn:hover,
-[data-skin="editorial"] .trace-prompt-btn.is-open {
-  color: hsl(var(--ed-coral-h));
-  border-color: hsl(var(--ed-coral-h) / .5);
-}
-[data-skin="editorial"] .trace-prompt {
-  color: hsl(var(--ink-soft));
-  background: var(--ed-surface-soft);
-  border: 1px solid var(--ed-hairline);
-}
-
-/* Voice buttons (mic + read-aloud) in the composer -------------------- */
-[data-skin="editorial"] #voiceTtsBtn[aria-pressed="true"] {
-  box-shadow: inset 0 0 0 1.5px var(--ed-coral);
-  color: hsl(var(--ed-coral-h));
-}
+/* Voice button (mic) in the composer -------------------- */
 /* keep the live-recording dot a true alert red — read clearly on cream */
 [data-skin="editorial"] #voiceMicBtn.is-rec::after {
   background: hsl(var(--ed-error-h));
@@ -347,13 +302,8 @@
   background: hsl(var(--ed-error-h)); color: #fff;
 }
 
-/* explanation callout + the named .quiz-q / .exam-q wrappers (defensive) */
-[data-skin="editorial"] .explain,
-[data-skin="editorial"] .quiz-q,
-[data-skin="editorial"] .exam-q,
-[data-skin="editorial"] .exam-prompt,
-[data-skin="editorial"] .exam-mcq,
-[data-skin="editorial"] .exam-short {
+/* explanation callout */
+[data-skin="editorial"] .explain {
   background: var(--ed-surface-soft);
   border: 1px solid var(--ed-hairline);
   color: hsl(var(--ink-soft));
@@ -372,17 +322,6 @@
 /* confidence-rating buttons (.rate uses .btn / .btn-accent kids — already
    handled by the shared skin; the named .rate scope kept for safety) */
 [data-skin="editorial"] .rate .btn { background: var(--ed-canvas); }
-
-/* MCQ option / short-answer named exam buttons (defensive) */
-[data-skin="editorial"] .exam-opt-btn {
-  border: 1px solid var(--ed-hairline);
-  background: var(--ed-surface-card);
-  color: hsl(var(--ink));
-}
-[data-skin="editorial"] .exam-opt-btn[aria-pressed="true"] {
-  border-color: var(--ed-coral);
-  background: hsl(var(--ed-coral-h) / .12);
-}
 
 /* ============================================================
    FLASHCARDS  (3D flip — colour/border/shadow only; the
@@ -417,20 +356,13 @@
 
 /* live timer badge — keep it a calm coral pill (turns red < 60s via inline
    style set in exam.js; we don't fight the inline color) */
-[data-skin="editorial"] #ex-clock,
-[data-skin="editorial"] .exam-timer {
+[data-skin="editorial"] #ex-clock {
   background: hsl(var(--ed-coral-h) / .14);
   border: 1px solid hsl(var(--ed-coral-h) / .4);
   color: hsl(var(--ed-coral-a-h));
 }
 
-/* per-question feedback <details> blocks (rendered as .panel-soft) and the
-   named report wrappers (defensive) */
-[data-skin="editorial"] .exam-report,
-[data-skin="editorial"] .report-q {
-  background: var(--ed-surface-card);
-  border: 1px solid var(--ed-hairline);
-}
+/* per-question feedback <details> blocks (rendered as .panel-soft) */
 [data-skin="editorial"] details.panel-soft > summary { color: hsl(var(--ink)); }
 
 /* topic-breakdown bars (.progress) -> coral fill on a quiet cream track */
@@ -561,21 +493,6 @@
    .btn-ghost "Why?" reasoning toggle + .hint reasoning box)
    ============================================================ */
 
-/* high-likelihood badge leans on .badge-accent (coral via shared skin);
-   keep the named .likelihood-* hooks defensive */
-[data-skin="editorial"] .likelihood-high,
-[data-skin="editorial"] .badge.likelihood-high {
-  color: hsl(var(--ed-coral-a-h));
-  background: hsl(var(--ed-coral-h) / .16);
-  border-color: hsl(var(--ed-coral-h) / .4);
-}
-[data-skin="editorial"] .likelihood-medium {
-  color: hsl(var(--ed-amber-h)); background: hsl(var(--ed-amber-h) / .16); border-color: hsl(var(--ed-amber-h) / .4);
-}
-[data-skin="editorial"] .likelihood-low {
-  color: hsl(var(--ink-soft)); background: hsl(var(--ed-muted-h) / .12); border-color: var(--ed-hairline);
-}
-
 /* reasoning toggle + reveal box */
 [data-skin="editorial"] [data-accent="predictor"] .btn-ghost:hover { color: hsl(var(--ed-coral-h)); }
 [data-skin="editorial"] .hint { color: hsl(var(--ink-faint)); }
@@ -588,14 +505,7 @@
    .label + .badge / .row.row-wrap (handled by the shared skin).
    ============================================================ */
 
-/* the evaluation card (function name evaluationCard -> .panel-soft) and the
-   named .evaluationCard hook (defensive) */
-[data-skin="editorial"] .evaluationCard {
-  background: var(--ed-surface-card);
-  border: 1px solid var(--ed-hairline);
-  box-shadow: var(--ed-shadow-soft);
-}
-[data-skin="editorial"] .evaluationCard .label,
+/* the evaluation card (evaluationCard in teachback.js -> .panel-soft) */
 [data-skin="editorial"] .panel-soft .label { color: hsl(var(--ink-soft)); }
 
 /* ============================================================
@@ -746,9 +656,8 @@
 
 /* — mock exam — classes match artifact-inline.js emitted names exactly:
    cl-exam-num, cl-exam-prompt, cl-exam-topic (chip), cl-exam-opt.is-chosen,
-   cl-exam-fb, cl-exam-err, cl-exam-score, cl-exam-topics/-topic-row. */
-[data-skin="editorial"] .cl-exam-q,
-[data-skin="editorial"] .cl-exam-topics {
+   cl-exam-err. */
+[data-skin="editorial"] .cl-exam-q {
   border: 1px solid var(--ed-hairline);
   background: var(--ed-surface-soft);
 }
@@ -792,12 +701,6 @@
   border-color: hsl(var(--ed-coral-h) / .7);
   background: hsl(var(--ed-coral-h) / .06);
 }
-[data-skin="editorial"] .cl-exam-fb {
-  color: hsl(var(--ink-soft));
-  background: var(--ed-surface-soft);
-  border-left: 3px solid hsl(var(--ed-coral-h) / .6);
-}
-[data-skin="editorial"] .cl-exam-fb b { color: hsl(var(--ink)); }
 [data-skin="editorial"] .cl-exam-err {
   color: hsl(var(--ed-error-h));
   background: hsl(var(--ed-error-h) / .12);
@@ -808,14 +711,6 @@
   box-shadow: var(--ed-shadow);
 }
 [data-skin="editorial"] .cl-exam-submit:hover:not(:disabled) { background: var(--ed-coral-active); box-shadow: var(--ed-shadow); }
-[data-skin="editorial"] .cl-exam-score {
-  color: hsl(var(--ink));
-  background: hsl(var(--ed-coral-h) / .1);
-  border: 1px solid hsl(var(--ed-coral-h) / .3);
-}
-[data-skin="editorial"] .cl-exam-topics > strong { color: hsl(var(--ink)); }
-[data-skin="editorial"] .cl-exam-topic-row { color: hsl(var(--ink-soft)); }
-[data-skin="editorial"] .cl-exam-topic-row b { color: hsl(var(--ink)); }
 
 /* — predictions — */
 [data-skin="editorial"] .cl-pred-item {
@@ -845,7 +740,6 @@
   background: var(--ed-surface-soft);
 }
 [data-skin="editorial"] .reason-step { color: hsl(var(--ink-soft)); }
-[data-skin="editorial"] .reason-step.is-done { opacity: .6; }
 [data-skin="editorial"] .reason-label b { color: hsl(var(--ink)); }
 [data-skin="editorial"] .reason-label small { color: hsl(var(--ink-faint)); }
 

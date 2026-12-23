@@ -4,9 +4,7 @@ Takes the full document text and generates the quiz in ONE chain call (llm_chain
 provider where needed), then validates every question against the QuizQuestion contract. Malformed model JSON
 is repaired (locally, then once via the LLM) before a clean QuizError is raised.
 """
-import logging
-
-from backend.schemas import QuizQuestion
+from backend.core.schemas import QuizQuestion
 from backend.services import _gen
 
 _VALID_KEYS: tuple[str, str, str, str] = ("A", "B", "C", "D")
@@ -18,8 +16,6 @@ _MIN_OUTPUT_TOKENS: int = 2048
 _MAX_OUTPUT_TOKENS: int = 4096
 
 _SYSTEM = "You are a helpful teacher creating quiz questions. Reply with strictly valid JSON only."
-
-log = logging.getLogger(__name__)
 
 
 def _output_tokens(num_questions: int) -> int:

@@ -26,9 +26,8 @@ import logging
 from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
 from fastapi.responses import JSONResponse, StreamingResponse
 
-from backend import db, llm_chain
-from backend.auth import current_owner
-from backend.schemas import (
+from backend.core.auth import current_owner
+from backend.core.schemas import (
     ChatFeedbackRequest,
     ChatMessage,
     ChatMessageRequest,
@@ -40,7 +39,10 @@ from backend.schemas import (
     ChatSessionResponse,
     ChatStartRequest,
 )
+from backend.llm import llm_chain
+from backend.rag.documents import PdfTooLongError
 from backend.services import chat as chat_service
+from backend.storage import db
 
 log = logging.getLogger(__name__)
 
@@ -99,6 +101,8 @@ async def upload_pdf(
         # PDF parsing + Mongo writes are blocking: keep them off the event loop.
         session_id, label, chat_id = await asyncio.to_thread(
             chat_service.start_pdf_session, file_bytes, filename, None, owner)
+    except PdfTooLongError as exc:
+        raise HTTPException(status_code=413, detail=str(exc)) from exc
     except chat_service.ChatSessionError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
     return ChatSessionResponse(session_id=session_id, mode="pdf", label=label, chat_id=chat_id)
@@ -142,7 +146,7 @@ async def send_message(request: ChatMessageRequest, owner: str = Depends(current
     try:
         session = chat_service.open_session(request.session_id, owner)
     except chat_service.ChatSessionError:
-        raise HTTPException(status_code=404, detail="Session expired, start a new chat.")
+        raise HTTPException(status_code=404, detail="Session expired, start a new chat.") from None
     try:
         result = await chat_service.ask(session, request.message, tool=request.tool, client_history=request.history,
                                         action=request.action, target_id=request.target_id, prefix=request.prefix,

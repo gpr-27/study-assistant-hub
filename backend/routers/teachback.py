@@ -13,10 +13,10 @@ from typing import Literal
 from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
 from pydantic import BaseModel, Field
 
-from backend import privacy
-from backend.auth import current_owner
-from backend.config import require_llm_key
-from backend.documents import extract_pdf_text, read_pdf
+from backend.core import privacy
+from backend.core.auth import current_owner
+from backend.core.config import require_llm_key
+from backend.rag.documents import PdfTooLongError, extract_pdf_text, read_pdf
 from backend.services.teachback import (
     TeachbackError,
     TeachbackSessionError,
@@ -118,8 +118,10 @@ async def start_teachback_upload(
         raise HTTPException(status_code=413, detail="That PDF is too large (limit 12 MB).")
     try:
         text = await asyncio.to_thread(extract_pdf_text, data)    # pypdf is blocking
+    except PdfTooLongError as exc:
+        raise HTTPException(status_code=413, detail=str(exc)) from exc
     except Exception:  # noqa: BLE001 — corrupt / encrypted PDF
-        raise HTTPException(status_code=422, detail="That file could not be read as a PDF.")
+        raise HTTPException(status_code=422, detail="That file could not be read as a PDF.") from None
     if not text:
         raise HTTPException(status_code=422, detail="No extractable text found in that PDF.")
     fname = file.filename or "uploaded.pdf"

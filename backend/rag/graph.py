@@ -83,13 +83,13 @@ _ACRONYM = re.compile(r"\b([A-Z]{2,6})s?\b")
 
 
 def _stop() -> frozenset:
-    from backend import vector_store
+    from backend.rag import vector_store
 
     return vector_store._STOP | _EXTRA_STOP
 
 
 def _stem(w: str) -> str:
-    from backend import vector_store
+    from backend.rag import vector_store
 
     return vector_store._stem(w)
 
@@ -469,7 +469,8 @@ CHUNKS_PER_CALL = 20
 
 
 def _llm_chat(system: str, user: str, *, sensitive: bool, max_tokens: int = 900):
-    from backend import deadline, llm_chain
+    from backend.core import deadline
+    from backend.llm import llm_chain
 
     t = deadline.clamp(25.0)
     return llm_chain.chat(system, [{"role": "user", "content": user}], max_tokens=max_tokens, temperature=0.0,
@@ -480,7 +481,7 @@ def _llm_relations(data: dict, chunks: list[dict], *, sensitive: bool) -> None:
     from backend.services.llm_json import extract_json_object
 
     max_calls = int(os.environ.get("GRAPH_LLM_MAX_CALLS", "") or 5)
-    names, keys = data["names"], data["keys"]
+    names = data["names"]
     members: dict[int, set] = {}
     for ci, cid in zip(data["mk"], data["mc"]):
         members.setdefault(ci, set()).add(cid)
@@ -631,7 +632,6 @@ class ConceptGraph:
         eb = np.asarray(data["eb"], dtype=np.int32)
         ew = np.asarray(data["ew"], dtype=np.float32)
         rel = {int(i): t for i, t in (data.get("rel") or [])}
-        self.relations = {(int(ea[i]), int(eb[i])): t for i, t in rel.items() if i < len(ea)}
         if rel:
             boost = np.ones(len(ew), dtype=np.float32)
             for i, t in rel.items():

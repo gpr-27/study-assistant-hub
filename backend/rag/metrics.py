@@ -1,4 +1,4 @@
-"""Cheap, LLM-free RAG quality metrics used by ``scripts/eval_rag.py`` (and unit-tested).
+"""Cheap, LLM-free RAG quality metrics used by ``evals/rag.py`` (and unit-tested).
 
   * ``gold_hit``      did a retrieved block cover a gold (source, page range)?
   * ``faithfulness``  share of answer sentences whose content words are supported by the cited text
@@ -35,24 +35,15 @@ def gold_hit(blocks: list[tuple[str, int | None, int | None]], gold: list[dict],
     return any(covers(b, g) for b in (blocks[:k] if k else blocks) for g in gold)
 
 
-def first_gold_rank(blocks: list[tuple[str, int | None, int | None]], gold: list[dict]) -> int | None:
-    for i, b in enumerate(blocks, 1):
-        if any(covers(b, g) for g in gold):
-            return i
-    return None
-
-
 def _terms(text: str) -> set[str]:
-    from backend.rag.query import content_terms, _stems
+    from backend.rag.query import _stems, content_terms
 
     return set(_stems(" ".join(content_terms(text))))
 
 
-def faithfulness(answer: str, support: list[str], per_sentence: list[list[str]] | None = None,
-                 threshold: float = 0.6) -> tuple[int, int]:
+def faithfulness(answer: str, support: list[str], threshold: float = 0.6) -> tuple[int, int]:
     """(supported, total) over answer sentences with >= 3 content words. A sentence is supported when
-    >= ``threshold`` of its content stems occur in the supporting text. Sentences carrying a citation
-    marker are checked against ``per_sentence`` support when given, else against ``support``."""
+    >= ``threshold`` of its content stems occur in the supporting text."""
     pool = set()
     for t in support:
         pool |= _terms(t)

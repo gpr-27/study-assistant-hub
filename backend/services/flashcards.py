@@ -114,11 +114,14 @@ Return ONLY valid JSON with this exact structure:
 """.strip()
 
 
+def _rows(data: object) -> list:
+    """The reply's card list ([] when the model put anything else there)."""
+    cards = data.get("cards") if isinstance(data, dict) else data
+    return cards if isinstance(cards, list) else []
+
+
 def _shape(data: object) -> list[dict]:
-    cards = data.get("cards") if isinstance(data, dict) else data if isinstance(data, list) else None
-    if not isinstance(cards, list):
-        return []
-    return [_clean_card(card) for card in cards if _is_valid_card(card)]
+    return [_clean_card(card) for card in _rows(data) if _is_valid_card(card)]
 
 
 def _generate_from_prompt(prompt: str, max_tokens: int):
@@ -184,8 +187,7 @@ def make_typed_cards(source: str, num_cards: int, difficulty: str, card_type: st
               f"{head}\n\nReturn ONLY JSON: {{\"cards\": [ {_TYPE_SPEC[card_type]} ]}}")
 
     def shape(data):
-        raw = data.get("cards") if isinstance(data, dict) else data
-        out = [c for c in (deckio.normalise_card({**x, "type": card_type}) for x in (raw or []) if isinstance(x, dict)) if c]
+        out = [c for c in (deckio.normalise_card({**x, "type": card_type}) for x in _rows(data) if isinstance(x, dict)) if c]
         return out[:target]
 
     cards, res = _gen.generate_json(_SYSTEM_PROMPT, prompt, shape=shape, max_tokens=_output_tokens(target) + 800,
@@ -210,8 +212,7 @@ def make_similar_cards(seeds: list[dict], num_cards: int, difficulty: str = "med
               'reword an existing card. Return ONLY JSON: {"cards": [ ...cards... ]}')
 
     def shape(data):
-        raw = data.get("cards") if isinstance(data, dict) else data
-        return [c for c in (deckio.normalise_card(x) for x in (raw or []) if isinstance(x, dict)) if c][:target]
+        return [c for c in (deckio.normalise_card(x) for x in _rows(data) if isinstance(x, dict)) if c][:target]
 
     cards, res = _gen.generate_json(_SYSTEM_PROMPT, prompt, shape=shape, max_tokens=_output_tokens(target) + 800,
                                     error_cls=FlashcardError, what="flashcards", temperature=0.7)

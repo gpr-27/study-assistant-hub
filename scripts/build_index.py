@@ -34,8 +34,8 @@ from dotenv import load_dotenv  # noqa: E402
 
 load_dotenv(ROOT / ".env")
 
-from backend import vector_store as vs  # noqa: E402
-from backend.documents import list_pdf_paths, list_subjects  # noqa: E402
+from backend.rag import vector_store as vs  # noqa: E402
+from backend.rag.documents import list_pdf_paths, list_subjects  # noqa: E402
 
 
 def _is_current(directory: Path, paths: list[Path]) -> bool:

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """One-command embeddings doctor: prints a PASS/FAIL table and exits non-zero on any FAIL.
 
-    ./venv/bin/python scripts/verify_embeddings.py            # 2 live embedContent calls (free tier)
-    ./venv/bin/python scripts/verify_embeddings.py --offline  # no network: keys + index integrity + BM25
+    .venv/bin/python scripts/verify_embeddings.py            # 2 live embedContent calls (free tier)
+    .venv/bin/python scripts/verify_embeddings.py --offline  # no network: keys + index integrity + BM25
 
 Checks: Gemini keys configured; one live embed (dimension == configured dim, unit norm, finite);
 every bundled index (files present, manifest/model/dim agree with config, rows == chunks, no empty
@@ -26,9 +26,9 @@ load_dotenv(ROOT / ".env")
 
 import numpy as np  # noqa: E402
 
-from backend import gemini_embeddings as ge  # noqa: E402
-from backend import vector_store as vs  # noqa: E402
-from backend.documents import list_pdf_paths, list_subjects  # noqa: E402
+from backend.llm import gemini_embeddings as ge  # noqa: E402
+from backend.rag import vector_store as vs  # noqa: E402
+from backend.rag.documents import list_pdf_paths, list_subjects  # noqa: E402
 
 ROWS: list[tuple[str, str, str]] = []
 

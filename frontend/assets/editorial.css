@@ -625,12 +625,6 @@
   letter-spacing: -.01em;
   color: hsl(var(--ink));
 }
-[data-skin="editorial"] .chat-hist-drawer {
-  background: var(--popover-bg);
-  border: 1px solid var(--popover-border);
-  box-shadow: 0 16px 40px rgba(20, 20, 19, .14);
-}
-[data-skin="editorial"] .history-panel .hist-search { /* uses .input rules */ }
 [data-skin="editorial"] .hist-empty { color: hsl(var(--ink-soft)); }
 [data-skin="editorial"] .hist-item {
   border: 1px solid var(--glass-border);
@@ -721,11 +715,3 @@
 [data-skin="editorial"] .md-table tbody tr:nth-child(even) { background: hsl(var(--ink) / .03); }
 [data-skin="editorial"] .md-table tbody tr:hover { background: hsl(var(--accent) / .07); }
 
-/* chat copy button (generic shared affordance) */
-[data-skin="editorial"] .msg-copy {
-  color: hsl(var(--ink));
-  border: 1px solid hsl(var(--ink) / .25);
-  background: transparent;
-}
-[data-skin="editorial"] .msg-copy:hover { background: hsl(var(--ink) / .06); border-color: hsl(var(--ink) / .45); }
-[data-skin="editorial"] .msg-copy.copied { color: #faf9f5; background: hsl(var(--ink)); border-color: hsl(var(--ink)); }

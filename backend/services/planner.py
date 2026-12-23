@@ -10,7 +10,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 from dateutil import parser as date_parser
 
-from backend.documents import pdf_signature, read_pdf
+from backend.rag.documents import pdf_signature, read_pdf
 from backend.services import _gen
 
 _HOURS_PER_DAY: int = 2
@@ -107,11 +107,6 @@ def summarize_pdfs_ex(subject: str, pdfs: list[str], model: str | None = None,
     return _collect(names, results)
 
 
-def summarize_pdfs(subject: str, pdfs: list[str], model: str | None = None, owner: str | None = None) -> dict[str, str]:
-    """Back-compat: {pdf_name: summary} only (see :func:`summarize_pdfs_ex`)."""
-    return summarize_pdfs_ex(subject, pdfs, model, owner)[0]
-
-
 def summarize_named_texts_ex(items: list[tuple[str, str]], model: str | None = None):
     """Summarize uploaded (name, text) documents -> ({name: summary}, llm_public)."""
     items = [(n, t) for n, t in (items or []) if t and t.strip()][:MAX_PDFS]
@@ -120,11 +115,6 @@ def summarize_named_texts_ex(items: list[tuple[str, str]], model: str | None = N
     names = [n for n, _ in items]
     results = _run_parallel([lambda n=n, t=t: _summarize_text(n, t, model=model) for n, t in items])
     return _collect(names, results)
-
-
-def summarize_named_texts(items: list[tuple[str, str]], model: str | None = None) -> dict[str, str]:
-    """Back-compat: {name: summary} only."""
-    return summarize_named_texts_ex(items, model)[0]
 
 
 def _days_until(target_date: str) -> tuple[datetime.date, datetime.date, int]:
@@ -265,18 +255,3 @@ def generate_plan_from_topic_ex(topic: str, target_date: str, model: str | None 
         raise PlannerError("Enter a topic to plan for.")
     start, target, days = _days_until(target_date)
     return _call_plan(_topic_plan_prompt(topic, start, target, days), model)
-
-
-def generate_plan(subject: str, pdfs: list[str], target_date: str, model: str | None = None, owner: str | None = None) -> str:
-    """Back-compat: plan markdown only (see :func:`generate_plan_ex`)."""
-    return generate_plan_ex(subject, pdfs, target_date, model, owner)[0]
-
-
-def generate_plan_from_texts(label: str, items: list[tuple[str, str]], target_date: str, model: str | None = None) -> str:
-    """Back-compat: plan markdown only."""
-    return generate_plan_from_texts_ex(label, items, target_date, model)[0]
-
-
-def generate_plan_from_topic(topic: str, target_date: str, model: str | None = None) -> str:
-    """Back-compat: plan markdown only."""
-    return generate_plan_from_topic_ex(topic, target_date, model)[0]

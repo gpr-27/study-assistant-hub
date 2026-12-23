@@ -1,0 +1,11 @@
+*
+!backend
+!frontend
+!api
+!data/index
+!documents
+!requirements.txt
+documents/user__*
+data/index/user__*
+**/__pycache__
+**/.DS_Store

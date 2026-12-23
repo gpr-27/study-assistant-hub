@@ -9,7 +9,7 @@
   "functions": {
     "api/index.py": {
       "maxDuration": 60,
-      "excludeFiles": "{tests/**,frontend/**,dist/**,interview/**,GPR/**,legacy/**,faiss_index/**,.github/**,.venv/**,.playwright-mcp/**,.pytest_cache/**,documents/user__*/**,data/index/user__*/**,**/__pycache__/**,*.md,run.py,frontend_server.py}"
+      "excludeFiles": "{tests/**,evals/**,frontend/**,dist/**,notes/**,.github/**,.venv/**,.playwright-mcp/**,.pytest_cache/**,documents/user__*/**,data/index/user__*/**,**/__pycache__/**,docs/**,*.md,run.py}"
     }
   },
   "rewrites": [

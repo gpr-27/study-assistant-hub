@@ -8,7 +8,7 @@
 * ``TTLCache``        — tiny bounded, thread-safe cache (callers key it by owner + params).
 * ``read_upload``     — size-limited, type-checked reading of an uploaded PDF.
 
-Every LLM call goes through ``backend.llm_chain.chat`` (looked up at call time, so tests can patch it).
+Every LLM call goes through ``backend.llm.llm_chain.chat`` (looked up at call time, so tests can patch it).
 ``LLMChainError`` is NOT caught here: backend.main maps it to a friendly 503.
 """
 from __future__ import annotations
@@ -21,10 +21,11 @@ import time
 from collections import OrderedDict
 from typing import Any, Callable
 
-from backend import config, deadline, llm_chain, privacy
+from backend.core import config, deadline, privacy
+from backend.llm import llm_chain
 
 # Total wall-clock budget for one logical generation (sample + repair + re-sample). Vercel kills a
-# function at 60 s, so serverless gets a tighter default; the per-request deadline (backend.deadline)
+# function at 60 s, so serverless gets a tighter default; the per-request deadline (backend.core.deadline)
 # further limits it when earlier steps of the same request already used time.
 DEFAULT_BUDGET_S: float = 55.0
 SERVERLESS_BUDGET_S: float = 40.0
@@ -117,10 +118,10 @@ def _closers(s: str) -> str | None:
 def _loads(s: str) -> Any:
     try:
         v = json.loads(s)
-    except (ValueError, TypeError):
+    except (ValueError, TypeError, RecursionError):           # RecursionError: absurdly deep nesting
         try:
             v = json.loads(_TRAILING_COMMA_RE.sub(r"\1", s))
-        except (ValueError, TypeError):
+        except (ValueError, TypeError, RecursionError):
             return None
     return v if isinstance(v, (dict, list)) else None
 
@@ -203,7 +204,6 @@ def generate_json(system: str, prompt: str, *, shape: Callable[[Any], Any], max_
         return budget_s - (time.monotonic() - t0)
 
     skipped: list[str] = []
-    last: llm_chain.ChatResult | None = None
     for sample in range(max(1, max_samples)):
         rem = remaining()
         if sample and rem < _MIN_RETRY_BUDGET_S:
@@ -212,7 +212,6 @@ def generate_json(system: str, prompt: str, *, shape: Callable[[Any], Any], max_
                              temperature=temperature, json_mode=True, effort=effort, sensitive=sensitive,
                              deadline_s=deadline.clamp(max(5.0, min(llm_chain.CHAIN_DEADLINE_S, rem))))
         skipped.extend(res.skipped)
-        last = res
         data = parse_json(res.text)
         if data is None and remaining() >= _MIN_RETRY_BUDGET_S:
             fix = llm_chain.chat(
@@ -225,7 +224,6 @@ def generate_json(system: str, prompt: str, *, shape: Callable[[Any], Any], max_
             data = parse_json(fix.text)
             if data is not None:
                 res = fix
-                last = fix
         if data is None:
             continue
         shaped = shape(data)

@@ -12,9 +12,9 @@ next-exam questions. The model output is validated against a strict shape:
 Malformed items are dropped (never raised on); predictions are capped at
 ``_MAX_PREDICTIONS`` and likelihoods normalised to high|medium|low.
 """
-from backend import deadline, llm_chain, privacy
-from backend.config import require_llm_key
-from backend.llm_chain import LLMChainError
+from backend.core import deadline, privacy
+from backend.core.config import require_llm_key
+from backend.llm import llm_chain
 from backend.services.llm_json import extract_json
 
 _VALID_LIKELIHOODS: tuple[str, str, str] = ("high", "medium", "low")

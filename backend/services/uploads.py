@@ -33,7 +33,6 @@ Design notes:
 from __future__ import annotations
 
 import json
-import logging
 import math
 import os
 import re
@@ -47,11 +46,10 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Protocol
 
-from backend import config, db
+from backend.core import config
 from backend.services import subjects as subjects_service
 from backend.services.subjects import SubjectError, _env_int
-
-log = logging.getLogger(__name__)
+from backend.storage import db
 
 # ---- limits -------------------------------------------------------------------------------
 CHUNK_SIZE = _env_int("UPLOAD_CHUNK_BYTES", 3_000_000)        # < 3.5 MB: under Vercel's 4.5 MB body cap
@@ -103,7 +101,6 @@ class Store(Protocol):
     def get(self, owner: str, upload_id: str) -> dict | None: ...
     def put_chunk(self, owner: str, upload_id: str, index: int, data: bytes) -> int: ...
     def chunk_lengths(self, owner: str, upload_id: str) -> dict[int, int]: ...
-    def read_all(self, owner: str, upload_id: str, total: int) -> bytes: ...
     def assemble(self, owner: str, upload_id: str, total: int, out) -> tuple[int, str]: ...
     def try_lock(self, owner: str, upload_id: str) -> tuple[str, dict | None]: ...
     def unlock(self, owner: str, upload_id: str) -> None: ...
@@ -162,12 +159,6 @@ class MongoStore:
     def chunk_lengths(self, owner: str, upload_id: str) -> dict[int, int]:
         rows = self.chunks.find({"upload_id": upload_id, "owner": owner}, {"index": 1, "length": 1})
         return {int(r["index"]): int(r.get("length", 0)) for r in rows}
-
-    def read_all(self, owner: str, upload_id: str, total: int) -> bytes:
-        parts: dict[int, bytes] = {}
-        for r in self.chunks.find({"upload_id": upload_id, "owner": owner}):
-            parts[int(r["index"])] = bytes(r["data"])
-        return b"".join(parts[i] for i in range(total))
 
     def assemble(self, owner: str, upload_id: str, total: int, out) -> tuple[int, str]:
         """Append the chunks in order to the open binary file ``out``, one chunk in memory at a time.
@@ -299,12 +290,6 @@ class TempStore:
         if self.get(owner, upload_id) is None:
             return {}
         return {int(p.stem): p.stat().st_size for p in d.glob("*.part")}
-
-    def read_all(self, owner: str, upload_id: str, total: int) -> bytes:
-        d = self._dir(upload_id)
-        if self.get(owner, upload_id) is None:
-            raise SubjectError("Upload not found.", 404)
-        return b"".join((d / f"{i:06d}.part").read_bytes() for i in range(total))
 
     def assemble(self, owner: str, upload_id: str, total: int, out) -> tuple[int, str]:
         import hashlib
@@ -439,7 +424,7 @@ def _assemble_and_add(store: Store, owner: str, upload_id: str, session: dict, s
     """Stream the chunks into a temp file next to the subject folders (same filesystem, so the final
     step is a rename), verify size + sha256 computed on the way, then index it from disk. Peak memory
     is one chunk plus pypdf's working set, never the whole file."""
-    from backend import documents
+    from backend.rag import documents
 
     root = documents._user_root()
     root.mkdir(parents=True, exist_ok=True)

@@ -25,8 +25,10 @@ import time
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from backend import db, documents, prefs, vector_store
-from backend.documents import DocumentError, restore_uploaded_pdf, save_pdf
+from backend.rag import documents, vector_store
+from backend.rag.documents import DocumentError, save_pdf
+from backend.services import prefs
+from backend.storage import db
 
 log = logging.getLogger(__name__)
 
@@ -49,7 +51,7 @@ def _env_int0(name: str, default: int) -> int:
 
 # ---- limits (env-overridable; Vercel itself caps a request body at ~4.5 MB, so big files travel
 # in <= 3 MB pieces - see services/uploads.py). 0 = unlimited where noted. Documented in
-# .env.example and DEPLOYMENT.md; the SPA text is generated from ``public_limits()``. ----
+# .env.example and docs/DEPLOYMENT.md; the SPA text is generated from ``public_limits()``. ----
 MAX_FILES_PER_REQUEST = _env_int("UPLOAD_MAX_FILES", 50)
 MAX_FILE_BYTES = _env_int("UPLOAD_MAX_FILE_MB", 200) * 1024 * 1024
 MAX_TOTAL_BYTES = _env_int0("UPLOAD_MAX_TOTAL_MB", 0) * 1024 * 1024          # 0 = no per-upload total cap
@@ -66,7 +68,7 @@ UPLOAD_PARALLEL_CHUNKS = 3                                                   # c
 
 def public_limits() -> dict:
     """The limits the SPA shows and enforces client-side (single source of truth = this module)."""
-    from backend import config
+    from backend.core import config
     from backend.services import uploads
 
     mb = 1024 * 1024
@@ -637,7 +639,7 @@ def _touch(owner: str) -> None:
     """Bump the owner's write epoch (local + shared) so cached views (Library, subjects) refresh."""
     try:
         db._bump(owner)
-        from backend import cache
+        from backend.storage import cache
         cache.bump_epoch(owner)
     except Exception:  # noqa: BLE001
         log.debug("epoch bump failed", exc_info=True)
@@ -927,31 +929,3 @@ def purge_orphan_guest_uploads(budget_s: float = 30.0, stats: dict | None = None
                 except Exception:  # noqa: BLE001
                     log.warning("Could not delete an orphan guest upload", exc_info=True)
     return removed
-
-
-# ---------------------------------------------------------------------------
-# startup restore (legacy long-lived hosts only; not used on serverless)
-# ---------------------------------------------------------------------------
-def restore_uploaded_pdfs() -> int:
-    """Re-hydrate the user documents root from MongoDB-stored uploads. Returns the count restored.
-
-    Only meaningful on a long-lived host. Each PDF is restored to its owner-namespaced path
-    (``user__{owner}__{subject}/``) so uploads remain scoped per user; owner-less legacy
-    records are skipped (restoring them to the flat path would publish them as bundled).
-    """
-    restored = 0
-    skipped_ownerless = 0
-    for owner, subject, filename, data in db.iter_uploaded_pdfs():
-        if not owner:
-            skipped_ownerless += 1
-            continue
-        try:
-            if restore_uploaded_pdf(subject, filename, data, owner):
-                restored += 1
-        except OSError as exc:
-            log.warning("Could not restore uploaded PDF %s/%s: %s", subject, filename, exc)
-    if skipped_ownerless:
-        log.warning("Skipped %d owner-less uploaded PDF(s) from MongoDB (legacy records).", skipped_ownerless)
-    if restored:
-        log.info("Restored %d uploaded PDF(s) from MongoDB.", restored)
-    return restored

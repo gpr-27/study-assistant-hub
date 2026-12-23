@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Pre-bake the NotebookLM-style session-start overview for each bundled subject.
 
-Run locally (needs at least one provider key in .env — see backend/llm_chain.py):
+Run locally (needs at least one provider key in .env — see backend/llm/llm_chain.py):
 
     python scripts/prebake_overviews.py                 # only subjects WITHOUT an overview.json
     python scripts/prebake_overviews.py --force         # regenerate everything (costs quota)
@@ -71,7 +71,7 @@ def parse_card(raw: str) -> dict:
 
 def subject_body(subject: str) -> tuple[str, int]:
     """(clipped text of the first few PDFs, total PDF count) for a bundled subject."""
-    from backend.documents import clip_to_tokens, list_pdf_names, read_pdf
+    from backend.rag.documents import clip_to_tokens, list_pdf_names, read_pdf
 
     names = list_pdf_names(subject, None)
     parts: list[str] = []
@@ -85,7 +85,7 @@ def subject_body(subject: str) -> tuple[str, int]:
 
 def generate(subject: str) -> dict:
     """One chain call -> ``{overview, questions, sources, llm}``. Raises on failure/empty."""
-    from backend import llm_chain
+    from backend.llm import llm_chain
 
     body, n_pdfs = subject_body(subject)
     if not body.strip():
@@ -107,7 +107,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--dry-run", action="store_true", help="list what would be generated; make no LLM calls")
     args = ap.parse_args(argv)
 
-    from backend.documents import list_subjects
+    from backend.rag.documents import list_subjects
 
     subjects = [s for s in list_subjects(None) if not args.only or s in args.only]
     todo = [s for s in subjects if args.force or not overview_path(s).is_file()]

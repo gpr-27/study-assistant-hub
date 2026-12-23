@@ -1,0 +1,124 @@
+{
+ "date": "2026-12-23",
+ "machine": "macOS-27.3.1-arm64-arm-64bit",
+ "python": "3.12.13",
+ "versions": {
+  "numpy": "2.5.4",
+  "faiss": "1.16.1",
+  "chromadb": "1.5.9"
+ },
+ "rows": [
+  {
+   "chunks": 135,
+   "engine": "NumPy exact (the app)",
+   "p50_ms": 0.008,
+   "p95_ms": 0.015,
+   "build_s": 0.0,
+   "recall@8": 1.0
+  },
+  {
+   "chunks": 135,
+   "engine": "FAISS flat (exact)",
+   "p50_ms": 0.011,
+   "p95_ms": 0.013,
+   "build_s": 0.001,
+   "recall@8": 1.0
+  },
+  {
+   "chunks": 135,
+   "engine": "FAISS HNSW",
+   "p50_ms": 0.034,
+   "p95_ms": 0.085,
+   "build_s": 0.01,
+   "recall@8": 1.0
+  },
+  {
+   "chunks": 135,
+   "engine": "Chroma",
+   "p50_ms": 0.625,
+   "p95_ms": 2.44,
+   "build_s": 0.344,
+   "recall@8": 1.0
+  },
+  {
+   "chunks": 1000,
+   "engine": "NumPy exact (the app)",
+   "p50_ms": 0.027,
+   "p95_ms": 0.086,
+   "build_s": 0.0,
+   "recall@8": 1.0
+  },
+  {
+   "chunks": 1000,
+   "engine": "FAISS flat (exact)",
+   "p50_ms": 0.072,
+   "p95_ms": 0.158,
+   "build_s": 0.0,
+   "recall@8": 1.0
+  },
+  {
+   "chunks": 1000,
+   "engine": "FAISS HNSW",
+   "p50_ms": 0.054,
+   "p95_ms": 0.075,
+   "build_s": 0.144,
+   "recall@8": 0.999
+  },
+  {
+   "chunks": 1000,
+   "engine": "Chroma",
+   "p50_ms": 0.692,
+   "p95_ms": 0.973,
+   "build_s": 0.194,
+   "recall@8": 1.0
+  },
+  {
+   "chunks": 10000,
+   "engine": "NumPy exact (the app)",
+   "p50_ms": 0.974,
+   "p95_ms": 2.547,
+   "build_s": 0.0,
+   "recall@8": 1.0
+  },
+  {
+   "chunks": 10000,
+   "engine": "FAISS flat (exact)",
+   "p50_ms": 0.881,
+   "p95_ms": 2.219,
+   "build_s": 0.011,
+   "recall@8": 1.0
+  },
+  {
+   "chunks": 10000,
+   "engine": "FAISS HNSW",
+   "p50_ms": 0.288,
+   "p95_ms": 1.308,
+   "build_s": 13.864,
+   "recall@8": 0.932
+  },
+  {
+   "chunks": 10000,
+   "engine": "Chroma",
+   "p50_ms": 1.816,
+   "p95_ms": 3.534,
+   "build_s": 13.652,
+   "recall@8": 0.784
+  },
+  {
+   "chunks": 100000,
+   "engine": "NumPy exact (the app)",
+   "p50_ms": 11.082,
+   "p95_ms": 26.462,
+   "build_s": 0.002,
+   "recall@8": 1.0
+  },
+  {
+   "chunks": 100000,
+   "engine": "FAISS flat (exact)",
+   "p50_ms": 12.766,
+   "p95_ms": 34.934,
+   "build_s": 0.216,
+   "recall@8": 1.0
+  }
+ ]
+}

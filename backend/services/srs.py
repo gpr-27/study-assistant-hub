@@ -28,7 +28,6 @@ MATURE_DAYS = 21
 _Q = {"hard": 3, "good": 4, "easy": 5}
 _FIRST = {"hard": 1, "good": 1, "easy": 3}
 _SECOND = {"hard": 3, "good": 6, "easy": 8}
-RATING_SCORE = {"again": 0.0, "hard": 0.5, "good": 1.0, "easy": 1.0}
 
 
 def card_ids(cards: list[dict]) -> list[str]:

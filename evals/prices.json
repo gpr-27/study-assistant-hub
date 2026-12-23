@@ -1,0 +1,11 @@
+{
+  "checked": "2026-12-23",
+  "sources": ["https://console.groq.com/docs/models", "https://ai.google.dev/gemini-api/docs/pricing"],
+  "note": "List prices of the paid tier. The evaluation runs used free tiers, so these are estimates, not bills.",
+  "usd_per_million": {
+    "openai/gpt-oss-120b": [0.33, 0.71],
+    "openai/gpt-oss-20b": [0.17, 0.36],
+    "qwen/qwen3.8-27b": [0.80, 4.00],
+    "gemini-3.1-flash-lite": [0.25, 1.50]
+  }
+}

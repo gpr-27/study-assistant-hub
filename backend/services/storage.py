@@ -15,7 +15,7 @@ import logging
 import os
 import time
 
-from backend import db
+from backend.storage import db
 
 log = logging.getLogger(__name__)
 

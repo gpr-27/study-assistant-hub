@@ -13,7 +13,7 @@ Throwaway-but-kept verification script. It:
 Secrets are never printed (only statuses/lengths). Needs network + .env with a Clerk DEV
 instance (pk_test_/sk_test_). One real LLM call is made unless --no-llm is passed.
 
-    ./venv/bin/python scripts/clerk_e2e.py [--port 8851] [--no-llm] [--skip-expiry]
+    .venv/bin/python scripts/clerk_e2e.py [--port 8851] [--no-llm] [--skip-expiry]
 """
 from __future__ import annotations
 
@@ -135,10 +135,10 @@ def hdr(token: str | None = None, guest: str | None = None) -> dict:
 
 
 def inprocess_jwks_checks(token: str) -> None:
-    """JWKS cache / outage behaviour using backend.auth directly (counts real network fetches)."""
+    """JWKS cache / outage behaviour using backend.core.auth directly (counts real network fetches)."""
     import jwt
 
-    from backend import auth, config
+    from backend.core import auth, config
 
     auth._jwks_client.cache_clear()
     auth._token_cache.clear()
@@ -216,7 +216,7 @@ def inprocess_jwks_checks(token: str) -> None:
 
 def cleanup_mongo(owner_ids: list[str], guest_ids: list[str]) -> dict:
     """Targeted delete: ONLY docs whose owner is one of our throwaway ids (or those guest records)."""
-    from backend import db
+    from backend.storage import db
 
     out: dict = {}
     database = db.get_db()
@@ -253,8 +253,8 @@ def main() -> int:
         ua, ub = clerk.create_user("A"), clerk.create_user("B")
         users = [ua, ub]
         check(ua["id"].startswith("user_") and ub["id"] != ua["id"], "created 2 Clerk test users")
-        sid_a, tok_a = clerk.session_token(ua["id"])
-        sid_b, tok_b = clerk.session_token(ub["id"])
+        _, tok_a = clerk.session_token(ua["id"])
+        _, tok_b = clerk.session_token(ub["id"])
         # a very short-lived token for the expiry test (falls back to waiting if Clerk ignores it)
         try:
             _, tok_short = clerk.session_token(ua["id"], expires_in=30)  # Clerk's minimum custom lifetime
@@ -264,7 +264,6 @@ def main() -> int:
         print(f"        token header alg={h.get('alg')} kid={'yes' if h.get('kid') else 'no'}; "
               f"claims={sorted(p)}; lifetime={p['exp']-p['iat']}s; "
               f"iss_host_matches_pk={p.get('iss','').startswith('https://')}", flush=True)
-        minted_at = time.time()
 
         procs.append(start_server(args.port))
         c = httpx.Client(base_url=base, timeout=120)
@@ -303,8 +302,8 @@ def main() -> int:
             "truncated signature": f"{hh}.{pp}.{sig[:10]}",
         }
         try:
-            from cryptography.hazmat.primitives.asymmetric import rsa
             import jwt
+            from cryptography.hazmat.primitives.asymmetric import rsa
             k = rsa.generate_private_key(public_exponent=65537, key_size=2048)
             claims = dict(json.loads(unb64(pp)))
             claims["iss"] = "https://evil.example.com"
@@ -363,7 +362,7 @@ def main() -> int:
         items_b = r.json() if r.status_code == 200 else []
         items_b = items_b.get("items", items_b) if isinstance(items_b, dict) else items_b
         check(r.status_code == 200 and chat_id not in [i.get("id") for i in items_b], "B does NOT see A's chat in history", f"{r.status_code}")
-        from backend import db
+        from backend.storage import db
         database = db.get_db()
         if database is not None and chat_id:
             doc = database["chats"].find_one({"_id": db.oid(chat_id)}, {"owner": 1})

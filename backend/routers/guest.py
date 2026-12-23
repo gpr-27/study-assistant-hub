@@ -24,10 +24,11 @@ from collections import deque
 
 from fastapi import APIRouter, HTTPException, Request
 
-from backend import config, db
-from backend.auth import GUEST_HEADER, require_clerk_user
-from backend.schemas import GuestMigrateResponse, GuestResponse
+from backend.core import config
+from backend.core.auth import GUEST_HEADER, require_clerk_user
+from backend.core.schemas import GuestMigrateResponse, GuestResponse
 from backend.services import subjects as subjects_service
+from backend.storage import db
 
 router = APIRouter(prefix="/api/guest", tags=["guest"])
 

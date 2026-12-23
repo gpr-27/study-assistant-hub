@@ -8,7 +8,7 @@ from __future__ import annotations
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 
-from backend.auth import current_owner
+from backend.core.auth import current_owner
 from backend.services.progress import ProgressError, build_summary, record_attempt
 
 router = APIRouter(prefix="/api/progress", tags=["progress"])

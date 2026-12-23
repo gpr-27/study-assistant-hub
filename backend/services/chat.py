@@ -1,6 +1,6 @@
 """Chat (RAG) service: subject / topic / uploaded-PDF study assistant — stateless & streaming.
 
-Built on ``backend.llm_chain`` (the 5-key provider chain); no langchain / groq SDK.
+Built on ``backend.llm.llm_chain`` (the 5-key provider chain); no langchain / groq SDK.
 
 Serverless-safe design
   * There is NO process-global session registry. A ``session_id`` is a *signed token* that
@@ -42,11 +42,14 @@ from dataclasses import dataclass, field
 from typing import AsyncIterator
 from uuid import uuid4
 
-from backend import agentic_rag, cache, config, db, llm_chain, privacy
-from backend.auth import LOCAL_OWNER
-from backend.documents import list_pdf_names
-from backend.errors import llm_http_status, llm_unavailable
-from backend.llm_chain import LLMChainError
+from backend.core import config, privacy, trace
+from backend.core.auth import LOCAL_OWNER
+from backend.core.errors import llm_http_status, llm_unavailable
+from backend.llm import llm_chain
+from backend.llm.llm_chain import LLMChainError
+from backend.rag import agentic_rag
+from backend.rag.documents import list_pdf_names
+from backend.storage import cache, db
 
 log = logging.getLogger(__name__)
 
@@ -445,36 +448,6 @@ async def _llm_title(message: str, answer: str, deadline_s: float = 4.0) -> str 
         return None
 
 
-async def _autoname(session: Session, message: str, answer: str) -> None:
-    """Give a new chat a concise LLM title (best-effort; runs after the answer was delivered)."""
-    if not session.chat_id:
-        return
-    prompt = (
-        "Create a short, specific title for this conversation in 3 to 6 words. "
-        "Reply with ONLY the title — no quotation marks and no trailing punctuation.\n\n"
-        f"User: {message[:500]}\nAssistant: {answer[:500]}"
-    )
-    try:
-        res = await llm_chain.achat("You write short conversation titles.", [{"role": "user", "content": prompt}],
-                                    max_tokens=2048, temperature=0.3, deadline_s=12.0,
-                                    sensitive=privacy.current())
-        title = " ".join(res.text.strip().strip('"').strip("'").strip().rstrip(".").split())[:80]
-        if not title:
-            return
-        coll = _chats_collection()
-        oid = db._oid(session.chat_id)
-        if coll is not None and oid is not None:
-            # Only replace the PROVISIONAL title: if the user renamed the chat meanwhile, keep theirs.
-            try:
-                await asyncio.to_thread(coll.update_one,
-                                        {"_id": oid, "owner": session.owner, "title": message[:60]},
-                                        {"$set": {"title": title}})
-            finally:
-                db._bump(session.owner)
-    except Exception:  # noqa: BLE001 — keep the provisional title if naming fails
-        log.debug("Auto-naming failed.", exc_info=True)
-
-
 # --------------------------------------------------------------------------------------
 # Personas / history rendering
 # --------------------------------------------------------------------------------------
@@ -545,7 +518,7 @@ def start_subject_session(subject: str, model: str | None = None, owner: str = L
     asked to build an artifact (the regex gate inside chat_tools keeps ordinary questions free).
     ``model`` is accepted for API compatibility and ignored — the provider chain picks the model.
     """
-    from backend import vector_store
+    from backend.rag import vector_store
 
     if subject != agentic_rag.ALL_SUBJECTS:
         vector_store.get_subject_retriever(subject, _RETRIEVE_K, owner)
@@ -566,11 +539,13 @@ def start_topic_session(topic: str, model: str | None = None, owner: str = LOCAL
 
 
 def _pdf_chunks(file_bytes: bytes, filename: str) -> list[dict]:
-    from backend import vector_store
-    from backend.documents import extract_pdf_pages
+    from backend.rag import vector_store
+    from backend.rag.documents import PdfTooLongError, extract_pdf_pages
 
     try:
         pages = extract_pdf_pages(file_bytes)
+    except PdfTooLongError:
+        raise                                      # the router answers 413
     except Exception as exc:  # noqa: BLE001 — corrupt/encrypted PDF
         raise ChatSessionError("That file could not be read as a PDF.") from exc
     chunks = vector_store.chunk_pages([(filename, pages)])
@@ -587,7 +562,7 @@ def _pdf_chunks(file_bytes: bytes, filename: str) -> list[dict]:
 
 
 def _pdf_index(chunks: list[dict], key: str):
-    from backend import vector_store
+    from backend.rag import vector_store
 
     return vector_store.VectorIndex(f"oneoff-{key}", chunks)       # lexical (BM25) — no embeddings needed
 
@@ -663,7 +638,7 @@ def _prepare(session: Session) -> tuple[object | None, str]:
                 _SUBJECT_PERSONA_BASE + "\n\nYou are searching across ALL of the student's subjects; "
                 "passage headers show the file each one comes from.")
     if session.mode == "subject" and session.subject:
-        from backend import vector_store
+        from backend.rag import vector_store
 
         retriever = vector_store.get_subject_retriever(session.subject, _RETRIEVE_K, session.owner)
         return retriever, _subject_persona(session.subject, session.owner)
@@ -792,13 +767,6 @@ def parse_followups(raw: str) -> list[str]:
             if 3 <= len(q) <= 100 and q.lower() not in {o.lower() for o in out}:
                 out.append(q)
     return out[:3]
-
-
-def strip_followups(text: str) -> tuple[str, list[str]]:
-    """Non-streaming twin: ``(visible text, followups)``."""
-    f = FollowupFilter()
-    visible = f.feed(text or "") + f.finish()
-    return visible.strip(), f.followups()
 
 
 def citations_from(docs: list) -> list[dict]:
@@ -981,7 +949,8 @@ async def stream_turn(session: Session, message: str, tool: str | None = None,
             ctx = {"owner": session.owner, "subject": session.subject, "topic": session.topic}
             answers: list[str] = []
             for one in intents:
-                tr = await asyncio.to_thread(chat_tools.run_tool, ctx, one, message)
+                with trace.span("execute_tool", **{"gen_ai.tool.name": one.get("tool")}):
+                    tr = await asyncio.to_thread(chat_tools.run_tool, ctx, one, message)
                 if tr is None:
                     continue    # this tool declined (e.g. PDF session with no topic) → skip, no phantom row
                 starting = {"kind": "tool", "tool": one.get("tool"), "title": f"Calling {one.get('tool')}…"}
@@ -1015,7 +984,6 @@ async def stream_turn(session: Session, message: str, tool: str | None = None,
                 system, msgs = _SMALLTALK_PERSONA, [*hist, {"role": "user", "content": message}]
             elif retriever is not None:
                 full_persona = f"{persona}\n\n{artifact_block}" if artifact_block else persona
-                queries = agentic_rag.heuristic_queries(message, hist) or [message]
                 if config.AGENTIC_RAG_MAX_ITERS > 1:
                     # Opt-in slow path: LLM rewrite / grade / correct loop (blocking → worker thread).
                     got = await asyncio.to_thread(agentic_rag.gather, retriever, message, hist,
@@ -1026,7 +994,7 @@ async def stream_turn(session: Session, message: str, tool: str | None = None,
                     docs, context, sources = got.docs, got.context, got.sources
                 else:
                     # Default path: plan -> hybrid retrieve -> rerank/MMR/neighbours -> confidence (no LLM call
-                    # unless retrieval is weak). Steps stream as they happen. See backend/agentic_rag.py.
+                    # unless retrieval is weak). Steps stream as they happen. See backend/rag/agentic_rag.py.
                     async for e in agentic_rag.retrieve_events(retriever, message, hist, budget_s=_RETRIEVAL_BUDGET_S):
                         if e["type"] == "step":
                             steps.append(e["step"])

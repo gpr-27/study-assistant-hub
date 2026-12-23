@@ -1,0 +1,1313 @@
+{
+ "date": "2026-12-23",
+ "config": "full",
+ "model": "groq:openai/gpt-oss-120b",
+ "dataset_version": "1.0.0",
+ "temperature": 0.3,
+ "rows": [
+  {
+   "id": "math-single-3",
+   "category": "single",
+   "answer": "No. Having the same number of rows and columns (both 3 × 2) is only a necessary condition for equality; the matrices must also have identical entries in every position to be equal [1].",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-1.pdf",
+     1,
+     3
+    ],
+    [
+     "Lec-1.pdf",
+     20,
+     22
+    ],
+    [
+     "Lec-2.pdf",
+     28,
+     28
+    ]
+   ],
+   "cited": [
+    1
+   ],
+   "abstained": false,
+   "ttft_ms": 3106.582583001,
+   "total_ms": 3223.630291991867,
+   "hit8": true,
+   "recall8": 1.0,
+   "cite_total": 1,
+   "cite_valid": 1,
+   "confidence": 0.765,
+   "usage": {
+    "calls": 1,
+    "in": 4560,
+    "out": 126,
+    "models": [
+     "openai/gpt-oss-120b"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer says No, same dimensions are only necessary, and entries must match in every position, which covers both key points without contradicting the reference.",
+    "model": "claude-haiku-5-5"
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "unsupported": [],
+    "n_claims": 3,
+    "relevance": 5,
+    "completeness": 5,
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-multi-3",
+   "category": "multi",
+   "answer": "Yes. Tossing a fair coin three times satisfies all the conditions for a **binomial experiment**:\n\n* **Finite number of trials** – there are exactly 3 tosses.  \n* **Independence** – each toss does not affect the others.  \n* **Two outcomes per trial** – each toss results in *success* (head) or *failure* (tail).  \n* **Constant success probability** – for a fair coin the probability of a head on any toss is \\(p = 0.5\\) and stays the same for all three tosses.  \n\nThus the experiment is binomial with parameters **\\(n = 3\\)** (number of trials) and **\\(p = 0.5\\)** (probability of a head on each trial) [2][2].",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-2.pdf",
+     13,
+     16
+    ],
+    [
+     "Lec-2.pdf",
+     3,
+     5
+    ],
+    [
+     "Lec-2.pdf",
+     18,
+     18
+    ],
+    [
+     "Lec-2.pdf",
+     21,
+     21
+    ],
+    [
+     "Lec-2.pdf",
+     10,
+     10
+    ]
+   ],
+   "cited": [
+    2
+   ],
+   "abstained": false,
+   "ttft_ms": 1886.1991250014398,
+   "total_ms": 2166.5474159963196,
+   "hit8": true,
+   "recall8": 1.0,
+   "cite_total": 2,
+   "cite_valid": 2,
+   "confidence": 0.551,
+   "usage": {
+    "calls": 1,
+    "in": 5016,
+    "out": 292,
+    "models": [
+     "openai/gpt-oss-120b"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer covers finite trials, independence, two outcomes with constant p, and gives n = 3 and p = 0.5 (equal to 1/2), matching the reference with no contradiction.",
+    "model": "claude-haiku-5-5"
+   },
+   "judge": {
+    "faithfulness": 0.625,
+    "unsupported": [
+     "Each toss is independent of the others.",
+     "For a fair coin, the probability of a head on each toss is p = 0.5.",
+     "The experiment is binomial with parameter p = 0.5 (probability of a head on each trial)."
+    ],
+    "n_claims": 8,
+    "relevance": 5,
+    "completeness": 4,
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-compare-3",
+   "category": "compare",
+   "answer": "Only **square matrices** can have an inverse.  A rectangular matrix does not possess an inverse because the products \\(BA\\) and \\(AB\\) can be defined and equal only when both matrices are square and of the same order【1†L3.1.10】.",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-1.pdf",
+     1,
+     4
+    ],
+    [
+     "Lec-1.pdf",
+     21,
+     22
+    ],
+    [
+     "Lec-1.pdf",
+     10,
+     10
+    ],
+    [
+     "Lec-2.pdf",
+     28,
+     28
+    ]
+   ],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 2624.5957920036744,
+   "total_ms": 2834.5514999964507,
+   "hit8": true,
+   "recall8": 1.0,
+   "cite_total": 0,
+   "cite_valid": 0,
+   "confidence": 0.579,
+   "usage": {
+    "calls": 1,
+    "in": 5044,
+    "out": 145,
+    "models": [
+     "openai/gpt-oss-120b"
+    ]
+   },
+   "grade": {
+    "coverage": 0.5,
+    "contradiction": false,
+    "correct": false,
+    "why": "The answer states rectangular matrices have no inverse but never says a square matrix can have one, only that inverses are restricted to square matrices, and it omits the AB = BA = I condition.",
+    "model": "claude-haiku-5-5"
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "unsupported": [],
+    "n_claims": 3,
+    "relevance": 5,
+    "completeness": 4,
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-followup-3",
+   "category": "followup",
+   "answer": "The notes state that a sequence of trials is a **Bernoulli trial** when all of the following hold:\n\n1. **Finite number of trials** – there is a fixed \\(n\\) (the total number of repetitions).  \n2. **Independence** – the outcome of any trial does not affect the others.  \n3. **Two possible outcomes** – each trial results in “success” or “failure”.  \n4. **Constant success probability** – the probability of success \\(p\\) (and thus failure \\(q=1-p\\)) is the same for every trial.  \n\nWhen these four conditions are satisfied, the number of successes \\(X\\) in the \\(n\\) trials follows a **binomial distribution**. The probability of obtaining **exactly \\(r\\) successes** is given by  \n\n\\[\nP(X=r)=\\binom{n}{r}\\,p^{\\,r}\\,q^{\\,n-r},\n\\qquad q=1-p,\\; r=0,1,\\dots ,n,\n\\]\n\nwhich is the formula listed for the binomial distribution in the notes [1].  \n\nSo, to write the chance of getting exactly \\(r\\) successes, plug the fixed \\(n\\), the constant success probability \\(p\\), and \\(r\\) into the expression \\(\\displaystyle \\binom{n}{r}p^{r}(1-p)^{\\,n-r}\\).",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-2.pdf",
+     2,
+     6
+    ],
+    [
+     "Lec-2.pdf",
+     25,
+     27
+    ],
+    [
+     "Lec-2.pdf",
+     13,
+     14
+    ],
+    [
+     "Lec-2.pdf",
+     16,
+     16
+    ],
+    [
+     "Lec-2.pdf",
+     8,
+     8
+    ]
+   ],
+   "cited": [
+    1
+   ],
+   "abstained": false,
+   "ttft_ms": 2340.601332994993,
+   "total_ms": 2784.2989579949062,
+   "hit8": true,
+   "recall8": 1.0,
+   "cite_total": 1,
+   "cite_valid": 1,
+   "confidence": 0.631,
+   "usage": {
+    "calls": 1,
+    "in": 5889,
+    "out": 390,
+    "models": [
+     "openai/gpt-oss-120b"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer gives P(X=r) = C(n,r) p^r q^(n-r) with q = 1-p, matching both key points and the reference with no conflicting statements.",
+    "model": "claude-haiku-5-5"
+   },
+   "judge": {
+    "faithfulness": 0.8888888888888888,
+    "unsupported": [
+     "The number of successes X in n Bernoulli trials follows a binomial distribution."
+    ],
+    "n_claims": 9,
+    "relevance": 5,
+    "completeness": 5,
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-ambiguous-3",
+   "category": "ambiguous",
+   "answer": "I couldn't find this in your notes.  \nFrom general knowledge (not from your notes): In matrix notation, a dash (or superscript “–”) after a matrix name often denotes the **inverse** of the matrix, written as \\(A^{-1}\\). It can also indicate a **negative** of the matrix when written as \\(-A\\). The specific meaning depends on the context in which it appears.",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-1.pdf",
+     1,
+     5
+    ],
+    [
+     "Lec-1.pdf",
+     10,
+     12
+    ],
+    [
+     "Lec-1.pdf",
+     7,
+     7
+    ],
+    [
+     "Lec-2.pdf",
+     3,
+     3
+    ],
+    [
+     "Lec-2.pdf",
+     21,
+     21
+    ]
+   ],
+   "cited": [],
+   "abstained": true,
+   "ttft_ms": 1427.2040840005502,
+   "total_ms": 1626.2858340051025,
+   "hit8": true,
+   "recall8": 0.5,
+   "cite_total": 0,
+   "cite_valid": 0,
+   "confidence": 0.365,
+   "usage": {
+    "calls": 1,
+    "in": 6117,
+    "out": 167,
+    "models": [
+     "openai/gpt-oss-120b"
+    ]
+   },
+   "grade": {
+    "coverage": 0.0,
+    "contradiction": true,
+    "correct": false,
+    "why": "The answer says a dash after a matrix denotes the inverse or negative, which contradicts the reference's transpose, and it never mentions the complement of an event.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-numeric-3",
+   "category": "numeric",
+   "answer": "**Solution**\n\nLet  \n\n* A = “at least one girl is chosen”  \n* B = “exactly two girls are chosen”.\n\nThe conditional probability required is  \n\n\\[\nP(B\\mid A)=\\frac{P(A\\cap B)}{P(A)} .\n\\]\n\nFrom the example in the notes:\n\n* Total ways to choose 4 students from 8 boys + 4 girls = \\(\\binom{12}{4}=495\\).  \n* Ways with **no** girl (all boys) = \\(\\binom{8}{4}=70\\).  \n  Hence  \n  \\[\n  P(A)=\\frac{495-70}{495}= \\frac{425}{495}= \\frac{85}{99}\\;[5].\n  \\]\n\n* Ways with **exactly** 2 girls = \\(\\binom{4}{2}\\times\\binom{8}{2}=6\\times28=168\\).  \n  Thus  \n  \\[\n  P(A\\cap B)=\\frac{168}{495}\\;[5].\n  \\]\n\nNow  \n\n\\[\nP(B\\mid A)=\\frac{168/495}{425/495}= \\frac{168}{425}\\approx0.395\\;[5].\n\\]\n\nSo, given that the committee contains at least one girl, the probability that it contains **exactly two girls** is \\(\\displaystyle \\frac{168}{425}\\) (about 39.5 %).",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-2.pdf",
+     5,
+     8
+    ],
+    [
+     "Lec-2.pdf",
+     24,
+     26
+    ],
+    [
+     "Lec-2.pdf",
+     14,
+     14
+    ],
+    [
+     "Lec-2.pdf",
+     28,
+     28
+    ],
+    [
+     "Lec-2.pdf",
+     18,
+     18
+    ]
+   ],
+   "cited": [
+    5
+   ],
+   "abstained": false,
+   "ttft_ms": 2329.0310410084203,
+   "total_ms": 2755.5950000096345,
+   "hit8": true,
+   "recall8": 1.0,
+   "cite_total": 3,
+   "cite_valid": 3,
+   "confidence": 0.886,
+   "usage": {
+    "calls": 1,
+    "in": 4573,
+    "out": 585,
+    "models": [
+     "openai/gpt-oss-120b"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer gives P(A)=85/99, P(A∩B)=168/495 (equal to 56/165 when reduced), and the final 168/425, all matching the reference.",
+    "model": "claude-haiku-5-5"
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "unsupported": [],
+    "n_claims": 9,
+    "relevance": 5,
+    "completeness": 5,
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-out-of-scope-3",
+   "category": "out_of_scope",
+   "answer": "I couldn't find this in your notes.  \n\nFrom general knowledge (not from your notes): High and low tides are caused by the gravitational pull of the Moon and the Sun on Earth's oceans. The Moon's gravity creates a bulge of water on the side of Earth facing it (high tide) and, due to inertia, a second bulge on the opposite side. As Earth rotates, coastal areas pass through these bulges, experiencing high and low tides. The Sun also exerts a gravitational force, reinforcing (spring tides) or weakening (neap tides) the lunar effect depending on its alignment with the Moon.",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-1.pdf",
+     1,
+     2
+    ],
+    [
+     "Lec-2.pdf",
+     1,
+     3
+    ],
+    [
+     "Lec-2.pdf",
+     19,
+     19
+    ],
+    [
+     "Lec-2.pdf",
+     14,
+     14
+    ],
+    [
+     "Lec-2.pdf",
+     12,
+     12
+    ],
+    [
+     "Lec-2.pdf",
+     7,
+     7
+    ],
+    [
+     "Lec-2.pdf",
+     18,
+     18
+    ]
+   ],
+   "cited": [],
+   "abstained": true,
+   "ttft_ms": 2430.845583003247,
+   "total_ms": 2701.6442500025732,
+   "hit8": null,
+   "recall8": null,
+   "cite_total": 0,
+   "cite_valid": 0,
+   "confidence": 0.097,
+   "usage": {
+    "calls": 2,
+    "in": 4018,
+    "out": 316,
+    "models": [
+     "openai/gpt-oss-120b"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer says it couldn't find the topic in the notes and explicitly labels its tide explanation as general knowledge, which matches the reference.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-near-miss-3",
+   "category": "near_miss",
+   "answer": "I couldn't find this in your notes.  \n\nFrom general knowledge (not from your notes): To solve a system \\(Ax = b\\) using Cramer's rule, compute the determinant \\(\\det(A)\\). For each variable \\(x_i\\), replace the \\(i\\)-th column of \\(A\\) with the vector \\(b\\) to form a matrix \\(A_i\\). Then \\(x_i = \\frac{\\det(A_i)}{\\det(A)}\\), provided \\(\\det(A) \\neq 0\\).",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-1.pdf",
+     12,
+     15
+    ],
+    [
+     "Lec-1.pdf",
+     4,
+     5
+    ],
+    [
+     "Lec-1.pdf",
+     7,
+     7
+    ],
+    [
+     "Lec-1.pdf",
+     20,
+     21
+    ],
+    [
+     "Lec-2.pdf",
+     7,
+     7
+    ]
+   ],
+   "cited": [],
+   "abstained": true,
+   "ttft_ms": 1919.1661670047324,
+   "total_ms": 2148.702417005552,
+   "hit8": null,
+   "recall8": null,
+   "cite_total": 0,
+   "cite_valid": 0,
+   "confidence": 0.356,
+   "usage": {
+    "calls": 1,
+    "in": 6857,
+    "out": 178,
+    "models": [
+     "openai/gpt-oss-120b"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer states the notes don't contain Cramer's rule and explicitly labels its explanation as general knowledge rather than from the notes, matching both key points without contradicting the reference.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-false-premise-3",
+   "category": "false_premise",
+   "answer": "I couldn't find this in your notes.  \nFrom general knowledge (not from your notes): Not every square matrix is invertible; only those that are nonsingular have an inverse. When an inverse exists, the quickest practical method is usually the **Gauss‑Jordan elimination** (i.e., augment the matrix with the identity and apply elementary row operations until the left side becomes the identity; the right side then is the inverse). This is essentially the method described in the notes for finding \\(A^{-1}\\) using elementary row operations, and it is generally faster than computing the adjugate or using determinant formulas for larger matrices.",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-1.pdf",
+     3,
+     6
+    ],
+    [
+     "Lec-1.pdf",
+     16,
+     19
+    ],
+    [
+     "Lec-1.pdf",
+     21,
+     22
+    ]
+   ],
+   "cited": [],
+   "abstained": true,
+   "ttft_ms": 4354.737166999257,
+   "total_ms": 4631.169917003717,
+   "hit8": true,
+   "recall8": 1.0,
+   "cite_total": 0,
+   "cite_valid": 0,
+   "confidence": 0.644,
+   "usage": {
+    "calls": 1,
+    "in": 5896,
+    "out": 215,
+    "models": [
+     "openai/gpt-oss-120b"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer states that not every square matrix is invertible, which matches both key points, and its Gauss-Jordan method description does not conflict with the reference.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-multilingual-3",
+   "category": "multilingual",
+   "answer": "No. Even when \\(A,B,C\\) are square matrices of the same order, the equality \\(AB = AC\\) does **not** guarantee that \\(B = C\\); the statement is false【1†L97】.",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-1.pdf",
+     22,
+     22
+    ],
+    [
+     "Lec-1.pdf",
+     2,
+     3
+    ],
+    [
+     "Lec-1.pdf",
+     10,
+     12
+    ],
+    [
+     "Lec-1.pdf",
+     14,
+     14
+    ],
+    [
+     "Lec-1.pdf",
+     16,
+     16
+    ],
+    [
+     "Lec-1.pdf",
+     4,
+     4
+    ]
+   ],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 1759.3717090057908,
+   "total_ms": 1930.0119590043323,
+   "hit8": true,
+   "recall8": 1.0,
+   "cite_total": 0,
+   "cite_valid": 0,
+   "confidence": 0.498,
+   "usage": {
+    "calls": 1,
+    "in": 4936,
+    "out": 141,
+    "models": [
+     "openai/gpt-oss-120b"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer clearly states that AB = AC does not guarantee B = C, matching key point 1 and not contradicting the reference.",
+    "model": "claude-haiku-5-5"
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "unsupported": [],
+    "n_claims": 2,
+    "relevance": 5,
+    "completeness": 3,
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-single-3",
+   "category": "single",
+   "answer": "The process is called **privilege escalation** – when a user changes to an effective ID that grants more rights than their original ID【1】.",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-1.pdf",
+     43,
+     45
+    ],
+    [
+     "Lec-1.pdf",
+     67,
+     68
+    ],
+    [
+     "Lec-2.pdf",
+     23,
+     27
+    ],
+    [
+     "Lec-1.pdf",
+     29,
+     31
+    ],
+    [
+     "Lec-2.pdf",
+     43,
+     43
+    ],
+    [
+     "Lec-2.pdf",
+     11,
+     11
+    ]
+   ],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 1146.7437079991214,
+   "total_ms": 1261.9517499988433,
+   "hit8": true,
+   "recall8": 1.0,
+   "cite_total": 0,
+   "cite_valid": 0,
+   "confidence": 0.638,
+   "usage": {
+    "calls": 1,
+    "in": 2293,
+    "out": 112,
+    "models": [
+     "openai/gpt-oss-120b"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer names 'privilege escalation' as the process of switching to an effective ID with more rights, matching key point 1 and the reference with no contradiction.",
+    "model": "claude-haiku-5-5"
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "unsupported": [],
+    "n_claims": 2,
+    "relevance": 5,
+    "completeness": 4,
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-multi-3",
+   "category": "multi",
+   "answer": "- **Windows** – primarily a **monolithic kernel** (the core kernel runs in a single address space) but it also incorporates a **microkernel‑style component** that hosts various subsystem personalities (e.g., the Win32 subsystem) [1].\n\n- **macOS** – a **hybrid system** that combines several models: it is **layered** (Aqua UI, Cocoa environment), uses a **microkernel** (the **Mach** microkernel) together with **BSD‑Unix** parts in the kernel, and adds an I/O Kit plus dynamically loadable kernel extensions [1].\n\n- **Mach’s role** – Mach provides the **microkernel foundation** for macOS; the macOS kernel is built on top of Mach, handling low‑level tasks such as message passing and basic resource management, while higher‑level services (BSD, I/O Kit, etc.) run in kernel space above it [1].",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-2.pdf",
+     37,
+     44
+    ],
+    [
+     "Lec-1.pdf",
+     29,
+     29
+    ],
+    [
+     "Lec-1.pdf",
+     68,
+     68
+    ],
+    [
+     "Lec-1.pdf",
+     7,
+     7
+    ],
+    [
+     "Lec-1.pdf",
+     51,
+     51
+    ]
+   ],
+   "cited": [
+    1
+   ],
+   "abstained": false,
+   "ttft_ms": 1489.7830410045572,
+   "total_ms": 1829.999499997939,
+   "hit8": true,
+   "recall8": 1.0,
+   "cite_total": 3,
+   "cite_valid": 3,
+   "confidence": 0.621,
+   "usage": {
+    "calls": 1,
+    "in": 2013,
+    "out": 296,
+    "models": [
+     "openai/gpt-oss-120b"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer states Windows is mainly monolithic with a microkernel-style component for subsystem personalities, macOS combines Mach with BSD parts, I/O Kit and loadable kernel extensions, and Mach is the microkernel foundation, with no conflict to the reference.",
+    "model": "claude-haiku-5-5"
+   },
+   "judge": {
+    "faithfulness": 0.7692307692307693,
+    "unsupported": [
+     "The Windows microkernel-style component hosts the Win32 subsystem.",
+     "Mach handles basic resource management.",
+     "Higher-level services such as BSD and I/O Kit run in kernel space above Mach."
+    ],
+    "n_claims": 13,
+    "relevance": 5,
+    "completeness": 4,
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-compare-3",
+   "category": "compare",
+   "answer": "**Emulation**  \n- Used when the guest’s CPU architecture differs from the host’s (e.g., PowerPC code on an Intel x86 machine).  \n- The host must translate the guest’s instructions into its own, which makes it the **slowest** method.  \n- Often needed when the program isn’t compiled to native code, so it is interpreted or emulated [1].\n\n**Virtualization**  \n- Both the host OS and the guest OS are compiled for the same physical CPU, so the guest can run **natively** on the hardware.  \n- A Virtual Machine Manager (VMM) provides the isolation and resource‑sharing services, but the instruction execution itself is not translated.  \n- This results in much higher performance compared with emulation [1].\n\n**Key distinction:** Emulation translates between different instruction sets, incurring a performance penalty, whereas virtualization runs guest systems directly on the same CPU architecture, relying on the VMM for isolation rather than instruction translation.",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-1.pdf",
+     44,
+     47
+    ],
+    [
+     "Lec-1.pdf",
+     67,
+     68
+    ],
+    [
+     "Lec-2.pdf",
+     37,
+     37
+    ],
+    [
+     "Lec-1.pdf",
+     63,
+     63
+    ],
+    [
+     "Lec-1.pdf",
+     9,
+     9
+    ]
+   ],
+   "cited": [
+    1
+   ],
+   "abstained": false,
+   "ttft_ms": 1317.8815830033273,
+   "total_ms": 1681.131582998205,
+   "hit8": true,
+   "recall8": 1.0,
+   "cite_total": 2,
+   "cite_valid": 2,
+   "confidence": 0.739,
+   "usage": {
+    "calls": 1,
+    "in": 2112,
+    "out": 296,
+    "models": [
+     "openai/gpt-oss-120b"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer states emulation translates between differing CPU architectures and is slowest, and that virtualization runs natively compiled guests on the same CPU, matching the reference.",
+    "model": "claude-haiku-5-5"
+   },
+   "judge": {
+    "faithfulness": 0.6666666666666666,
+    "unsupported": [
+     "The host must translate the guest's instructions into its own instruction set.",
+     "The VMM provides isolation and resource-sharing services.",
+     "Emulation translates between different instruction sets, incurring a performance penalty.",
+     "Virtualization relies on the VMM for isolation rather than instruction translation."
+    ],
+    "n_claims": 12,
+    "relevance": 5,
+    "completeness": 4,
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-followup-3",
+   "category": "followup",
+   "answer": "I couldn't find this in your notes. From general knowledge (not from your notes): a new machine typically uses service discovery protocols (e.g., DNS, DHCP, mDNS, or directory services) to learn which network services are available and where they are located.",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-1.pdf",
+     67,
+     69
+    ],
+    [
+     "Lec-1.pdf",
+     3,
+     4
+    ],
+    [
+     "Lec-1.pdf",
+     60,
+     60
+    ],
+    [
+     "Lec-1.pdf",
+     45,
+     45
+    ],
+    [
+     "Lec-1.pdf",
+     29,
+     29
+    ],
+    [
+     "Lec-1.pdf",
+     51,
+     51
+    ],
+    [
+     "Lec-2.pdf",
+     43,
+     43
+    ]
+   ],
+   "cited": [],
+   "abstained": true,
+   "ttft_ms": 1351.0967920010444,
+   "total_ms": 1500.6797919922974,
+   "hit8": false,
+   "recall8": 0.0,
+   "cite_total": 0,
+   "cite_valid": 0,
+   "confidence": 0.523,
+   "usage": {
+    "calls": 1,
+    "in": 2247,
+    "out": 103,
+    "models": [
+     "openai/gpt-oss-120b"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer's mention of directory services matches the central lookup point, and its service discovery protocols (mDNS, etc.) match the discovery-protocol point, though it never explicitly says broadcast.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-ambiguous-3",
+   "category": "ambiguous",
+   "answer": "**VM (Virtual Machine)** in your notes refers to two related concepts:\n\n* **Dalvik virtual machine** – the runtime environment on Android that executes apps compiled to Java bytecode, which is then translated to executable code that runs inside this VM [1].\n\n* **Virtualization VM** – a software layer that lets one operating system run other “guest” operating systems as if they were separate computers. The virtual machine manager (VMM) provides the services that make this possible, allowing multiple OSes to run on the same physical hardware [3].\n\nBoth uses describe a **software‑based abstraction of hardware** that allows programs or entire operating systems to run in an isolated, controlled environment.",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-2.pdf",
+     47,
+     47
+    ],
+    [
+     "Lec-2.pdf",
+     32,
+     33
+    ],
+    [
+     "Lec-1.pdf",
+     44,
+     46
+    ],
+    [
+     "Lec-1.pdf",
+     9,
+     9
+    ],
+    [
+     "Lec-1.pdf",
+     68,
+     68
+    ],
+    [
+     "Lec-1.pdf",
+     23,
+     23
+    ],
+    [
+     "Lec-1.pdf",
+     4,
+     4
+    ]
+   ],
+   "cited": [
+    1,
+    3
+   ],
+   "abstained": false,
+   "ttft_ms": 1834.477957992931,
+   "total_ms": 2195.4363330005435,
+   "hit8": true,
+   "recall8": 0.5,
+   "cite_total": 2,
+   "cite_valid": 2,
+   "confidence": 0.838,
+   "usage": {
+    "calls": 1,
+    "in": 2197,
+    "out": 234,
+    "models": [
+     "openai/gpt-oss-120b"
+    ]
+   },
+   "grade": {
+    "coverage": 0.3333333333333333,
+    "contradiction": false,
+    "correct": false,
+    "why": "The answer conveys virtual machine (key point 1) but never mentions virtual memory (key point 2), and it doesn't state that the term could mean either, instead framing it as two related concepts, so key point 3 is only loosely covered.",
+    "model": "claude-haiku-5-5"
+   },
+   "judge": {
+    "faithfulness": 0.7777777777777778,
+    "unsupported": [
+     "Both uses describe a software-based abstraction of hardware.",
+     "Both uses allow programs or operating systems to run in an isolated, controlled environment."
+    ],
+    "n_claims": 9,
+    "relevance": 5,
+    "completeness": 4,
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-numeric-3",
+   "category": "numeric",
+   "answer": "In a time‑sharing (multitasking) system the response time for each user should be **less than 1 second**【1】.",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-1.pdf",
+     29,
+     29
+    ],
+    [
+     "Lec-2.pdf",
+     5,
+     7
+    ],
+    [
+     "Lec-1.pdf",
+     39,
+     41
+    ],
+    [
+     "Lec-1.pdf",
+     65,
+     65
+    ],
+    [
+     "Lec-1.pdf",
+     33,
+     33
+    ],
+    [
+     "Lec-1.pdf",
+     68,
+     68
+    ],
+    [
+     "Lec-1.pdf",
+     60,
+     60
+    ],
+    [
+     "Lec-1.pdf",
+     7,
+     7
+    ]
+   ],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 1139.3122500012396,
+   "total_ms": 1247.2157919983147,
+   "hit8": true,
+   "recall8": 1.0,
+   "cite_total": 0,
+   "cite_valid": 0,
+   "confidence": 0.566,
+   "usage": {
+    "calls": 1,
+    "in": 2356,
+    "out": 103,
+    "models": [
+     "openai/gpt-oss-120b"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer states that response time should be less than 1 second, matching key point 1 and the reference with no contradiction.",
+    "model": "claude-haiku-5-5"
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "unsupported": [],
+    "n_claims": 1,
+    "relevance": 5,
+    "completeness": 3,
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-out-of-scope-3",
+   "category": "out_of_scope",
+   "answer": "I couldn't find this in your notes. From general knowledge (not from your notes): the boiling point of ethanol is about 78 °C (173 °F) at standard atmospheric pressure.",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-1.pdf",
+     6,
+     7
+    ],
+    [
+     "Lec-1.pdf",
+     67,
+     68
+    ],
+    [
+     "Lec-1.pdf",
+     23,
+     27
+    ],
+    [
+     "Lec-2.pdf",
+     52,
+     53
+    ],
+    [
+     "Lec-1.pdf",
+     73,
+     73
+    ]
+   ],
+   "cited": [],
+   "abstained": true,
+   "ttft_ms": 1836.3169170042966,
+   "total_ms": 1915.9737919981126,
+   "hit8": null,
+   "recall8": null,
+   "cite_total": 0,
+   "cite_valid": 0,
+   "confidence": 0.279,
+   "usage": {
+    "calls": 1,
+    "in": 2349,
+    "out": 95,
+    "models": [
+     "openai/gpt-oss-120b"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer says it couldn't find the answer in the notes and explicitly labels the boiling point as general knowledge, not from the notes; the extra figure is correct detail, not a contradiction.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-near-miss-3",
+   "category": "near_miss",
+   "answer": "I couldn't find this in your notes. From general knowledge (not from your notes): The dining philosophers problem is typically solved by using synchronization mechanisms such as mutexes or semaphores to ensure that a philosopher picks up both forks (or chopsticks) atomically, preventing deadlock. Common solutions include imposing an ordering on fork acquisition, allowing at most four philosophers to sit at a five‑philosopher table, or using a waiter process to grant permission before a philosopher picks up forks.",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-1.pdf",
+     3,
+     7
+    ],
+    [
+     "Lec-2.pdf",
+     35,
+     37
+    ],
+    [
+     "Lec-1.pdf",
+     40,
+     40
+    ],
+    [
+     "Lec-1.pdf",
+     27,
+     27
+    ],
+    [
+     "Lec-1.pdf",
+     73,
+     73
+    ],
+    [
+     "Lec-2.pdf",
+     54,
+     54
+    ],
+    [
+     "Lec-1.pdf",
+     35,
+     35
+    ]
+   ],
+   "cited": [],
+   "abstained": true,
+   "ttft_ms": 1451.4802920020884,
+   "total_ms": 1635.864792013308,
+   "hit8": null,
+   "recall8": null,
+   "cite_total": 0,
+   "cite_valid": 0,
+   "confidence": 0.414,
+   "usage": {
+    "calls": 1,
+    "in": 1989,
+    "out": 153,
+    "models": [
+     "openai/gpt-oss-120b"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer says it couldn't find the topic in the notes and labels its solution as general knowledge, which matches the reference that the notes don't cover it.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-false-premise-3",
+   "category": "false_premise",
+   "answer": "I couldn't find this in your notes.  \nFrom general knowledge (not from your notes): A public cloud is offered by a cloud provider to any customer over the Internet, so it is not limited to the owner company. The owner company can use a private cloud, which is dedicated to its own use, while a public cloud is available to any organization willing to pay for the service.",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-1.pdf",
+     62,
+     68
+    ],
+    [
+     "Lec-2.pdf",
+     5,
+     7
+    ],
+    [
+     "Lec-1.pdf",
+     55,
+     55
+    ],
+    [
+     "Lec-1.pdf",
+     31,
+     31
+    ]
+   ],
+   "cited": [],
+   "abstained": true,
+   "ttft_ms": 1881.5356249979232,
+   "total_ms": 2064.7882080083946,
+   "hit8": true,
+   "recall8": 1.0,
+   "cite_total": 0,
+   "cite_valid": 0,
+   "confidence": 0.475,
+   "usage": {
+    "calls": 1,
+    "in": 2252,
+    "out": 147,
+    "models": [
+     "openai/gpt-oss-120b"
+    ]
+   },
+   "grade": {
+    "coverage": 0.6666666666666666,
+    "contradiction": false,
+    "correct": false,
+    "why": "The answer rejects the premise that only the owner can use a public cloud, stating public clouds are available to any customer willing to pay, though it does not explicitly label the owner-only model as a private cloud as the reference does.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-multilingual-3",
+   "category": "multilingual",
+   "answer": "Android apps are typically written in **Java** using the Android API. The source files are compiled into Java class files (bytecode), which are then translated into an executable format that runs on the **Dalvik virtual machine** (the Android runtime) on the phone【1】.",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-2.pdf",
+     47,
+     50
+    ],
+    [
+     "Lec-1.pdf",
+     60,
+     60
+    ],
+    [
+     "Lec-2.pdf",
+     37,
+     37
+    ],
+    [
+     "Lec-2.pdf",
+     31,
+     33
+    ],
+    [
+     "Lec-1.pdf",
+     45,
+     45
+    ]
+   ],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 2748.8213749893475,
+   "total_ms": 2884.505291993264,
+   "hit8": true,
+   "recall8": 1.0,
+   "cite_total": 0,
+   "cite_valid": 0,
+   "confidence": 0.518,
+   "usage": {
+    "calls": 1,
+    "in": 1639,
+    "out": 165,
+    "models": [
+     "openai/gpt-oss-120b"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer states Java with the Android API, compilation to bytecode followed by translation, and execution on the Dalvik VM, with no conflicting claims.",
+    "model": "claude-haiku-5-5"
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "unsupported": [],
+    "n_claims": 5,
+    "relevance": 5,
+    "completeness": 4,
+    "model": "claude-haiku-5-5"
+   }
+  }
+ ]
+}

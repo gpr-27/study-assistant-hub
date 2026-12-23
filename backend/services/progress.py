@@ -1,7 +1,7 @@
 """Progress service — record quiz/flashcard attempts and aggregate them.
 
 An "attempt" is one finished quiz run or flashcard review session, stored as an
-event in the per-user history (kind "attempts", see backend.db). NO LLM is used
+event in the per-user history (kind "attempts", see backend.storage.db). NO LLM is used
 here: recording is a single db.save and the summary is computed in Python from
 the most recent events, so the feature works (gracefully degrades) exactly like
 the rest of the history system — when persistence is off nothing is saved and
@@ -15,7 +15,7 @@ import time
 from collections import OrderedDict
 from datetime import datetime, timedelta, timezone
 
-from backend import cache, db
+from backend.storage import cache, db
 
 # How many recent attempts feed the summary (matches db.list_items' default cap).
 _SUMMARY_LIMIT: int = 100

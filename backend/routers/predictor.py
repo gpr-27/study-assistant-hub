@@ -4,19 +4,19 @@ next exam. Each analysis is saved to the signed-in user's history (kind
 "predictions") when persistence is enabled.
 
 Request/response models are defined locally (this feature does not touch
-backend/schemas.py).
+backend/core/schemas.py).
 """
 import asyncio
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
 from pydantic import BaseModel, Field
 
-from backend import db
-from backend import privacy
-from backend.auth import current_owner
-from backend.config import require_llm_key
-from backend.documents import extract_pdf_text
+from backend.core import privacy
+from backend.core.auth import current_owner
+from backend.core.config import require_llm_key
+from backend.rag.documents import PdfTooLongError, extract_pdf_text
 from backend.services.predictor import PredictorError, predict_questions
+from backend.storage import db
 
 router = APIRouter(prefix="/api/predictor", tags=["predictor"])
 
@@ -73,8 +73,10 @@ async def analyze_papers(
             raise HTTPException(status_code=413, detail=f"{upload.filename or 'paper'!r} is larger than 12 MB.")
         try:
             text = await asyncio.to_thread(extract_pdf_text, data)    # pypdf is blocking
+        except PdfTooLongError as exc:
+            raise HTTPException(status_code=413, detail=f"{upload.filename or 'paper'!r}: {exc}") from exc
         except Exception:  # noqa: BLE001 — corrupt / encrypted PDF
-            raise HTTPException(status_code=422, detail=f"{upload.filename or 'paper'!r} could not be read as a PDF.")
+            raise HTTPException(status_code=422, detail=f"{upload.filename or 'paper'!r} could not be read as a PDF.") from None
         if not text:
             continue
         fname = (upload.filename or "paper.pdf")[:200]

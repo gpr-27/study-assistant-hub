@@ -9,14 +9,14 @@ global 503 handler; QuizError (unusable model output) maps to 502 here.
 from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
 from starlette.concurrency import run_in_threadpool
 
-from backend import db
-from backend import privacy
-from backend.auth import current_owner
-from backend.documents import read_pdf
+from backend.core import privacy
+from backend.core.auth import current_owner
+from backend.core.schemas import QuizQuestion, QuizRequest, QuizResponse, QuizTopicRequest
+from backend.rag.documents import read_pdf
 from backend.routers._common import model_of, read_pdf_upload, require_text, require_topic
 from backend.services import grading
-from backend.schemas import QuizQuestion, QuizRequest, QuizResponse, QuizTopicRequest
 from backend.services.quiz import MAX_QUESTIONS, QuizError, make_quiz, make_quiz_from_topic
+from backend.storage import db
 
 router = APIRouter(prefix="/api/quiz", tags=["quiz"])
 

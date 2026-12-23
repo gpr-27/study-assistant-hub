@@ -1,0 +1,976 @@
+{
+ "date": "2026-12-23",
+ "model": "haiku",
+ "judge": "claude-haiku-5-5",
+ "metrics": {
+  "quiz": {
+   "sets": 6,
+   "errors": 1,
+   "items": 25,
+   "items_delivered_rate": 1.0,
+   "key_correct": 1.0,
+   "one_answer": 1.0,
+   "grounded": 0.96,
+   "usable": 0.96
+  },
+  "cards": {
+   "sets": 6,
+   "errors": 0,
+   "items": 30,
+   "items_delivered_rate": 1.0,
+   "key_correct": 1.0,
+   "one_answer": 0.9666666666666667,
+   "grounded": 1.0,
+   "usable": 0.9666666666666667
+  }
+ },
+ "rows": [
+  {
+   "kind": "quiz",
+   "subject": "Mathematics",
+   "start": 4,
+   "items": [
+    {
+     "question": "For A = [[1, 2], [4, 3]], write A = P + Q, where P is symmetric and Q is skew-symmetric. Which matrix is P?",
+     "options": {
+      "A": "[[1, 2], [4, 3]]",
+      "B": "[[0, -1], [1, 0]]",
+      "C": "[[1, 3], [3, 3]]",
+      "D": "[[1, 2], [2, 3]]"
+     },
+     "correct": "C",
+     "explanation": "P = (A + A^T)/2. Here A + A^T = [[2, 6], [6, 6]], so P = [[1, 3], [3, 3]], which equals its transpose. The skew-symmetric part Q = (A - A^T)/2 = [[0, -1], [1, 0]] accounts for the rest, and P + Q = A.",
+     "sig": null
+    },
+    {
+     "question": "For any square matrix A, which of the following is always skew-symmetric?",
+     "options": {
+      "A": "A + A^T",
+      "B": "A - A^T",
+      "C": "A A^T",
+      "D": "A^T"
+     },
+     "correct": "B",
+     "explanation": "Let M = A - A^T. Then M^T = A^T - A = -M, which is the defining property of a skew-symmetric matrix. A + A^T is symmetric, while A A^T is symmetric and generally not skew-symmetric.",
+     "sig": null
+    },
+    {
+     "question": "If A and B are invertible matrices of the same order, what is (AB)^(-1)?",
+     "options": {
+      "A": "B^(-1) A^(-1)",
+      "B": "A^(-1) B^(-1)",
+      "C": "A^(-1) + B^(-1)",
+      "D": "AB"
+     },
+     "correct": "A",
+     "explanation": "Check that B^(-1)A^(-1) is the inverse: (AB)(B^(-1)A^(-1)) = A(B B^(-1))A^(-1) = AA^(-1) = I, and similarly from the other side. The order reverses, and by uniqueness of inverses this is the inverse of AB.",
+     "sig": null
+    },
+    {
+     "question": "If A is an invertible 3 x 3 matrix and k is a nonzero scalar, what is (kA)^(-1)?",
+     "options": {
+      "A": "k A^(-1)",
+      "B": "A^(-1)",
+      "C": "(1/k^2) A^(-1)",
+      "D": "(1/k) A^(-1)"
+     },
+     "correct": "D",
+     "explanation": "Multiply (kA) by (1/k)A^(-1): (kA)((1/k)A^(-1)) = (k/k)(AA^(-1)) = I. The scalar cancels exactly once, so the inverse scales by 1/k, not by k or 1/k^2.",
+     "sig": null
+    },
+    {
+     "question": "Which matrix is both symmetric and skew-symmetric?",
+     "options": {
+      "A": "The identity matrix",
+      "B": "The zero matrix",
+      "C": "A diagonal matrix with nonzero diagonal entries",
+      "D": "Any square matrix with real entries"
+     },
+     "correct": "B",
+     "explanation": "Symmetry gives a_ij = a_ji, and skew-symmetry gives a_ij = -a_ji. Combining these gives 2a_ij = 0, so every entry is 0. Hence the only matrix that is both is the zero matrix.",
+     "sig": null
+    }
+   ],
+   "marks": [
+    {
+     "key_correct": true,
+     "one_answer": true,
+     "grounded": true,
+     "why": ""
+    },
+    {
+     "key_correct": true,
+     "one_answer": true,
+     "grounded": true,
+     "why": ""
+    },
+    {
+     "key_correct": true,
+     "one_answer": true,
+     "grounded": true,
+     "why": ""
+    },
+    {
+     "key_correct": true,
+     "one_answer": true,
+     "grounded": true,
+     "why": ""
+    },
+    {
+     "key_correct": true,
+     "one_answer": true,
+     "grounded": true,
+     "why": ""
+    }
+   ]
+  },
+  {
+   "kind": "quiz",
+   "subject": "Mathematics",
+   "start": 24,
+   "items": [
+    {
+     "question": "If A and B are symmetric matrices of the same order, when is the product AB symmetric?",
+     "options": {
+      "A": "AB is always symmetric",
+      "B": "AB = BA",
+      "C": "A = B",
+      "D": "A and B are both identity matrices"
+     },
+     "correct": "B",
+     "explanation": "Since A and B are symmetric, (AB)′ = B′A′ = BA. So AB is symmetric exactly when AB = BA, i.e. when AB equals its transpose.",
+     "sig": null
+    },
+    {
+     "question": "Events E and F satisfy P(F) = 0.3 and P(E ∩ F) = 0.1. What is P(E′ | F)?",
+     "options": {
+      "A": "1/3",
+      "B": "1/2",
+      "C": "2/3",
+      "D": "3/10"
+     },
+     "correct": "C",
+     "explanation": "P(E | F) = P(E ∩ F) / P(F) = 0.1 / 0.3 = 1/3. By the complement property, P(E′ | F) = 1 − P(E | F) = 1 − 1/3 = 2/3.",
+     "sig": null
+    },
+    {
+     "question": "A bag is chosen with equal probability from two bags, E1 and E2, so P(E1) = P(E2) = 0.5. A ball drawn from E1 is red with probability 0.2, and from E2 it is red with probability 0.4. Given that the drawn ball is red, what is P(E1 | A), where A is the event 'red ball'?",
+     "options": {
+      "A": "1/3",
+      "B": "1/4",
+      "C": "2/3",
+      "D": "1/2"
+     },
+     "correct": "A",
+     "explanation": "By total probability, P(A) = 0.5(0.2) + 0.5(0.4) = 0.3. By Bayes' theorem, P(E1 | A) = P(E1)P(A | E1) / P(A) = 0.1 / 0.3 = 1/3.",
+     "sig": null
+    },
+    {
+     "question": "A fair coin is tossed 4 times, and X is the number of heads. Using the binomial distribution with n = 4 and p = 1/2, what is P(X = 2)?",
+     "options": {
+      "A": "1/4",
+      "B": "1/2",
+      "C": "5/16",
+      "D": "3/8"
+     },
+     "correct": "D",
+     "explanation": "P(X = 2) = ⁴C₂ (1/2)² (1/2)² = 6 × 1/16 = 6/16 = 3/8. The binomial formula gives this directly from the number of ways to choose 2 successes out of 4 trials.",
+     "sig": null
+    },
+    {
+     "question": "If A is a skew-symmetric matrix and k is any scalar, what type of matrix is kA?",
+     "options": {
+      "A": "Symmetric matrix",
+      "B": "Skew-symmetric matrix",
+      "C": "Null matrix",
+      "D": "Identity matrix"
+     },
+     "correct": "B",
+     "explanation": "(kA)′ = kA′ = k(−A) = −kA, so kA satisfies the definition of a skew-symmetric matrix. It is not generally symmetric, since kA would then need to equal −kA, which holds only when k = 0 or A = O.",
+     "sig": null
+    }
+   ],
+   "marks": [
+    {
+     "key_correct": true,
+     "one_answer": true,
+     "grounded": true,
+     "why": ""
+    },
+    {
+     "key_correct": true,
+     "one_answer": true,
+     "grounded": true,
+     "why": ""
+    },
+    {
+     "key_correct": true,
+     "one_answer": true,
+     "grounded": true,
+     "why": ""
+    },
+    {
+     "key_correct": true,
+     "one_answer": true,
+     "grounded": true,
+     "why": ""
+    },
+    {
+     "key_correct": true,
+     "one_answer": true,
+     "grounded": true,
+     "why": ""
+    }
+   ]
+  },
+  {
+   "kind": "quiz",
+   "subject": "Mathematics",
+   "start": 44,
+   "items": [
+    {
+     "question": "A random variable X takes values 0, 1, 2, 3, 4 with probabilities 0.10, 0.25, 0.30, 0.20, 0.15. What is the variance of X?",
+     "options": {
+      "A": "5.65",
+      "B": "1.4475",
+      "C": "2.05",
+      "D": "4.2025"
+     },
+     "correct": "B",
+     "explanation": "E(X) = 0(0.10) + 1(0.25) + 2(0.30) + 3(0.20) + 4(0.15) = 2.05. E(X²) = 0 + 0.25 + 1.20 + 1.80 + 2.40 = 5.65. Var(X) = E(X²) − [E(X)]² = 5.65 − 4.2025 = 1.4475. Option D is [E(X)]² alone, which is only one part of the formula.",
+     "sig": null
+    },
+    {
+     "question": "The distribution of X is P(X = 0) = k, P(X = 1) = 2k, P(X = 2) = 4k, P(X = 3) = 8k. What is P(X > 2)?",
+     "options": {
+      "A": "1/15",
+      "B": "7/15",
+      "C": "8/15",
+      "D": "1/2"
+     },
+     "correct": "C",
+     "explanation": "The probabilities must sum to 1, so k + 2k + 4k + 8k = 15k = 1, giving k = 1/15. Then P(X > 2) = P(X = 3) = 8k = 8/15. Option B is P(X ≤ 2) = 7k, which is the complement and not the requested event.",
+     "sig": null
+    },
+    {
+     "question": "A random variable X takes the values 2, 3, 4 with probabilities 0.2, 0.5, 0.3 respectively. What is the standard deviation of X?",
+     "options": {
+      "A": "0.07",
+      "B": "0.49",
+      "C": "1.0",
+      "D": "0.7"
+     },
+     "correct": "D",
+     "explanation": "E(X) = 2(0.2) + 3(0.5) + 4(0.3) = 3.1. E(X²) = 4(0.2) + 9(0.5) + 16(0.3) = 10.1. Var(X) = 10.1 − 3.1² = 10.1 − 9.61 = 0.49. The standard deviation is √0.49 = 0.7. Option B is the variance, not the standard deviation.",
+     "sig": null
+    },
+    {
+     "question": "A biased die has P(4) = 1/10, and the other five faces are equally likely. The die is tossed twice and X is the number of fours seen. What is Var(X)?",
+     "options": {
+      "A": "0.09",
+      "B": "0.19",
+      "C": "0.18",
+      "D": "0.2"
+     },
+     "correct": "C",
+     "explanation": "Each toss gives a four with probability p = 1/10, independently, so X is binomial with n = 2 and p = 0.1. Var(X) = np(1 − p) = 2(0.1)(0.9) = 0.18. Check directly: P(X=1) = 0.18 and P(X=2) = 0.01, so E(X) = 0.2 and E(X²) = 0.18 + 0.04 = 0.22, giving Var = 0.22 − 0.04 = 0.18. Option A is half the correct value.",
+     "sig": null
+    },
+    {
+     "question": "A factory has two identical-looking coins in a pocket: one is fair and one has two heads. You pick one at random, toss it, and get a head. What is the probability that the coin is fair?",
+     "options": {
+      "A": "1/2",
+      "B": "1/3",
+      "C": "1/4",
+      "D": "2/3"
+     },
+     "correct": "B",
+     "explanation": "By Bayes' theorem, P(Fair | H) = P(H | Fair)P(Fair) / P(H). P(H) = (1/2)(1/2) + (1/2)(1) = 3/4, and P(H | Fair)P(Fair) = (1/2)(1/2) = 1/4. So P(Fair | H) = (1/4)/(3/4) = 1/3. The two-headed coin is more likely to produce a head, which is why the posterior for the fair coin falls below 1/2.",
+     "sig": null
+    }
+   ],
+   "marks": [
+    {
+     "key_correct": true,
+     "one_answer": true,
+     "grounded": true,
+     "why": ""
+    },
+    {
+     "key_correct": true,
+     "one_answer": true,
+     "grounded": true,
+     "why": ""
+    },
+    {
+     "key_correct": true,
+     "one_answer": true,
+     "grounded": true,
+     "why": ""
+    },
+    {
+     "key_correct": true,
+     "one_answer": true,
+     "grounded": true,
+     "why": ""
+    },
+    {
+     "key_correct": true,
+     "one_answer": true,
+     "grounded": true,
+     "why": ""
+    }
+   ]
+  },
+  {
+   "kind": "quiz",
+   "subject": "Operating System",
+   "start": 4,
+   "items": [
+    {
+     "question": "Why does a device controller signal the CPU with an interrupt when an I/O operation finishes, rather than having the CPU repeatedly check the device?",
+     "options": {
+      "A": "To transfer data from main memory into the device's local buffer",
+      "B": "To have the CPU continuously poll the device status register",
+      "C": "So the CPU can keep executing other work and handle completion only when the device signals it",
+      "D": "To clear the controller's local buffer before the next request"
+     },
+     "correct": "C",
+     "explanation": "Interrupts let the CPU and devices run concurrently. The CPU continues useful work and is notified by the controller only when the operation completes, instead of wasting cycles polling the device.",
+     "sig": null
+    },
+    {
+     "question": "What is the main purpose of the interrupt vector?",
+     "options": {
+      "A": "It stores the addresses of all interrupt service routines so the correct handler can be located for each interrupt type",
+      "B": "It stores the contents of the CPU registers when an interrupt occurs",
+      "C": "It holds the list of user programs waiting for I/O to complete",
+      "D": "It records the type, address, and state of every I/O device"
+     },
+     "correct": "A",
+     "explanation": "The interrupt vector contains the addresses of the service routines, so when an interrupt occurs control can be transferred directly to the appropriate handler. Saving registers and the program counter is a separate step, and the device-status table is a different structure.",
+     "sig": null
+    },
+    {
+     "question": "How does a trap differ from a hardware interrupt?",
+     "options": {
+      "A": "A trap is raised by a device controller when an operation completes",
+      "B": "A trap is software-generated, caused either by an error or by a user request such as a system call",
+      "C": "A trap cannot transfer control to a service routine",
+      "D": "A trap does not require the address of the interrupted instruction to be saved"
+     },
+     "correct": "B",
+     "explanation": "A trap or exception is an interrupt generated by software, either as a result of an error or a deliberate user request like a system call. Hardware interrupts, by contrast, come from devices such as controllers. Both transfer control to a service routine and both require saving the interrupted instruction's address.",
+     "sig": null
+    },
+    {
+     "question": "In the method where control returns to the user program only after I/O completes, why is at most one I/O request outstanding at a time?",
+     "options": {
+      "A": "The device driver can manage only one controller at a time",
+      "B": "The device-status table has room for only one entry",
+      "C": "Memory cycles are reserved exclusively for the CPU during I/O",
+      "D": "Control does not return to the program until the I/O finishes, so it cannot start another request while one is pending"
+     },
+     "correct": "D",
+     "explanation": "Because the program blocks (waiting via a wait instruction or wait loop) until the current I/O completes, it has no opportunity to issue a second request. This is why this method provides no simultaneous I/O processing, which motivates the non-waiting approach using system calls.",
+     "sig": null
+    },
+    {
+     "question": "Why does the operating system save the CPU's registers and program counter when handling an interrupt?",
+     "options": {
+      "A": "So the interrupted program can later resume execution exactly where it left off",
+      "B": "So the device controller can refill its local buffer",
+      "C": "So the interrupt vector can be rebuilt after each interrupt",
+      "D": "So the kernel can be replaced by a system program during the interrupt"
+     },
+     "correct": "A",
+     "explanation": "Saving the CPU state preserves the context of the interrupted process. The OS can run the interrupt service routine and then restore the saved registers and program counter so the interrupted program continues correctly.",
+     "sig": null
+    }
+   ],
+   "error": "unreadable judge reply"
+  },
+  {
+   "kind": "quiz",
+   "subject": "Operating System",
+   "start": 24,
+   "items": [
+    {
+     "question": "An I/O subsystem lets the printer output of one job run while a different job is still reading its input from disk. Which I/O function does this describe?",
+     "options": {
+      "A": "Buffering, because data is temporarily stored while it is transferred",
+      "B": "Caching, because frequently used data is kept in faster storage",
+      "C": "Spooling, because the output of one job overlaps with the input of other jobs",
+      "D": "Device-driver interfacing, because each device gets its own driver"
+     },
+     "correct": "C",
+     "explanation": "Spooling is the overlapping of one job's output with another job's input, which is exactly what the scenario describes. Buffering holds data in transit, and caching keeps copies in faster storage for performance. Neither describes overlapping jobs.",
+     "sig": null
+    },
+    {
+     "question": "A process running under user ID 1001 tries to open a file whose owner is user ID 2002 and whose permissions deny access to other users. Which design element allows the OS to make this decision?",
+     "options": {
+      "A": "Privilege escalation, which temporarily changes the process to a more powerful effective ID",
+      "B": "Virtualization, which runs the process in a separate guest OS",
+      "C": "Emulation, which translates the process's instructions for the target CPU",
+      "D": "Associating user IDs with both processes and files, so access control can compare them"
+     },
+     "correct": "D",
+     "explanation": "Each user ID is associated with the files and processes that belong to that user, so the OS can compare the process's ID with the file's owner and permissions. Privilege escalation is the opposite of what is needed here, since it grants more rights rather than checking them. Virtualization and emulation do not control access to files.",
+     "sig": null
+    },
+    {
+     "question": "Running a Windows guest on a Windows host on the same x86 CPU is generally much faster than running PowerPC software on an Intel x86 machine through emulation. What is the main reason?",
+     "options": {
+      "A": "The guest's native instructions execute directly on the CPU, while emulation must translate instructions for a different CPU type",
+      "B": "Virtualization removes the need for a VMM, so there is less overhead",
+      "C": "Emulation always uses interpreted code, while virtualization is always compiled ahead of time",
+      "D": "The Windows host OS has more processing cores than the PowerPC machine"
+     },
+     "correct": "A",
+     "explanation": "In virtualization, the host and guest are both compiled for the same CPU, so guest code runs natively. Emulation is needed when source and target CPU types differ, and translating every instruction makes it the slowest method. Virtualization still uses a VMM, and core count is not the reason for the speed difference.",
+     "sig": null
+    },
+    {
+     "question": "In a multiprocessor system, one processor is dedicated to handling I/O and another is dedicated to running user computations. Each processor has a fixed role. Which multiprocessing approach does this describe, and what is its main trade-off?",
+     "options": {
+      "A": "Symmetric multiprocessing, which gives the highest throughput but cannot tolerate processor failures",
+      "B": "Asymmetric multiprocessing, which assigns each processor a specific task, but a dedicated role can leave processors underused",
+      "C": "Symmetric multiprocessing, which makes every processor perform all tasks, so no processor can ever be idle",
+      "D": "Asymmetric multiprocessing, which removes the need for a general-purpose processor"
+     },
+     "correct": "B",
+     "explanation": "Asymmetric multiprocessing assigns each processor a specific task, as described in the scenario. The trade-off is that a processor with a narrow role may sit idle while others are busy. Symmetric multiprocessing lets every processor perform all tasks, and asymmetric multiprocessing does not remove the general-purpose processor.",
+     "sig": null
+    },
+    {
+     "question": "A network connects several office buildings across a city, and a network operating system lets the systems in those buildings exchange messages so that they appear to act as one system. Which network type best describes the city-wide network, and what OS feature provides the single-system appearance?",
+     "options": {
+      "A": "A PAN, with the illusion of one system provided by a personal device manager",
+      "B": "A LAN, because any network within one organization is always a LAN",
+      "C": "A MAN, with the illusion of one system provided by the network operating system's communication scheme",
+      "D": "A WAN, with the illusion of one system provided by the hardware alone"
+     },
+     "correct": "C",
+     "explanation": "A metropolitan area network covers a city, which is larger than a LAN but smaller than a WAN. The network operating system provides a communication scheme that lets systems exchange messages, which creates the illusion of a single system. A PAN covers only a person's immediate devices, and the single-system illusion comes from the OS rather than the hardware.",
+     "sig": null
+    }
+   ],
+   "marks": [
+    {
+     "key_correct": true,
+     "one_answer": true,
+     "grounded": true,
+     "why": ""
+    },
+    {
+     "key_correct": true,
+     "one_answer": true,
+     "grounded": true,
+     "why": ""
+    },
+    {
+     "key_correct": true,
+     "one_answer": true,
+     "grounded": true,
+     "why": ""
+    },
+    {
+     "key_correct": true,
+     "one_answer": true,
+     "grounded": false,
+     "why": "The source defines asymmetric multiprocessing as assigning each processor a specific task, which supports the identification in option B. It does not mention the trade-off that option B states (processors with narrow roles being underused), so the full question is not answerable from the source."
+    },
+    {
+     "key_correct": true,
+     "one_answer": true,
+     "grounded": true,
+     "why": ""
+    }
+   ]
+  },
+  {
+   "kind": "quiz",
+   "subject": "Operating System",
+   "start": 44,
+   "items": [
+    {
+     "question": "A programmer writes a file-copy program using the POSIX API instead of invoking the underlying system calls directly. What is the main advantage of this approach?",
+     "options": {
+      "A": "The program runs faster because the API bypasses the kernel entirely.",
+      "B": "The API hides most implementation details of the OS interface, so the program is easier to port and does not need to know how each system call is implemented.",
+      "C": "The API lets the program modify kernel data structures directly without privilege checks.",
+      "D": "The API removes the need for a run-time support library on the system."
+     },
+     "correct": "B",
+     "explanation": "APIs such as Win32, POSIX, and Java expose the OS services through a stable interface. The caller only needs to follow the API and understand the result, while the run-time support library handles the details of the actual system calls. This hides implementation differences and improves portability. The API does not bypass the kernel, grant extra privileges, or eliminate the run-time library.",
+     "sig": null
+    },
+    {
+     "question": "Two processes need to exchange information, and the operating system moves discrete packets of data between them on behalf of the processes. Which communication mechanism is being described?",
+     "options": {
+      "A": "Shared memory, where both processes map the same region of physical memory.",
+      "B": "Resource allocation, where the OS assigns CPU cycles to each process in turn.",
+      "C": "Logging, where the OS records which process used which resources.",
+      "D": "Message passing, where the OS transfers packets between the processes."
+     },
+     "correct": "D",
+     "explanation": "The content states that communication may use shared memory or message passing, where packets are moved by the OS. Here the OS itself carries the packets, which is message passing. Shared memory would have the processes read and write a common region directly. Resource allocation and logging are separate OS functions and do not transfer data between processes.",
+     "sig": null
+    },
+    {
+     "question": "In a multiuser system, a process must be prevented from reading or altering another user's files, even though both processes run concurrently on the same machine. Which OS service is primarily responsible for enforcing this?",
+     "options": {
+      "A": "Protection and security, which ensures that all access to system resources is controlled.",
+      "B": "Error detection, which constantly monitors hardware and I/O devices for faults.",
+      "C": "Logging, which records how much of each resource each user consumes.",
+      "D": "Command line interpretation, which fetches and executes user commands."
+     },
+     "correct": "A",
+     "explanation": "Protection ensures that every access to system resources is controlled, and concurrent processes should not interfere with each other. This is the service that prevents unauthorised access between users and processes. Error detection handles faults, logging only records usage after the fact, and the command line interpreter simply executes commands, so none of these enforces access control.",
+     "sig": null
+    },
+    {
+     "question": "A shell treats commands as names of external programs rather than built-in functions. Why does adding a new feature in this design not require modifying the shell?",
+     "options": {
+      "A": "The shell automatically recompiles itself whenever a new program is installed.",
+      "B": "The kernel stores all new features inside the shell's memory, so the shell only needs to read them.",
+      "C": "The shell locates and runs the named program, so a new program can be added without changing the shell's own code.",
+      "D": "The shell delegates each new command to the GUI, which then updates the command list."
+     },
+     "correct": "C",
+     "explanation": "When commands are just names of programs, the shell fetches the command from the user and runs the corresponding program. Installing a new program therefore adds a feature without changing the shell's code. The shell does not recompile itself, the kernel does not store features inside the shell, and the GUI is not involved in running commands.",
+     "sig": null
+    },
+    {
+     "question": "A caller invokes a system call through a high-level API, and the call returns a status code and any return values. Which statement best describes what the caller needs to know about how this system call is carried out?",
+     "options": {
+      "A": "The caller must know the numeric index of the system call in the kernel table and the exact kernel routine that handles it.",
+      "B": "The caller must rewrite the kernel's system-call table before every call so the correct routine is selected.",
+      "C": "The caller must know the complete internal implementation so it can handle every possible kernel error.",
+      "D": "The caller only needs to follow the API and understand what the OS will do as a result of the call, because the run-time support library manages the details."
+     },
+     "correct": "D",
+     "explanation": "The caller need know nothing about how a system call is implemented. It only needs to obey the API and understand the outcome. The system-call interface maps each call to a number in a kernel table, and the run-time support library hides these details. The caller does not need the numeric index, the kernel routine, or the internal implementation, and it never modifies the kernel table.",
+     "sig": null
+    }
+   ],
+   "marks": [
+    {
+     "key_correct": true,
+     "one_answer": true,
+     "grounded": true,
+     "why": ""
+    },
+    {
+     "key_correct": true,
+     "one_answer": true,
+     "grounded": true,
+     "why": ""
+    },
+    {
+     "key_correct": true,
+     "one_answer": true,
+     "grounded": true,
+     "why": ""
+    },
+    {
+     "key_correct": true,
+     "one_answer": true,
+     "grounded": true,
+     "why": ""
+    },
+    {
+     "key_correct": true,
+     "one_answer": true,
+     "grounded": true,
+     "why": ""
+    }
+   ]
+  },
+  {
+   "kind": "cards",
+   "subject": "Mathematics",
+   "start": 4,
+   "items": [
+    {
+     "front": "What condition must a square matrix A satisfy to be symmetric?",
+     "back": "A^T = A, meaning a_ij = a_ji for all i and j.",
+     "topic": "Matrices - Symmetric and Skew Symmetric"
+    },
+    {
+     "front": "What is the defining condition for a skew symmetric matrix A, and what must its diagonal elements be?",
+     "back": "A^T = -A, meaning a_ji = -a_ij for all i and j; every diagonal element is zero.",
+     "topic": "Matrices - Symmetric and Skew Symmetric"
+    },
+    {
+     "front": "Given any square matrix A, how can it be written as the sum of a symmetric and a skew symmetric matrix?",
+     "back": "A = (A + A^T)/2 + (A - A^T)/2, where (A + A^T)/2 is symmetric and (A - A^T)/2 is skew symmetric.",
+     "topic": "Matrices - Symmetric and Skew Symmetric"
+    },
+    {
+     "front": "If A and B are invertible matrices of the same order, what is (AB)^(-1) in terms of A^(-1) and B^(-1)?",
+     "back": "(AB)^(-1) = B^(-1) A^(-1) (the order of the inverses is reversed).",
+     "topic": "Matrices - Invertible Matrices"
+    },
+    {
+     "front": "Using elementary row operations, how do you find the inverse of a matrix A, and what does it mean if a row of zeros appears on the left side?",
+     "back": "Write A = IA and apply row operations until the left side becomes I, giving I = BA; then B = A^(-1). If a row of zeros appears on the left side, A^(-1) does not exist.",
+     "topic": "Matrices - Finding Inverses"
+    }
+   ],
+   "marks": [
+    {
+     "key_correct": true,
+     "one_answer": true,
+     "grounded": true,
+     "why": ""
+    },
+    {
+     "key_correct": true,
+     "one_answer": true,
+     "grounded": true,
+     "why": ""
+    },
+    {
+     "key_correct": true,
+     "one_answer": true,
+     "grounded": true,
+     "why": ""
+    },
+    {
+     "key_correct": true,
+     "one_answer": true,
+     "grounded": true,
+     "why": ""
+    },
+    {
+     "key_correct": true,
+     "one_answer": true,
+     "grounded": true,
+     "why": ""
+    }
+   ]
+  },
+  {
+   "kind": "cards",
+   "subject": "Mathematics",
+   "start": 24,
+   "items": [
+    {
+     "front": "For square matrices A and B of the same order, what is (AB)′ equal to in terms of A′ and B′?",
+     "back": "B′A′. The transpose of a product reverses the order of the factors.",
+     "topic": "Matrices - Transpose"
+    },
+    {
+     "front": "If A is a skew-symmetric matrix and k is any scalar, what type of matrix is kA?",
+     "back": "Skew-symmetric.",
+     "topic": "Matrices - Symmetric and Skew-Symmetric Matrices"
+    },
+    {
+     "front": "How is the conditional probability P(E | F) defined, and what condition must hold?",
+     "back": "P(E | F) = P(E ∩ F) / P(F), provided P(F) ≠ 0.",
+     "topic": "Probability - Conditional Probability"
+    },
+    {
+     "front": "What product rule must hold for two independent events E and F?",
+     "back": "P(E ∩ F) = P(E) · P(F).",
+     "topic": "Probability - Independent Events"
+    },
+    {
+     "front": "State Bayes' Theorem for a partition E1, E2, ..., En of the sample space and an event A with P(A) ≠ 0.",
+     "back": "P(Ei | A) = P(Ei)·P(A | Ei) / Σ(j=1 to n) P(Ej)·P(A | Ej).",
+     "topic": "Probability - Bayes' Theorem"
+    }
+   ],
+   "marks": [
+    {
+     "key_correct": true,
+     "one_answer": true,
+     "grounded": true,
+     "why": ""
+    },
+    {
+     "key_correct": true,
+     "one_answer": true,
+     "grounded": true,
+     "why": ""
+    },
+    {
+     "key_correct": true,
+     "one_answer": true,
+     "grounded": true,
+     "why": ""
+    },
+    {
+     "key_correct": true,
+     "one_answer": true,
+     "grounded": true,
+     "why": ""
+    },
+    {
+     "key_correct": true,
+     "one_answer": true,
+     "grounded": true,
+     "why": ""
+    }
+   ]
+  },
+  {
+   "kind": "cards",
+   "subject": "Mathematics",
+   "start": 44,
+   "items": [
+    {
+     "front": "What is the formula for the variance of a discrete random variable X in terms of E(X²) and E(X)?",
+     "back": "Var(X) = E(X²) − [E(X)]²",
+     "topic": "Probability - Random Variables"
+    },
+    {
+     "front": "How is the standard deviation of a random variable X defined in terms of its variance?",
+     "back": "SD(X) = √Var(X), the positive square root of the variance.",
+     "topic": "Probability - Random Variables"
+    },
+    {
+     "front": "For a binomial random variable X ~ B(n, p) with q = 1 − p, what is the formula for P(X = r)?",
+     "back": "P(X = r) = C(n, r) · p^r · q^(n−r), for r = 0, 1, ..., n.",
+     "topic": "Probability - Binomial Distribution"
+    },
+    {
+     "front": "State the law of total probability for an event E, given a partition of the sample space into events E₁, E₂, ..., Eₙ.",
+     "back": "P(E) = Σ P(Eᵢ) · P(E | Eᵢ) for i = 1 to n.",
+     "topic": "Probability - Conditional Probability"
+    },
+    {
+     "front": "Two identical-looking coins are in a pocket: one fair and one two-headed. A coin is picked at random, tossed, and shows a head. What is the probability that it is the fair coin? (Use Bayes' theorem.)",
+     "back": "1/3. P(fair | H) = (1/2 · 1/2) / (1/2 · 1/2 + 1/2 · 1) = (1/4) / (3/4) = 1/3.",
+     "topic": "Probability - Bayes' Theorem"
+    }
+   ],
+   "marks": [
+    {
+     "key_correct": true,
+     "one_answer": true,
+     "grounded": true,
+     "why": ""
+    },
+    {
+     "key_correct": true,
+     "one_answer": true,
+     "grounded": true,
+     "why": ""
+    },
+    {
+     "key_correct": true,
+     "one_answer": true,
+     "grounded": true,
+     "why": ""
+    },
+    {
+     "key_correct": true,
+     "one_answer": true,
+     "grounded": true,
+     "why": ""
+    },
+    {
+     "key_correct": true,
+     "one_answer": true,
+     "grounded": true,
+     "why": ""
+    }
+   ]
+  },
+  {
+   "kind": "cards",
+   "subject": "Operating System",
+   "start": 4,
+   "items": [
+    {
+     "front": "Why is an operating system described as 'interrupt driven'?",
+     "back": "Because hardware and software events (interrupts) transfer control to the OS, which then decides what action to take, rather than the OS running continuously in a fixed sequence.",
+     "topic": "Operating Systems - Interrupts"
+    },
+    {
+     "front": "When an interrupt occurs, what two things must the OS save to preserve the CPU's state before handling it?",
+     "back": "The registers and the program counter.",
+     "topic": "Operating Systems - Interrupt Handling"
+    },
+    {
+     "front": "What is the difference between a trap and a hardware interrupt?",
+     "back": "A trap (exception) is a software-generated interrupt caused by an error or a user request, while a hardware interrupt is generated by a device controller signaling that its operation has finished.",
+     "topic": "Operating Systems - Interrupts"
+    },
+    {
+     "front": "In the non-blocking I/O method, what does a system call allow the user program to do?",
+     "back": "Request that the OS let the user wait for I/O completion, while the device-status table tracks each device's type, address, and state.",
+     "topic": "Operating Systems - I/O Structure"
+    },
+    {
+     "front": "What is the kernel, according to the definition of an operating system?",
+     "back": "The one program running at all times on the computer; it is the part of the operating system that is always resident, separate from system programs and application programs.",
+     "topic": "Operating Systems - Definition"
+    }
+   ],
+   "marks": [
+    {
+     "key_correct": true,
+     "one_answer": true,
+     "grounded": true,
+     "why": ""
+    },
+    {
+     "key_correct": true,
+     "one_answer": true,
+     "grounded": true,
+     "why": ""
+    },
+    {
+     "key_correct": true,
+     "one_answer": true,
+     "grounded": true,
+     "why": ""
+    },
+    {
+     "key_correct": true,
+     "one_answer": true,
+     "grounded": true,
+     "why": ""
+    },
+    {
+     "key_correct": true,
+     "one_answer": true,
+     "grounded": true,
+     "why": ""
+    }
+   ]
+  },
+  {
+   "kind": "cards",
+   "subject": "Operating System",
+   "start": 24,
+   "items": [
+    {
+     "front": "What are the three main responsibilities of the I/O subsystem in an operating system?",
+     "back": "Memory management of I/O (buffering, caching, spooling), providing a general device-driver interface, and supplying drivers for specific hardware devices.",
+     "topic": "Operating Systems - I/O Subsystem"
+    },
+    {
+     "front": "What is the difference between protection and security in an operating system?",
+     "back": "Protection is any mechanism for controlling access of processes or users to OS-defined resources; security is defending the system against internal and external attacks such as denial-of-service, worms, viruses, and identity theft.",
+     "topic": "Operating Systems - Protection and Security"
+    },
+    {
+     "front": "What is privilege escalation, and why is it a security concern?",
+     "back": "It is when a user changes to an effective ID with more rights than they normally have, allowing access beyond their permissions.",
+     "topic": "Operating Systems - Protection and Security"
+    },
+    {
+     "front": "In virtualization, why is emulation generally slower than virtualization?",
+     "back": "Emulation is used when the source CPU type differs from the target CPU type, so instructions must be translated, whereas virtualization runs guest OSes natively compiled for the same CPU as the host.",
+     "topic": "Operating Systems - Virtualization"
+    },
+    {
+     "front": "What is a Virtual Machine Manager (VMM), and what does it do when it runs natively?",
+     "back": "A VMM provides virtualization services for guest OSes; when it runs natively it acts as the host itself, with no general-purpose host OS underneath (e.g., VMware ESX, Citrix XenServer).",
+     "topic": "Operating Systems - Virtualization"
+    }
+   ],
+   "marks": [
+    {
+     "key_correct": true,
+     "one_answer": true,
+     "grounded": true,
+     "why": ""
+    },
+    {
+     "key_correct": true,
+     "one_answer": true,
+     "grounded": true,
+     "why": ""
+    },
+    {
+     "key_correct": true,
+     "one_answer": true,
+     "grounded": true,
+     "why": ""
+    },
+    {
+     "key_correct": true,
+     "one_answer": true,
+     "grounded": true,
+     "why": ""
+    },
+    {
+     "key_correct": true,
+     "one_answer": true,
+     "grounded": true,
+     "why": ""
+    }
+   ]
+  },
+  {
+   "kind": "cards",
+   "subject": "Operating System",
+   "start": 44,
+   "items": [
+    {
+     "front": "What are the two main ways processes can communicate, and how does message passing differ from shared memory?",
+     "back": "Shared memory: processes read and write a common memory region. Message passing: the OS moves discrete packets of information between processes, on the same computer or over a network.",
+     "topic": "Operating Systems - Communications"
+    },
+    {
+     "front": "Name three sources of errors that an operating system must be constantly aware of.",
+     "back": "Errors can occur in CPU and memory hardware, in I/O devices, and in user programs.",
+     "topic": "Operating Systems - Error Detection"
+    },
+    {
+     "front": "What is the role of protection in an operating system?",
+     "back": "Ensuring that all access to system resources is controlled so concurrent processes do not interfere with each other.",
+     "topic": "Operating Systems - Protection and Security"
+    },
+    {
+     "front": "What is the difference between a command line interpreter's built-in commands and commands that are just names of programs, and why does the latter approach help?",
+     "back": "Built-in commands are part of the shell itself, while named-program commands are separate executables. The latter lets new features be added without modifying the shell.",
+     "topic": "Operating Systems - Command Line Interpreter"
+    },
+    {
+     "front": "How does the system-call interface handle a system call request, and what must the caller know about its implementation?",
+     "back": "The interface uses a table indexed by system-call number to invoke the kernel routine, then returns the status and any return values. The caller need not know how the call is implemented, only follow the API and understand its result.",
+     "topic": "Operating Systems - System Calls"
+    }
+   ],
+   "marks": [
+    {
+     "key_correct": true,
+     "one_answer": true,
+     "grounded": true,
+     "why": ""
+    },
+    {
+     "key_correct": true,
+     "one_answer": false,
+     "grounded": true,
+     "why": "The source lists four error sources (CPU, memory hardware, I/O devices, user programs), so 'name three' has several valid answer sets. The back also groups CPU and memory together to reach three."
+    },
+    {
+     "key_correct": true,
+     "one_answer": true,
+     "grounded": true,
+     "why": ""
+    },
+    {
+     "key_correct": true,
+     "one_answer": true,
+     "grounded": true,
+     "why": ""
+    },
+    {
+     "key_correct": true,
+     "one_answer": true,
+     "grounded": true,
+     "why": ""
+    }
+   ]
+  }
+ ]
+}

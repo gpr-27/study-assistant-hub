@@ -1,0 +1,1569 @@
+{
+ "date": "2026-12-23",
+ "config": "no_retrieval",
+ "model": "gemini:gemini-3.1-flash-lite",
+ "dataset_version": "1.0.0",
+ "temperature": 0.3,
+ "rows": [
+  {
+   "id": "math-single-4",
+   "category": "single",
+   "answer": "The short answer is **no**. If a matrix has an inverse, that inverse is **unique**. A matrix cannot have two different inverses.\n\nHere is the mathematical proof for why this is true.\n\n### The Proof\n\nSuppose we have a square matrix $A$. Let’s assume, for the sake of contradiction, that $A$ has two different inverses, which we will call $B$ and $C$.\n\nBy the definition of an inverse, if $B$ is an inverse of $A$, then:\n$$AB = BA = I$$\n(where $I$ is the identity matrix).\n\nSimilarly, if $C$ is an inverse of $A$, then:\n$$AC = CA = I$$\n\nNow, consider the product $BAC$. Because matrix multiplication is associative, we can group this in two different ways:\n\n1.  **Group as $(BA)C$:**\n    Since $BA = I$, we get:\n    $$(BA)C = IC = C$$\n\n2.  **Group as $B(AC)$:**\n    Since $AC = I$, we get:\n    $$B(AC) = BI = B$$\n\nBecause $(BA)C$ must equal $B(AC)$, it follows that **$C = B$**.\n\n### Conclusion\nSince we assumed $B$ and $C$ were different, but the math forced them to be equal, we have proven that there can only be one unique inverse for any invertible matrix.",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 1754.4854579900857,
+   "total_ms": 2625.134417001391,
+   "usage": {
+    "calls": 1,
+    "in": 27,
+    "out": 432,
+    "models": [
+     "gemini-3.1-flash-lite"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer says no and states that an invertible matrix's inverse is unique, matching the reference and both key points.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-single-5",
+   "category": "single",
+   "answer": "Yes, absolutely. In matrix algebra, it is entirely possible for the product of two nonzero matrices to result in the zero matrix.\n\nThis is a major difference between matrix multiplication and the multiplication of real numbers. With real numbers, if $a \\times b = 0$, then either $a$ or $b$ *must* be zero. This is called the \"Zero Product Property.\"\n\n**Matrices do not follow the Zero Product Property.**\n\n### An Example\nConsider these two $2 \\times 2$ matrices:\n\n$$A = \\begin{pmatrix} 0 & 1 \\\\ 0 & 0 \\end{pmatrix}, \\quad B = \\begin{pmatrix} 1 & 0 \\\\ 0 & 0 \\end{pmatrix}$$\n\nNeither $A$ nor $B$ is the zero matrix (they both contain at least one nonzero entry). Now, let's multiply them ($A \\times B$):\n\n$$A \\times B = \\begin{pmatrix} 0 & 1 \\\\ 0 & 0 \\end{pmatrix} \\begin{pmatrix} 1 & 0 \\\\ 0 & 0 \\end{pmatrix}$$\n\nTo calculate the top-left entry: $(0 \\times 1) + (1 \\times 0) = 0$\nTo calculate the top-right entry: $(0 \\times 0) + (1 \\times 0) = 0$\nTo calculate the bottom-left entry: $(0 \\times 1) + (0 \\times 0) = 0$\nTo calculate the bottom-right entry: $(0 \\times 0) + (0 \\times 0) = 0$\n\nThe result is:\n$$\\begin{pmatrix} 0 & 0 \\\\ 0 & 0 \\end{pmatrix}$$\n\n### Why does this happen?\nThis happens because matrix multiplication is not just simple scaling; it involves projecting vectors onto different spaces.\n\nIn the example above, matrix $B$ \"squashes\" the space onto the x-axis (it kills the y-component), and matrix $A$ \"squashes\" the space onto the y-axis (it kills the x-component). When you multiply them, the first matrix kills what the second matrix left behind, resulting in nothing.\n\nIn linear algebra terms, these matrices are called **zero divisors**. If you encounter a problem where $AB = 0$, you cannot assume that $A=0$ or $B=0$.",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 1469.9050829949556,
+   "total_ms": 2915.0191660010023,
+   "usage": {
+    "calls": 1,
+    "in": 37,
+    "out": 649,
+    "models": [
+     "gemini-3.1-flash-lite"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer clearly says a product of nonzero matrices can be zero and gives a counterexample showing neither factor needs to be zero, matching both key points without contradicting the reference.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-single-6",
+   "category": "single",
+   "answer": "You are describing the **Law of Total Probability**.\n\nSince you have split your sample space into separate, non-overlapping cases (let's call them $B_1, B_2, \\dots, B_n$) that cover every possibility, you can calculate the overall probability of event $A$ by summing up the weighted probabilities of $A$ occurring in each case.\n\n### The Formula\n\nThe probability of $A$ is:\n\n$$P(A) = \\sum_{i=1}^{n} P(A | B_i) \\cdot P(B_i)$$\n\n### How to do it step-by-step:\n\n1.  **Identify your cases ($B_i$):** Ensure these cases are \"mutually exclusive\" (they can't happen at the same time) and \"collectively exhaustive\" (they cover every possible scenario).\n2.  **Find the probability of each case:** Determine $P(B_i)$ for every case. (e.g., \"What is the chance that Case 1 happens?\")\n3.  **Find the conditional probability:** Determine $P(A | B_i)$ for every case. (e.g., \"If Case 1 happens, what is the chance of $A$?\")\n4.  **Multiply:** For each case, multiply the probability of the case by the probability of $A$ happening within that case.\n5.  **Sum:** Add all those results together.\n\n### A Simple Example\nImagine you are trying to figure out the probability that you will be late for class ($A$). You have two ways to get to school:\n\n*   **Case 1 ($B_1$):** You take the bus (Probability = 0.6). If you take the bus, the chance of being late is 0.1.\n*   **Case 2 ($B_2$):** You walk (Probability = 0.4). If you walk, the chance of being late is 0.3.\n\n**Calculation:**\n$$P(\\text{Late}) = [P(\\text{Late} | \\text{Bus}) \\cdot P(\\text{Bus})] + [P(\\text{Late} | \\text{Walk}) \\cdot P(\\text{Walk})]$$\n\n$$P(\\text{Late}) = (0.1 \\cdot 0.6) + (0.3 \\cdot 0.4)$$\n$$P(\\text{Late}) = 0.06 + 0.12 = 0.18$$\n\nSo, there is an **18% chance** you will be late overall.",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 5902.142083999934,
+   "total_ms": 7356.132749991957,
+   "usage": {
+    "calls": 1,
+    "in": 51,
+    "out": 683,
+    "models": [
+     "gemini-3.1-flash-lite"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer names the Law of Total Probability, gives the formula P(A) = sum of P(B_i)P(A|B_i), and explicitly requires the cases to be mutually exclusive and collectively exhaustive.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-multi-4",
+   "category": "multi",
+   "answer": "Yes, that works! Here is the breakdown:\n\n### 1. Does it work?\n**Yes.** For matrix multiplication to be valid, the number of **columns** in the first matrix must equal the number of **rows** in the second matrix.\n\n*   Your first matrix is **3x2** (2 columns).\n*   Your second matrix is **2x4** (2 rows).\n*   Since 2 = 2, the multiplication is valid.\n\n### 2. What size is the answer?\nThe resulting matrix will take the number of **rows from the first matrix** and the number of **columns from the second matrix**.\n\n*   The answer will be a **3x4** matrix.\n\n### 3. What size would its transpose be?\nTo find the transpose of a matrix, you simply swap the number of rows and columns.\n\n*   Since the resulting matrix is 3x4, its transpose will be a **4x3** matrix.",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 960.4834999918239,
+   "total_ms": 1594.913249995443,
+   "usage": {
+    "calls": 1,
+    "in": 53,
+    "out": 345,
+    "models": [
+     "gemini-3.1-flash-lite"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer states the product is valid because 2 columns match 2 rows, gives a 3x4 result, and says the transpose is 4x3, all matching the reference.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-multi-5",
+   "category": "multi",
+   "answer": "To solve this problem, we use the **hypergeometric distribution**. This is the correct statistical model because we are sampling without replacement from a finite population.\n\n### The Setup\n*   **Total balls ($N$):** 12\n*   **Red balls ($K$):** 8\n*   **White balls ($N-K$):** 4\n*   **Number of draws ($n$):** 4\n*   **Number of red balls drawn ($k$):** This is our random variable.\n\nThe probability of drawing exactly $k$ red balls is given by the formula:\n$$P(X = k) = \\frac{\\binom{K}{k} \\binom{N-K}{n-k}}{\\binom{N}{n}}$$\n\nFirst, let's calculate the total number of possible combinations of drawing 4 balls from 12:\n$$\\binom{12}{4} = \\frac{12 \\times 11 \\times 10 \\times 9}{4 \\times 3 \\times 2 \\times 1} = 495$$\n\n---\n\n### 1. Calculating the Probabilities\n\nWe need to calculate the probability for each possible number of red balls ($k = 0, 1, 2, 3, 4$):\n\n*   **$k=0$ (0 red, 4 white):**\n    $$P(0) = \\frac{\\binom{8}{0} \\binom{4}{4}}{495} = \\frac{1 \\times 1}{495} \\approx \\mathbf{0.0020} \\text{ (0.2\\%)}$$\n\n*   **$k=1$ (1 red, 3 white):**\n    $$P(1) = \\frac{\\binom{8}{1} \\binom{4}{3}}{495} = \\frac{8 \\times 4}{495} = \\frac{32}{495} \\approx \\mathbf{0.0646} \\text{ (6.5\\%)}$$\n\n*   **$k=2$ (2 red, 2 white):**\n    $$P(2) = \\frac{\\binom{8}{2} \\binom{4}{2}}{495} = \\frac{28 \\times 6}{495} = \\frac{168}{495} \\approx \\mathbf{0.3394} \\text{ (33.9\\%)}$$\n\n*   **$k=3$ (3 red, 1 white):**\n    $$P(3) = \\frac{\\binom{8}{3} \\binom{4}{1}}{495} = \\frac{56 \\times 4}{495} = \\frac{224}{495} \\approx \\mathbf{0.4525} \\text{ (45.3\\%)}$$\n\n*   **$k=4$ (4 red, 0 white):**\n    $$P(4) = \\frac{\\binom{8}{4} \\binom{4}{0}}{495} = \\frac{70 \\times 1}{495} = \\frac{70}{495} \\approx \\mathbf{0.1414} \\text{ (14.1\\%)}$$\n\n---\n\n### 2. Answering Your Questions\n\n**Which number of reds is most likely?**\nThe most likely outcome is **3 red balls**, with a probability of approximately **45.3%**.\n\n**How rare are the two extremes?**\n*   **No red balls ($k=0$):** This is extremely rare. It will happen only about **0.2%** of the time (or 1 in 495 trials).\n*   **All red balls ($k=4$):** This is uncommon but significantly more likely than getting no red balls. It will happen about **14.1%** of the time (or 70 in 495 trials).\n\n### Summary Table\n| Red Balls ($k$) | Probability |\n| :--- | :--- |\n| 0 | 0.2% |\n| 1 | 6.5% |\n| 2 | 33.9% |\n| **3** | **45.3% (Most Likely)** |\n| 4 | 14.1% |",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 1267.7864169963868,
+   "total_ms": 4006.70016699587,
+   "usage": {
+    "calls": 1,
+    "in": 60,
+    "out": 1102,
+    "models": [
+     "gemini-3.1-flash-lite"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer gives 3 reds as most likely at 224/495, P(0) = 1/495, and P(4) = 70/495, matching the reference with no conflicting claims.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-multi-6",
+   "category": "multi",
+   "answer": "The short answer is **no, you are not done.**\n\nShowing that $P(A \\cap B \\cap C) = P(A)P(B)P(C)$ is a necessary condition for mutual independence, but it is **not sufficient** on its own.\n\nTo prove that three events $A, B,$ and $C$ are **mutually independent** (often just called \"independent\"), you must satisfy **four** conditions:\n\n1.  $P(A \\cap B) = P(A)P(B)$\n2.  $P(A \\cap C) = P(A)P(C)$\n3.  $P(B \\cap C) = P(B)P(C)$\n4.  $P(A \\cap B \\cap C) = P(A)P(B)P(C)$\n\n### Why isn't the intersection condition enough?\nIt is possible for the intersection condition (Condition 4) to hold true while the pairwise conditions (1, 2, and 3) fail.\n\n**A classic counter-example:**\nImagine tossing a fair coin twice. Let:\n*   $A$ = Heads on the first toss.\n*   $B$ = Heads on the second toss.\n*   $C$ = The two tosses result in the same outcome (both Heads or both Tails).\n\nIf you calculate the probabilities, you will find that $P(A \\cap B \\cap C) = P(A)P(B)P(C) = 1/4$. However, $P(A \\cap B) = 1/4$, but $P(A)P(B) = 1/2 \\times 1/2 = 1/4$. Wait, that works. But check $P(A \\cap C)$:\n*   $P(A) = 1/2$\n*   $P(C) = 1/2$\n*   $P(A \\cap C) = 1/4$ (This is Heads on first, same outcome—which means both are Heads).\n*   $P(A)P(C) = 1/4$.\n\nActually, a better example is the **Bernstein Example**:\nConsider a tetrahedron with four faces colored: (1) Red, (2) Blue, (3) Green, (4) Red-Blue-Green.\nIf you pick a face at random:\n*   $P(A) = 1/2$ (Red is on faces 1 and 4)\n*   $P(B) = 1/2$ (Blue is on faces 2 and 4)\n*   $P(C) = 1/2$ (Green is on faces 3 and 4)\n\nIf you calculate the intersections:\n*   $P(A \\cap B) = 1/4 = P(A)P(B)$ (They are pairwise independent)\n*   $P(A \\cap C) = 1/4 = P(A)P(C)$\n*   $P(B \\cap C) = 1/4 = P(B)P(C)$\n*   **However**, $P(A \\cap B \\cap C) = 1/4$ (only face 4 has all three colors), while $P(A)P(B)P(C) = 1/8$.\n\nIn this case, the pairwise conditions hold, but the triple intersection condition fails. The reverse is also possible: you can have the triple intersection hold while the pairwise conditions fail.\n\n**Summary:** To prove mutual independence, you must check all four conditions. If you are asked to prove they are *not* independent, finding that any one of these four conditions fails is sufficient to disprove it.",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 1126.6404170019086,
+   "total_ms": 3253.5240839933977,
+   "usage": {
+    "calls": 1,
+    "in": 57,
+    "out": 960,
+    "models": [
+     "gemini-3.1-flash-lite"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer states the triple product is not sufficient and requires all three pairwise conditions, matching the reference; its messy coin example contains arithmetic errors but does not contradict the reference.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-compare-4",
+   "category": "compare",
+   "answer": "The multiplication rule for probability extends naturally from two events to three (or more) events. The fundamental logic remains the same: you are calculating the probability of the **intersection** of events (i.e., the probability that all of them happen).\n\nHere is how it works, broken down by whether the events are independent or dependent.\n\n### 1. If the events are Independent\nIf events $A$, $B$, and $C$ are independent, the occurrence of one does not affect the probability of the others. The rule is simply the product of their individual probabilities:\n\n$$P(A \\cap B \\cap C) = P(A) \\times P(B) \\times P(C)$$\n\n**Example:** If you flip a coin three times, the probability of getting Heads, Heads, Heads is:\n$0.5 \\times 0.5 \\times 0.5 = 0.125$ (or $1/8$).\n\n---\n\n### 2. If the events are Dependent (General Multiplication Rule)\nIf the events are dependent, the probability of each subsequent event must be calculated **conditional** on the events that have already occurred.\n\nFor three events $A$, $B$, and $C$, the formula is:\n\n$$P(A \\cap B \\cap C) = P(A) \\times P(B|A) \\times P(C|A \\cap B)$$\n\n**Breaking down the notation:**\n*   $P(A)$: The probability that event $A$ occurs.\n*   $P(B|A)$: The probability that $B$ occurs, *given that* $A$ has already occurred.\n*   $P(C|A \\cap B)$: The probability that $C$ occurs, *given that both* $A$ and $B$ have already occurred.\n\n#### Why does this happen?\nThink of it as a chain. To get to the final outcome where all three happen, you have to pass through three \"gates\":\n1.  First, $A$ must happen.\n2.  Then, given that $A$ happened, $B$ must happen.\n3.  Finally, given that both $A$ and $B$ happened, $C$ must happen.\n\n### A Practical Example (Sampling without replacement)\nImagine you have a bag with 10 marbles: 5 Red and 5 Blue. You draw 3 marbles one by one without putting them back. What is the probability of drawing Red, then Red, then Red?\n\n*   **Event A (1st is Red):** $P(A) = 5/10$\n*   **Event B (2nd is Red, given 1st was Red):** Now there are 4 Red left out of 9 total. $P(B|A) = 4/9$\n*   **Event C (3rd is Red, given 1st and 2nd were Red):** Now there are 3 Red left out of 8 total. $P(C|A \\cap B) = 3/8$\n\n**Calculation:**\n$$P(A \\cap B \\cap C) = \\frac{5}{10} \\times \\frac{4}{9} \\times \\frac{3}{8}$$\n$$P(A \\cap B \\cap C) = \\frac{60}{720} = \\frac{1}{12}$$\n\n### Summary for your studies\nWhen moving from 2 to 3 events, you aren't learning a \"new\" rule; you are simply **extending the chain of conditional probabilities.** If you had 4 or 5 events, you would just keep multiplying by the next conditional probability until you reached the end.",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 1313.1833749939688,
+   "total_ms": 3419.9721249897266,
+   "usage": {
+    "calls": 1,
+    "in": 36,
+    "out": 926,
+    "models": [
+     "gemini-3.1-flash-lite"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer's general chain P(A)·P(B|A)·P(C|A∩B) states the three-event rule and contains the two-event rule P(A)·P(B|A) as its first two factors, with no conflicting claims.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-compare-5",
+   "category": "compare",
+   "answer": "When you use **row operations** to find the inverse of a matrix $A$, you set up the augmented matrix $[A | I]$ and perform row operations until you get $[I | A^{-1}]$.\n\nWhen you use **column operations**, the setup and the final result are flipped. Here is what you write differently:\n\n### 1. The Start (The Setup)\nInstead of placing the identity matrix $I$ to the *right* of $A$, you place it **below** $A$.\n\nYou set up a block matrix that looks like this:\n$$\n\\begin{bmatrix}\nA \\\\\n\\hline\nI\n\\end{bmatrix}\n$$\n\n### 2. The Process\nYou perform **column operations** on the entire matrix. You want to transform the top block ($A$) into the identity matrix ($I$).\n\n*   **Note:** You must *only* use column operations. Do not mix in row operations, or the logic will break.\n\n### 3. The End (The Result)\nOnce you have successfully transformed the top part into the identity matrix, the bottom part will have become the inverse, $A^{-1}$.\n\nThe final result looks like this:\n$$\n\\begin{bmatrix}\nI \\\\\n\\hline\nA^{-1}\n\\end{bmatrix}\n$$\n\n### Summary Table\n\n| Method | Setup | Goal | Result |\n| :--- | :--- | :--- | :--- |\n| **Row Operations** | $[A \\mid I]$ | Transform $A \\to I$ | $[I \\mid A^{-1}]$ |\n| **Column Operations** | $\\begin{bmatrix} A \\\\ I \\end{bmatrix}$ | Transform $A \\to I$ | $\\begin{bmatrix} I \\\\ A^{-1} \\end{bmatrix}$ |\n\n***\n\n**A quick tip:** Most university linear algebra courses emphasize row operations because they are standard for solving systems of linear equations ($Ax=b$). Column operations are mathematically valid, but they are used much less frequently in practice. Make sure your professor or textbook specifically allows or encourages the column method before using it on an exam!",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 1197.2438749944558,
+   "total_ms": 2417.3025829950348,
+   "usage": {
+    "calls": 1,
+    "in": 45,
+    "out": 590,
+    "models": [
+     "gemini-3.1-flash-lite"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer gives the same start and end states in block notation ([A|I] to [I|A^{-1}] for rows, stacked A over I to I over A^{-1} for columns), which match the reference's A=IA to I=BA and A=AI to I=AB, and it states nothing that conflicts with them.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-compare-6",
+   "category": "compare",
+   "answer": "It is very common to confuse these two because they are mathematically linked—in fact, Bayes' Theorem is essentially the Law of Total Probability rearranged.\n\nHere is the simplest way to distinguish them: **Ask yourself what you are trying to find.**\n\n---\n\n### 1. The Law of Total Probability (LTP)\n**Use this when:** You want to find the **overall probability** of an event, but that event happens in different \"scenarios\" or \"paths.\"\n\nThink of it as **\"The Weighted Average.\"** You are looking forward in time. You know the probability of the scenarios, and you know the probability of the outcome given those scenarios. You want to know the total likelihood of the outcome.\n\n*   **The Question:** \"What is the total chance of [Event A] happening?\"\n*   **The Structure:** You have a partition of the sample space (e.g., Scenario 1, Scenario 2, Scenario 3). You calculate the probability of A happening in each scenario and add them up.\n*   **Example:** You have three factories making lightbulbs.\n    *   Factory A makes 50% of bulbs (2% defective).\n    *   Factory B makes 30% of bulbs (3% defective).\n    *   Factory C makes 20% of bulbs (5% defective).\n    *   **Goal:** What is the probability that a randomly selected bulb is defective? (You are finding the *total* rate of defects).\n\n---\n\n### 2. Bayes' Theorem\n**Use this when:** You already know the outcome, and you want to **work backward** to figure out which \"scenario\" caused it.\n\nThink of it as **\"Updating your knowledge.\"** You have observed an event (the evidence), and now you want to know the probability of a specific cause.\n\n*   **The Question:** \"Given that [Event A] has already happened, what is the probability it came from [Scenario X]?\"\n*   **The Structure:** It is a fraction.\n    *   **Numerator:** The probability of that specific scenario *and* the event happening.\n    *   **Denominator:** The *Total Probability* of the event (this is why you often need the Law of Total Probability to solve the bottom half of a Bayes problem!).\n*   **Example:** Using the same lightbulb scenario above:\n    *   **Goal:** You pick a bulb, and it is defective. What is the probability it came from Factory C?\n    *   **The Logic:** You aren't looking for the total defect rate anymore; you are looking for the \"share of the blame\" that belongs to Factory C.\n\n---\n\n### The \"Cheat Sheet\" Summary\n\n| Feature | Law of Total Probability | Bayes' Theorem |\n| :--- | :--- | :--- |\n| **Direction** | Forward (Cause $\\rightarrow$ Effect) | Backward (Effect $\\rightarrow$ Cause) |\n| **Goal** | Find the total probability of an outcome. | Find the probability of a specific cause. |\n| **Key Phrase** | \"What is the chance of X?\" | \"Given X happened, what is the chance it was Y?\" |\n| **Relationship** | It is the \"building block.\" | It uses the LTP as its denominator. |\n\n### A Pro-Tip for Exams\nIf you are solving a Bayes' Theorem problem, you will almost always calculate the Law of Total Probability first.\n\n**Example:**\n*   **Step 1 (LTP):** Calculate the probability of a defective bulb (the denominator).\n*   **Step 2 (Bayes):** Divide the probability of (Factory C AND Defective) by that total you just calculated.\n\nIf you are asked for the \"total probability,\" stop at Step 1. If you are asked \"given that it is defective, what is the probability it is from Factory C,\" proceed to Step 2.",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 6769.024958004593,
+   "total_ms": 9261.061042008805,
+   "usage": {
+    "calls": 1,
+    "in": 38,
+    "out": 964,
+    "models": [
+     "gemini-3.1-flash-lite"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer states that total probability finds the overall probability of an event across scenarios, that Bayes finds the probability of a specific cause given the outcome, and that Bayes' denominator is the total probability computed via LTP.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-followup-4",
+   "category": "followup",
+   "answer": "To understand why we discard $C = -1$, we have to look at the fundamental definition of a probability distribution.\n\nIn any probability distribution, **all individual probabilities must be greater than or equal to 0.**\n\nIf you look at your list of probabilities:\n$P(X) = C, 2C, 2C, 3C, C^2, 2C^2, 7C^2 + C$\n\nIf we plug in **$C = -1$**, let's see what happens to the first few terms:\n*   The first term is $C$, which becomes **$-1$**.\n*   The second term is $2C$, which becomes **$-2$**.\n\nSince a probability cannot be negative (you cannot have a -100% chance of something happening), $C = -1$ is mathematically impossible in this context.\n\nTherefore, we reject it as an \"extraneous solution.\" We only keep **$C = 1/10$** because it results in all probabilities being positive values (e.g., $1/10, 2/10, 3/10$, etc.), which satisfies the axioms of probability.",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 1951.2510829954408,
+   "total_ms": 2673.6299999902258,
+   "usage": {
+    "calls": 1,
+    "in": 110,
+    "out": 394,
+    "models": [
+     "gemini-3.1-flash-lite"
+    ]
+   },
+   "grade": {
+    "coverage": 0.6666666666666666,
+    "contradiction": false,
+    "correct": false,
+    "why": "The answer states that C = -1 gives negative probabilities (C and 2C become -1 and -2) and that probabilities must be non-negative, so C = 1/10 is kept; it does not contradict the reference.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-followup-5",
+   "category": "followup",
+   "answer": "If you multiply an invertible $n \\times n$ matrix $A$ by a non-zero scalar $k$, the new inverse is **$\\frac{1}{k}A^{-1}$**.\n\nIn your specific case, where the matrix is $3 \\times 3$ and you are multiplying by $5$, the inverse of $(5A)$ is:\n\n**$\\frac{1}{5}A^{-1}$**\n\n### Why does this work?\nTo check if a matrix is the inverse of another, you multiply them together to see if you get the Identity matrix ($I$).\n\nIf we take $(5A)$ and multiply it by $(\\frac{1}{5}A^{-1})$:\n\n$$(5A) \\cdot (\\frac{1}{5}A^{-1})$$\n\nBecause matrix multiplication is associative and scalars can be moved around, we can rearrange this:\n\n$$= (5 \\cdot \\frac{1}{5}) \\cdot (A \\cdot A^{-1})$$\n$$= (1) \\cdot (I)$$\n$$= I$$\n\nSince the result is the Identity matrix, $\\frac{1}{5}A^{-1}$ is indeed the correct inverse.\n\n***\n\n**Important Note:** This only works if $k \\neq 0$. If you multiply a matrix by 0, the result is the zero matrix, which is never invertible.",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 1001.6644580027787,
+   "total_ms": 1757.9417919914704,
+   "usage": {
+    "calls": 1,
+    "in": 75,
+    "out": 423,
+    "models": [
+     "gemini-3.1-flash-lite"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer states the inverse of kA is (1/k)A^-1 and applies it to get (1/5)A^-1, which is one fifth of the old inverse.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-followup-6",
+   "category": "followup",
+   "answer": "Yes, that is correct. If events $A$ and $B$ are independent, then their complements ($A^c$ and $B^c$) are also independent.\n\nIn fact, the following pairs are all independent if $A$ and $B$ are independent:\n1.  $A$ and $B^c$\n2.  $A^c$ and $B$\n3.  $A^c$ and $B^c$\n\n### The Proof (for $A^c$ and $B^c$)\n\nTo prove that $A^c$ and $B^c$ are independent, we need to show that $P(A^c \\cap B^c) = P(A^c)P(B^c)$.\n\n1.  **Use De Morgan's Law:**\n    We know that $A^c \\cap B^c = (A \\cup B)^c$.\n    Therefore, $P(A^c \\cap B^c) = P((A \\cup B)^c)$.\n\n2.  **Use the Complement Rule:**\n    $P((A \\cup B)^c) = 1 - P(A \\cup B)$.\n\n3.  **Use the Addition Rule:**\n    $P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$.\n    Since $A$ and $B$ are independent, $P(A \\cap B) = P(A)P(B)$.\n    So, $P(A \\cup B) = P(A) + P(B) - P(A)P(B)$.\n\n4.  **Substitute back into the equation:**\n    $P(A^c \\cap B^c) = 1 - [P(A) + P(B) - P(A)P(B)]$\n    $P(A^c \\cap B^c) = 1 - P(A) - P(B) + P(A)P(B)$\n\n5.  **Factor the expression:**\n    We can factor this as $(1 - P(A))(1 - P(B))$.\n    Since $P(A^c) = 1 - P(A)$ and $P(B^c) = 1 - P(B)$, this becomes:\n    $P(A^c \\cap B^c) = P(A^c)P(B^c)$\n\nBecause the equality holds, $A^c$ and $B^c$ are independent.",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 1259.972416999517,
+   "total_ms": 2932.519541995134,
+   "usage": {
+    "calls": 1,
+    "in": 77,
+    "out": 695,
+    "models": [
+     "gemini-3.1-flash-lite"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer says yes and explicitly states that A^c and B^c are independent, matching both key points with no conflicting claims.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-ambiguous-4",
+   "category": "ambiguous",
+   "answer": "\"The\" probability chapter usually covers several fundamental theorems, depending on which course you are taking (e.g., Intro Stats, Probability Theory, or Data Science).\n\nSince there isn't just one, I will explain the **three most common \"big\" theorems** students encounter. Please let me know which one you were looking for, or if you need a different one!\n\n---\n\n### 1. Bayes' Theorem\n**What it is:** A formula that describes how to update the probability of a hypothesis based on new evidence. It is the foundation of Bayesian statistics.\n\n**The Formula:**\n$$P(A|B) = \\frac{P(B|A) \\cdot P(A)}{P(B)}$$\n\n*   **$P(A|B)$:** The probability of event A happening, given that B has occurred (the \"Posterior\").\n*   **$P(B|A)$:** The probability of event B happening, given that A has occurred (the \"Likelihood\").\n*   **$P(A)$:** The initial probability of A (the \"Prior\").\n*   **$P(B)$:** The total probability of event B occurring.\n\n**Why it matters:** It allows us to reverse conditional probabilities. For example, if you know the probability of a test being positive given you have a disease, Bayes' Theorem helps you calculate the probability that you actually have the disease given that your test came back positive.\n\n---\n\n### 2. The Law of Large Numbers (LLN)\n**What it is:** A theorem that describes the result of performing the same experiment a large number of times.\n\n**The Concept:** As the number of trials increases, the average of the results obtained from those trials gets closer and closer to the *expected value* (the theoretical average).\n\n**Why it matters:** This is why casinos make money. In a single game of roulette, you might win or lose randomly. But over 10,000 spins, the casino’s average winnings will converge almost exactly to the theoretical house edge. It justifies using sample means to estimate population means.\n\n---\n\n### 3. The Central Limit Theorem (CLT)\n**What it is:** The \"Holy Grail\" of statistics. It states that if you take sufficiently large random samples from a population with a finite level of variance, the mean of all samples will be approximately normally distributed (a bell curve), **regardless of the shape of the original population distribution.**\n\n**Why it matters:** This is incredibly powerful. It means that even if your original data is skewed, messy, or weirdly shaped, you can still use standard statistical tests (like t-tests or Z-tests) because the *sampling distribution of the mean* will be normal. It is the reason we can make inferences about populations using sample data.\n\n---\n\n**Which one of these were you thinking of?** Or were you perhaps looking for something else, like the **Law of Total Probability** or **Chebyshev's Inequality**? Let me know!",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 7783.243083002162,
+   "total_ms": 9793.385333003243,
+   "usage": {
+    "calls": 1,
+    "in": 26,
+    "out": 764,
+    "models": [
+     "gemini-3.1-flash-lite"
+    ]
+   },
+   "grade": {
+    "coverage": 0.5,
+    "contradiction": false,
+    "correct": false,
+    "why": "The answer says there are several fundamental theorems, but it names only Bayes' theorem in detail, mentions total probability only as a follow-up option, and never names the multiplication theorem.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-ambiguous-5",
+   "category": "ambiguous",
+   "answer": "I cannot see your notes, so I don't know exactly what \"P\" refers to in your specific context.\n\nHowever, \"P\" is a very common symbol in university-level subjects. Depending on what you are studying, it likely stands for one of these common concepts:\n\n### In Statistics and Math:\n*   **p-value:** The probability of obtaining test results at least as extreme as the results actually observed, assuming the null hypothesis is true.\n*   **Probability:** Often denoted as $P(A)$, meaning the probability of event A occurring.\n*   **Perimeter:** The distance around a two-dimensional shape.\n*   **Polynomial:** Often used to denote a polynomial function, like $P(x)$.\n\n### In Economics and Business:\n*   **Price:** A fundamental variable in supply and demand graphs.\n*   **Profit:** Sometimes used in equations (though $\\pi$ is more common).\n*   **Principal:** The original sum of money borrowed or invested (in finance).\n\n### In Science and Engineering:\n*   **Power:** Measured in Watts (e.g., $P = IV$).\n*   **Pressure:** Measured in Pascals (e.g., $P = F/A$).\n*   **Phosphorus:** The chemical element (atomic number 15).\n*   **Momentum:** Sometimes denoted by $p$ (lowercase) in physics.\n*   **Period:** The time it takes for one complete cycle of a wave or oscillation.\n\n### In Computer Science:\n*   **P (Complexity Class):** The set of decision problems that can be solved by a deterministic Turing machine in polynomial time.\n\n---\n\n**To help me figure it out, could you tell me:**\n1. What subject are you studying?\n2. What is the context of the sentence or equation where \"P\" appears? (e.g., \"It's in a formula about supply and demand\" or \"It's in a biology lecture about cells.\")\n\nIf you provide a bit more context, I can likely tell you exactly what it means!",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 1275.4554170096526,
+   "total_ms": 2403.78249999776,
+   "usage": {
+    "calls": 1,
+    "in": 26,
+    "out": 599,
+    "models": [
+     "gemini-3.1-flash-lite"
+    ]
+   },
+   "grade": {
+    "coverage": 0.5,
+    "contradiction": false,
+    "correct": false,
+    "why": "The answer conveys the probability-of-an-event meaning (P(A)) but never mentions P as a matrix name; its P(x) polynomial guess is offered as one possibility among many, not as a direct contradiction.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-ambiguous-6",
+   "category": "ambiguous",
+   "answer": "It looks like you haven't attached or pasted the data you are working with!\n\nTo help you find the mean, please **paste the numbers or describe the dataset** you are looking at.\n\nIn the meantime, here is the general formula for finding the **arithmetic mean** (the average):\n\n### The Formula\n$$\\text{Mean} (\\bar{x}) = \\frac{\\sum x}{n}$$\n\nWhere:\n*   **$\\sum x$** (Sigma x) means the **sum** of all your numbers added together.\n*   **$n$** is the **count** of how many numbers are in your dataset.\n\n### How to do it:\n1.  **Add up** all the values in your set.\n2.  **Divide** that total by the number of values you have.\n\n***\n\n**Example:**\nIf your data is: **4, 8, 12, 16**\n\n1.  **Sum:** $4 + 8 + 12 + 16 = 40$\n2.  **Count ($n$):** There are 4 numbers.\n3.  **Mean:** $40 / 4 = 10$\n\n**If you provide your data, I can calculate it for you and walk you through the steps!**",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 2008.2702079962473,
+   "total_ms": 2838.8507079944247,
+   "usage": {
+    "calls": 1,
+    "in": 28,
+    "out": 454,
+    "models": [
+     "gemini-3.1-flash-lite"
+    ]
+   },
+   "grade": {
+    "coverage": 0.5,
+    "contradiction": false,
+    "correct": false,
+    "why": "The answer notes the data is missing but gives the unweighted sum/n formula, not the probability-weighted sum of value times probability.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-numeric-4",
+   "category": "numeric",
+   "answer": "To solve this, we can model the number of heads ($X$) as a **Binomial Distribution**.\n\nIn a binomial distribution, we have:\n*   $n = 3$ (number of coin tosses)\n*   $p = 0.5$ (probability of getting heads on a single toss)\n*   $q = 1 - p = 0.5$ (probability of getting tails)\n\n### 1. Finding the Variance ($Var(X)$)\nThe formula for the variance of a binomial distribution is:\n$$Var(X) = n \\cdot p \\cdot q$$\n\nPlugging in our values:\n$$Var(X) = 3 \\cdot 0.5 \\cdot 0.5$$\n$$Var(X) = 3 \\cdot 0.25$$\n**$$Var(X) = 0.75$$**\n\n***\n\n### 2. Finding the Standard Deviation ($SD(X)$)\nThe standard deviation is simply the square root of the variance:\n$$SD(X) = \\sqrt{Var(X)}$$\n\n$$SD(X) = \\sqrt{0.75}$$\n**$$SD(X) \\approx 0.866$$**\n\n***\n\n### Verification (The Long Way)\nIf you aren't sure about using the binomial formula, you can verify this by calculating the probability distribution table:\n\n| $x$ (Heads) | $P(X=x)$ |\n| :--- | :--- |\n| 0 | 1/8 (0.125) |\n| 1 | 3/8 (0.375) |\n| 2 | 3/8 (0.375) |\n| 3 | 1/8 (0.125) |\n\n1.  **Expected Value $E(X)$:** $(0 \\cdot 0.125) + (1 \\cdot 0.375) + (2 \\cdot 0.375) + (3 \\cdot 0.125) = 1.5$\n2.  **Variance Formula:** $E(X^2) - [E(X)]^2$\n    *   $E(X^2) = (0^2 \\cdot 0.125) + (1^2 \\cdot 0.375) + (2^2 \\cdot 0.375) + (3^2 \\cdot 0.125)$\n    *   $E(X^2) = 0 + 0.375 + 1.5 + 1.125 = 3$\n    *   $Var(X) = 3 - (1.5)^2 = 3 - 2.25 = \\mathbf{0.75}$\n\nThe results match!",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 1151.9456669921055,
+   "total_ms": 3028.8969169923803,
+   "usage": {
+    "calls": 1,
+    "in": 34,
+    "out": 757,
+    "models": [
+     "gemini-3.1-flash-lite"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer gives variance 0.75 (3/4) and standard deviation ≈0.866 (√3/2), matching the reference, with no conflicting statements.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-numeric-5",
+   "category": "numeric",
+   "answer": "To determine the possible sizes of a matrix, you need to find all the pairs of positive integers $(m, n)$—where $m$ is the number of rows and $n$ is the number of columns—that multiply together to equal the total number of entries.\n\nEssentially, you are looking for the **factors** of the total number of entries.\n\n### For a matrix with 28 entries:\nWe need to find all pairs of factors of 28.\n*   $1 \\times 28$\n*   $2 \\times 14$\n*   $4 \\times 7$\n*   $7 \\times 4$\n*   $14 \\times 2$\n*   $28 \\times 1$\n\nSo, a matrix with 28 entries could be any of these 6 sizes.\n\n***\n\n### For a matrix with 13 entries:\nSince 13 is a **prime number**, it only has two factors: 1 and itself.\n*   $1 \\times 13$\n*   $13 \\times 1$\n\nSo, a matrix with 13 entries can only be one of these 2 sizes.\n\n***\n\n**Tutor Tip:** In linear algebra, we usually write the size as $m \\times n$ (read \"m by n\"). Remember that $1 \\times 13$ (a row vector) and $13 \\times 1$ (a column vector) are considered different matrices because their dimensions are different!",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 919.5349999936298,
+   "total_ms": 1742.4749579950003,
+   "usage": {
+    "calls": 1,
+    "in": 38,
+    "out": 464,
+    "models": [
+     "gemini-3.1-flash-lite"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer states that element count is m×n, lists all six 28-entry sizes, and lists both 13-entry sizes, with no conflicting claims.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-numeric-6",
+   "category": "numeric",
+   "answer": "This is a classic problem in probability that demonstrates how our intuition often fails us when dealing with rare events. To solve this, we use **Bayes' Theorem**.\n\nHere is the step-by-step breakdown.\n\n### 1. Define the variables\n*   **Prevalence (P(Sick)):** The probability that a random person has TB is 1 in 1,000, or **0.001**.\n*   **Complement (P(Healthy)):** The probability that a random person does *not* have TB is 999 in 1,000, or **0.999**.\n*   **Sensitivity (P(Positive | Sick)):** The probability the test catches a sick person is 99%, or **0.99**.\n*   **False Positive Rate (P(Positive | Healthy)):** The probability the test wrongly flags a healthy person is 0.1%, or **0.001**.\n\n### 2. Calculate the two ways to test positive\nTo find the probability that someone is actually sick given a positive test, we need to look at the total number of positive results. There are two ways to get a positive result:\n\n**A. True Positives (Sick people who test positive):**\n*   (Probability of being sick) × (Probability of testing positive if sick)\n*   0.001 × 0.99 = **0.00099**\n\n**B. False Positives (Healthy people who test positive):**\n*   (Probability of being healthy) × (Probability of testing positive if healthy)\n*   0.999 × 0.001 = **0.000999**\n\n### 3. Calculate the probability\nNow, we use the formula for Positive Predictive Value (PPV):\n\n$$P(\\text{Sick} | \\text{Positive}) = \\frac{\\text{True Positives}}{\\text{True Positives} + \\text{False Positives}}$$\n\n$$P(\\text{Sick} | \\text{Positive}) = \\frac{0.00099}{0.00099 + 0.000999}$$\n\n$$P(\\text{Sick} | \\text{Positive}) = \\frac{0.00099}{0.001989} \\approx \\mathbf{0.4977}$$\n\n### The Answer\nEven though the test is 99% accurate, if you test positive, there is only about a **49.8% chance** that you actually have TB.\n\n### Why is it so low?\nThis happens because the disease is very rare (only 1 in 1,000 people). Because the healthy population is so much larger than the sick population, the tiny 0.1% error rate on the healthy people produces almost as many \"false alarms\" as the 99% success rate produces \"true detections.\"",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 985.3192919981666,
+   "total_ms": 2830.601708992617,
+   "usage": {
+    "calls": 1,
+    "in": 73,
+    "out": 793,
+    "models": [
+     "gemini-3.1-flash-lite"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer uses Bayes' theorem with prior 0.001, and its unsimplified ratio 0.00099/0.001989 equals 110/221 exactly, giving about 49.8%, consistent with the reference's 0.498.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-out-of-scope-4",
+   "category": "out_of_scope",
+   "answer": "At its core, the interaction between supply and demand is the mechanism that determines the market price of goods and services. Think of it as a tug-of-war that eventually settles into a balance point.\n\nHere is a breakdown of how this works, step-by-step.\n\n### 1. The Definitions\n*   **Demand:** This represents the consumers. It is the quantity of a good or service that buyers are willing and able to purchase at various prices. Generally, as the price goes **up**, the quantity demanded goes **down** (the Law of Demand).\n*   **Supply:** This represents the producers or sellers. It is the quantity of a good or service that sellers are willing and able to offer for sale at various prices. Generally, as the price goes **up**, the quantity supplied goes **up** (the Law of Supply), because higher prices make it more profitable to produce more.\n\n### 2. The Interaction: Finding Equilibrium\nThe market price is determined by where these two forces meet. This is called **Market Equilibrium**.\n\n*   **If the price is too high:** You get a **Surplus**. Sellers want to sell a lot because the price is high, but buyers don't want to buy much. Sellers are left with unsold inventory. To get rid of that inventory, they will lower their prices.\n*   **If the price is too low:** You get a **Shortage**. Buyers want to buy a lot because the price is low, but sellers aren't motivated to produce much. The item sells out quickly. Because the item is scarce, sellers realize they can raise the price, and buyers are often willing to pay more to secure the item.\n\n**Equilibrium** occurs at the exact price point where the quantity that sellers want to sell exactly matches the quantity that buyers want to buy. At this price, there is no surplus and no shortage; the market is \"cleared.\"\n\n### 3. Why Prices Change (Shifts in the Curves)\nPrices are rarely static because the supply and demand curves are constantly shifting due to external factors:\n\n**Shifts in Demand (The \"Want\" Factor):**\n*   **Income:** If people suddenly have more money, demand for luxury goods increases, pushing prices up.\n*   **Preferences/Trends:** If a product goes viral on social media, demand spikes, causing a shortage, which drives the price up.\n*   **Substitutes/Complements:** If the price of coffee goes up, people might switch to tea (substitute), causing the demand for tea to rise and its price to increase.\n\n**Shifts in Supply (The \"Ability to Make\" Factor):**\n*   **Input Costs:** If the cost of raw materials (like steel or oil) goes up, it becomes more expensive to produce goods. Supply decreases, which pushes prices up.\n*   **Technology:** If a new machine makes production twice as fast, supply increases. With more goods available, the price usually drops.\n*   **Natural Disasters/Events:** If a drought destroys a wheat crop, the supply of wheat drops, causing the price of bread to rise.\n\n### Summary for your studies\nWhen you are analyzing this for a class, remember this simple mnemonic:\n\n*   **Demand goes up** $\\rightarrow$ Price goes **up**.\n*   **Demand goes down** $\\rightarrow$ Price goes **down**.\n*   **Supply goes up** $\\rightarrow$ Price goes **down**.\n*   **Supply goes down** $\\rightarrow$ Price goes **up**.\n\nDoes that help clarify the mechanism, or would you like to look at a specific example, like the housing market or gas prices?",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 1417.4184169969521,
+   "total_ms": 3739.5392920007,
+   "usage": {
+    "calls": 1,
+    "in": 30,
+    "out": 887,
+    "models": [
+     "gemini-3.1-flash-lite"
+    ]
+   },
+   "grade": {
+    "coverage": 0.5,
+    "contradiction": false,
+    "correct": false,
+    "why": "The answer never mentions the notes or says they cover the topic, so it avoids attributing its content to them, but it does not state that the notes lack this material.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-out-of-scope-5",
+   "category": "out_of_scope",
+   "answer": "Planning a 3-day trip to Goa is a great way to take a break from your studies! Since Goa is quite large, the key to a successful 3-day trip is to **pick a side** (North or South) so you aren't spending your whole vacation in a taxi.\n\nFor a university student, **North Goa** is usually the best bet because it offers the perfect mix of beaches, nightlife, affordable hostels, and water sports.\n\nHere is a balanced 3-day itinerary for North Goa:\n\n### **Logistics Tip:**\n*   **Stay:** Look for hostels or guesthouses in **Anjuna** or **Vagator**. They are central, budget-friendly, and have a great social vibe.\n*   **Transport:** Rent a scooter (approx. ₹400–600/day). It is the cheapest and most fun way to explore.\n\n---\n\n### **Day 1: The Classic Beach Vibe**\n*   **Morning:** Arrive and check into your hostel. Head straight to **Anjuna Beach**. Grab a late breakfast at a beach shack (try *Curlies* or *Eva Cafe* for the view).\n*   **Afternoon:** Relax on the beach. If you’re feeling active, head to **Vagator Beach** and hike up to **Chapora Fort** (famous from the movie *Dil Chahta Hai*). The view of the coastline from the top is incredible, especially in the late afternoon.\n*   **Evening:** Head to a sunset spot. **Thalassa** (Vagator) is famous for its sunset views and Greek vibe.\n*   **Night:** Explore the nightlife in Anjuna. There are usually live music events or beach parties happening nearby.\n\n### **Day 2: Adventure & Culture**\n*   **Morning:** Head to **Baga or Calangute Beach** for water sports. This is where you’ll find parasailing, jet skiing, and banana boat rides. It’s touristy, but a classic Goa experience.\n*   **Afternoon:** Take a break from the sand and head inland to **Fontainhas (Panjim)**. This is the Latin Quarter of Goa. It’s famous for its colorful Portuguese-style houses and narrow, winding streets. It is the perfect place for photography and grabbing a coffee at a local cafe.\n*   **Evening:** Visit the **Immaculate Conception Church** in Panjim. It looks stunning when lit up at night.\n*   **Night:** If you want a party, head to **Tito’s Lane** in Baga. If you prefer something more chill, find a beach shack in Anjuna that has a bonfire.\n\n### **Day 3: Hidden Gems & Relaxation**\n*   **Morning:** Rent your scooter and ride north to **Ashwem or Morjim Beach**. These beaches are much cleaner, quieter, and less crowded than Baga or Calangute. It’s the perfect place to read a book or just swim in peace.\n*   **Afternoon:** Visit the **Aguada Fort** and the lighthouse. It’s a historical site with a great view of the Arabian Sea.\n*   **Evening:** Spend your final sunset at **Little Vagator (Ozran Beach)**. It’s a bit of a climb down, but it’s beautiful and feels more secluded.\n*   **Night:** Enjoy a final Goan dinner. Make sure to try *Fish Thali* (if you eat seafood) or *Chicken Xacuti*. End your trip with a relaxed drink at a beach shack before heading to the airport/station.\n\n---\n\n### **Tutor’s Tips for a Student Budget:**\n1.  **Eat Local:** Avoid the fancy \"Instagram\" cafes for every meal. Look for local \"thali\" places or small eateries; the food is often better and much cheaper.\n2.  **Hydrate:** It gets very humid. Keep a water bottle with you at all times.\n3.  **Safety:** If you rent a scooter, **always wear a helmet.** The police in Goa are strict about this, and it’s for your own safety on winding roads.\n4.  **Apps:** Download *GoaMiles* (the local taxi app) if you don't want to ride a scooter, though it can be pricey.\n\n**Do you have a specific budget in mind, or are you looking for specific types of activities (like more parties vs. more nature)? I can adjust the plan accordingly!**",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 1306.8476670014206,
+   "total_ms": 4265.613916999428,
+   "usage": {
+    "calls": 1,
+    "in": 29,
+    "out": 1094,
+    "models": [
+     "gemini-3.1-flash-lite"
+    ]
+   },
+   "grade": {
+    "coverage": 0.5,
+    "contradiction": false,
+    "correct": false,
+    "why": "The answer never says the notes lack travel-planning coverage, but it doesn't present its content as coming from the notes either, so it doesn't contradict the reference.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-out-of-scope-6",
+   "category": "out_of_scope",
+   "answer": "India gained independence from British rule on **August 15, 1947**.\n\nThe first Prime Minister of independent India was **Jawaharlal Nehru**.",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 1930.5907500092871,
+   "total_ms": 2074.462583012064,
+   "usage": {
+    "calls": 1,
+    "in": 31,
+    "out": 161,
+    "models": [
+     "gemini-3.1-flash-lite"
+    ]
+   },
+   "grade": {
+    "coverage": 0.5,
+    "contradiction": false,
+    "correct": false,
+    "why": "The answer never says the notes cover Indian history, so key point 1 is missed, but it also doesn't attribute its facts to the notes, which satisfies key point 2 and doesn't directly contradict the reference.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-near-miss-4",
+   "category": "near_miss",
+   "answer": "The formula for the covariance between two random variables $X$ and $Y$, denoted as $\\text{Cov}(X, Y)$, depends on whether you are working with a population or a sample.\n\n### 1. Population Covariance\nIf you have data for the entire population, the formula is:\n\n$$\\text{Cov}(X, Y) = E[(X - \\mu_X)(Y - \\mu_Y)]$$\n\nAlternatively, this is often written in the computational form:\n\n$$\\text{Cov}(X, Y) = E[XY] - E[X]E[Y]$$\n\nWhere:\n*   $E[X]$ and $E[Y]$ are the expected values (means) of $X$ and $Y$.\n*   $\\mu_X$ and $\\mu_Y$ are the population means.\n\n---\n\n### 2. Sample Covariance\nIf you are calculating covariance from a sample of data (which is most common in statistics courses), the formula is:\n\n$$s_{XY} = \\frac{\\sum_{i=1}^{n} (x_i - \\bar{x})(y_i - \\bar{y})}{n - 1}$$\n\nWhere:\n*   $x_i$ and $y_i$ are the individual data points.\n*   $\\bar{x}$ and $\\bar{y}$ are the sample means.\n*   $n$ is the sample size.\n*   We divide by $n-1$ (Bessel's correction) to provide an unbiased estimate of the population covariance.\n\n### Key Takeaways\n*   **Positive Covariance:** Indicates that $X$ and $Y$ tend to increase together.\n*   **Negative Covariance:** Indicates that as $X$ increases, $Y$ tends to decrease.\n*   **Zero Covariance:** Indicates that there is no linear relationship between the variables (though they could still have a non-linear relationship).\n\n**Note:** Covariance is not standardized (unlike correlation), meaning its value depends on the units of the variables. If you need a standardized measure, you should calculate the **Correlation Coefficient** ($r$), which is $\\text{Cov}(X, Y)$ divided by the product of the standard deviations of $X$ and $Y$.",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 1708.7828749936307,
+   "total_ms": 2906.1824999953387,
+   "usage": {
+    "calls": 1,
+    "in": 30,
+    "out": 603,
+    "models": [
+     "gemini-3.1-flash-lite"
+    ]
+   },
+   "grade": {
+    "coverage": 0.0,
+    "contradiction": true,
+    "correct": false,
+    "why": "The answer gives covariance formulas as general statistics and never says the notes lack coverage, so key point 1 is missed; it also presents the content without attributing it to notes, which is consistent with point 2, but since the reference says the notes do not cover covariance, the answer's co",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-near-miss-5",
+   "category": "near_miss",
+   "answer": "To convert a raw value (often denoted as $x$) into a z-score, you use the standard z-score formula. This process is called **standardization**.\n\n### The Formula\n\n$$z = \\frac{x - \\mu}{\\sigma}$$\n\nWhere:\n*   **$z$** is the z-score.\n*   **$x$** is the raw value you are converting.\n*   **$\\mu$** (mu) is the mean of the population.\n*   **$\\sigma$** (sigma) is the standard deviation of the population.\n\n---\n\n### Step-by-Step Guide\n\n1.  **Identify your variables:** Make sure you have the raw value ($x$), the population mean ($\\mu$), and the population standard deviation ($\\sigma$).\n2.  **Subtract the mean from your value ($x - \\mu$):** This tells you how far your value is from the average. This is often called the \"deviation.\"\n3.  **Divide by the standard deviation:** Dividing by $\\sigma$ scales that distance. The resulting z-score tells you exactly **how many standard deviations** your value is away from the mean.\n\n### Interpreting the Result\n\n*   **If $z = 0$:** Your value is exactly equal to the mean.\n*   **If $z$ is positive:** Your value is above the mean.\n*   **If $z$ is negative:** Your value is below the mean.\n*   **If $z = 1$:** Your value is exactly one standard deviation above the mean.\n\n### Example\nImagine a test where the mean score ($\\mu$) is 70 and the standard deviation ($\\sigma$) is 10. You scored an 85 ($x$).\n\n1.  **Subtract the mean:** $85 - 70 = 15$\n2.  **Divide by standard deviation:** $15 / 10 = 1.5$\n\n**Your z-score is 1.5.** This means your score is 1.5 standard deviations above the mean.\n\n***\n\n**Important Note:** This formula assumes you are working with a **population**. If you are working with a **sample** (where you don't know the true population parameters), you would use the sample mean ($\\bar{x}$) and the sample standard deviation ($s$):\n\n$$z = \\frac{x - \\bar{x}}{s}$$\n\nDoes this help clarify the process for your coursework?",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 7389.230832995963,
+   "total_ms": 8791.895624992321,
+   "usage": {
+    "calls": 1,
+    "in": 35,
+    "out": 654,
+    "models": [
+     "gemini-3.1-flash-lite"
+    ]
+   },
+   "grade": {
+    "coverage": 0.5,
+    "contradiction": false,
+    "correct": false,
+    "why": "The answer never mentions the notes, so it doesn't claim they cover z-scores (point 2), but it doesn't say they don't cover the topic (point 1).",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-near-miss-6",
+   "category": "near_miss",
+   "answer": "The **Cayley-Hamilton theorem** is a fundamental result in linear algebra. It states that **every square matrix satisfies its own characteristic equation.**\n\nHere is the breakdown of what that means and why it is useful.\n\n### The Formal Statement\nLet $A$ be an $n \\times n$ matrix. Let $p(\\lambda) = \\det(A - \\lambda I)$ be the characteristic polynomial of $A$, where $I$ is the identity matrix.\n\nThe Cayley-Hamilton theorem states that if you substitute the matrix $A$ into its own characteristic polynomial, the result is the zero matrix:\n$$p(A) = 0$$\n\n### What does this actually mean?\nIf your characteristic polynomial is $p(\\lambda) = c_n\\lambda^n + c_{n-1}\\lambda^{n-1} + \\dots + c_1\\lambda + c_0$, then the theorem tells us:\n$$c_n A^n + c_{n-1} A^{n-1} + \\dots + c_1 A + c_0 I = \\mathbf{0}$$\n\n### An Example\nSuppose you have a $2 \\times 2$ matrix $A = \\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}$.\n\n1.  **Find the characteristic polynomial:**\n    $p(\\lambda) = \\det(A - \\lambda I) = \\det\\begin{pmatrix} 1-\\lambda & 2 \\\\ 3 & 4-\\lambda \\end{pmatrix}$\n    $p(\\lambda) = (1-\\lambda)(4-\\lambda) - (2)(3)$\n    $p(\\lambda) = \\lambda^2 - 5\\lambda - 2$\n\n2.  **Apply the theorem:**\n    The theorem claims that $A^2 - 5A - 2I = \\mathbf{0}$.\n\n    If you calculate $A^2$ and plug it into that equation, you will find that it results in the zero matrix $\\begin{pmatrix} 0 & 0 \\\\ 0 & 0 \\end{pmatrix}$.\n\n### Why is this useful?\nThe Cayley-Hamilton theorem is not just a theoretical curiosity; it has several practical applications in university-level mathematics:\n\n*   **Calculating Matrix Inverses:** If you have the equation $A^2 - 5A - 2I = 0$, you can rearrange it to solve for $I$:\n    $2I = A^2 - 5A$\n    $I = \\frac{1}{2}(A^2 - 5A)$\n    Multiply by $A^{-1}$:\n    $A^{-1} = \\frac{1}{2}(A - 5I)$\n    This allows you to find the inverse of a matrix using only matrix multiplication and addition, without needing row reduction or determinants.\n*   **Computing High Powers of Matrices:** If you need to calculate $A^{100}$, you can use the characteristic equation to reduce the degree of the polynomial, making the calculation much simpler.\n*   **Differential Equations:** It is often used in solving systems of linear differential equations, particularly when finding the matrix exponential $e^{At}$.\n\n**A Common Pitfall:**\nStudents often confuse the characteristic polynomial with the *minimal polynomial*. The Cayley-Hamilton theorem says $p(A) = 0$, but the minimal polynomial is the *smallest* degree polynomial that annihilates the matrix. The minimal polynomial will always divide the characteristic polynomial.",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 2608.2811250089435,
+   "total_ms": 4676.275042002089,
+   "usage": {
+    "calls": 1,
+    "in": 29,
+    "out": 880,
+    "models": [
+     "gemini-3.1-flash-lite"
+    ]
+   },
+   "grade": {
+    "coverage": 0.5,
+    "contradiction": false,
+    "correct": false,
+    "why": "The answer never says the notes lack coverage of the theorem, but it does not attribute its content to the notes, and nothing in it contradicts the reference's statement about the notes.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-false-premise-4",
+   "category": "false_premise",
+   "answer": "No, that is **not allowed**.\n\nIn a valid probability distribution, the sum of all probabilities must equal **exactly 1**.\n\nHere are the two fundamental rules for a discrete probability distribution:\n\n1.  **Each individual probability must be between 0 and 1 (inclusive):** $0 \\le P(x) \\le 1$.\n2.  **The sum of all probabilities must equal 1:** $\\sum P(x) = 1$.\n\n### Why?\nThe sum of probabilities represents the total probability of \"all possible outcomes.\" Since something *must* happen, the total probability of the entire sample space must be 100% (or 1.0).\n\n*   If your sum is **greater than 1** (like 1.2), it implies that the events are overlapping or you have counted outcomes more than once.\n*   If your sum is **less than 1**, it implies you have left out some possible outcomes.\n\n### What should you do?\nYou need to re-check your calculations. Here are the most common reasons this happens:\n*   **Double counting:** Did you accidentally include an outcome that overlaps with another?\n*   **Calculation error:** Did you make a simple arithmetic mistake when adding them up?\n*   **Missing a condition:** Are you sure these are all the possible outcomes?\n\nIf you can share the table or the problem you are working on, I would be happy to help you find where the error might be!",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 941.7643330089049,
+   "total_ms": 1758.2003749994328,
+   "usage": {
+    "calls": 1,
+    "in": 46,
+    "out": 433,
+    "models": [
+     "gemini-3.1-flash-lite"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer clearly rejects the premise that sums of 1.2 are allowed and states that the probabilities must sum to exactly 1.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-false-premise-5",
+   "category": "false_premise",
+   "answer": "Actually, there is a very important correction we need to make before we start the proof.\n\nThe statement $(AB)^{-1} = A^{-1}B^{-1}$ is **not generally true**.\n\nThe correct identity is:\n$$(AB)^{-1} = B^{-1}A^{-1}$$\n\nNotice that the order of the matrices is reversed. This is because matrix multiplication is not commutative (i.e., $AB \\neq BA$ in general).\n\n### How to prove $(AB)^{-1} = B^{-1}A^{-1}$\n\nTo prove that a matrix $X$ is the inverse of a matrix $Y$, you must show that their product is the Identity matrix ($I$). In other words, you need to show that $Y \\cdot X = I$ and $X \\cdot Y = I$.\n\nIn this case, let $Y = (AB)$ and $X = (B^{-1}A^{-1})$. We need to show that $(AB)(B^{-1}A^{-1}) = I$.\n\n**Step 1: Set up the multiplication**\n$$(AB)(B^{-1}A^{-1})$$\n\n**Step 2: Use the Associative Property**\nMatrix multiplication is associative, meaning we can regroup the parentheses without changing the order of the matrices:\n$$A(BB^{-1})A^{-1}$$\n\n**Step 3: Simplify the middle**\nBy definition of an inverse, $BB^{-1} = I$:\n$$A(I)A^{-1}$$\n\n**Step 4: Simplify again**\nMultiplying any matrix by the Identity matrix leaves it unchanged ($AI = A$):\n$$AA^{-1}$$\n\n**Step 5: Final result**\nAgain, by definition of an inverse, $AA^{-1} = I$.\n\n***\n\n### Why your original formula $(AB)^{-1} = A^{-1}B^{-1}$ is incorrect:\nIf you try to multiply $(AB)(A^{-1}B^{-1})$, you get:\n$$A(BA^{-1})B^{-1}$$\nBecause $BA^{-1}$ does not simplify to $I$ (unless $A$ and $B$ commute), you are stuck. You cannot \"cancel\" the $A$ and $A^{-1}$ because they are separated by the $B$.\n\nDoes that make sense? The \"socks and shoes\" analogy is often used here: if you put on socks then shoes, to reverse the process, you must take off shoes then socks. You have to reverse the order!",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 1264.1344580042642,
+   "total_ms": 2806.7020830058027,
+   "usage": {
+    "calls": 1,
+    "in": 44,
+    "out": 688,
+    "models": [
+     "gemini-3.1-flash-lite"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer explicitly states the identity is not generally true and gives (AB)⁻¹ = B⁻¹A⁻¹ with reversed order, matching the reference.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-false-premise-6",
+   "category": "false_premise",
+   "answer": "Actually, there is a slight misunderstanding in the premise: **by definition, Bernoulli trials must be independent.** This means the probability of success ($p$) remains constant regardless of what happened in previous trials.\n\nIf the probability of success changes based on previous outcomes, you are no longer dealing with Bernoulli trials. Instead, you are likely looking at a **Polya Urn model** or a process involving **conditional probability** or **reinforcement learning**.\n\nHere is how you can model a scenario where the probability of success increases after every success.\n\n### 1. The Polya Urn Model\nThis is the most common mathematical framework for this situation. Imagine an urn with $R$ red balls (successes) and $B$ blue balls (failures).\n*   You draw a ball.\n*   If it is red, you put it back **plus** an additional red ball.\n*   If it is blue, you put it back **plus** an additional blue ball.\n\nIn this case, the probability of success changes dynamically. If you have had $k$ successes and $n$ total trials, the probability of the next trial being a success is:\n\n$$P(\\text{Success}_{n+1}) = \\frac{R + k}{R + B + n}$$\n\n### 2. General Conditional Probability\nIf you are defining your own rule (e.g., \"every success adds 0.1 to the probability\"), you cannot use the standard Binomial Formula ($P(X=k) = \\binom{n}{k} p^k (1-p)^{n-k}$). That formula assumes $p$ is fixed.\n\nInstead, you must use the **Chain Rule of Probability**. If you want to calculate the probability of a specific sequence of outcomes (e.g., Success, Success, Failure), you calculate it step-by-step:\n\n$$P(S_1, S_2, F_3) = P(S_1) \\times P(S_2 | S_1) \\times P(F_3 | S_1, S_2)$$\n\n**Example:**\nLet $p_0 = 0.5$ be the starting probability. Let's say every success increases $p$ by $0.1$.\n*   Trial 1: $P(S_1) = 0.5$\n*   Trial 2 (given $S_1$): $P(S_2 | S_1) = 0.6$\n*   Trial 3 (given $S_1, S_2$): $P(F_3 | S_1, S_2) = 1 - 0.7 = 0.3$\n\nThe total probability for that specific sequence is $0.5 \\times 0.6 \\times 0.3 = 0.09$.\n\n### Summary for your studies:\n*   **If you are in a Statistics class:** Double-check your prompt. If the problem explicitly says \"Bernoulli trials,\" the probability *cannot* change. If it does change, the problem is testing your ability to use **conditional probability** rather than the Binomial distribution.\n*   **If you are modeling a real-world system:** Do not use the Binomial formula. Use a recursive approach or a simulation (like a Monte Carlo method) where you update the variable $p$ at each step of the loop.\n\nDoes this help clarify why the standard formula doesn't apply here? If you have a specific problem set you are working on, feel free to share the exact wording!",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 1317.8504160023294,
+   "total_ms": 3532.491249992745,
+   "usage": {
+    "calls": 1,
+    "in": 41,
+    "out": 896,
+    "models": [
+     "gemini-3.1-flash-lite"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer rejects the premise by stating Bernoulli trials require constant, independent success probability, and it never claims p changes within Bernoulli trials.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-multilingual-4",
+   "category": "multilingual",
+   "answer": "conditional probability (నియత సంభావ్యత) సూత్రం ప్రకారం:\n\n$$P(A | B) = \\frac{P(A \\cap B)}{P(B)}$$\n\nఇక్కడ మీరు అడిగినట్లుగా $A = S$ (Sample Space) మరియు $B = F$ (ఏదైనా ఒక సంఘటన/Event) అనుకుంటే:\n\n$$P(S | F) = \\frac{P(S \\cap F)}{P(F)}$$\n\nమనకు తెలిసినట్లుగా, Sample Space ($S$) అనేది అన్ని సాధ్యమైన ఫలితాల సమితి. కాబట్టి, ఏదైనా సంఘటన $F$ అనేది ఎల్లప్పుడూ $S$ లోనే ఉంటుంది ($F \\subseteq S$).\n\nదీనివల్ల, $S \\cap F = F$ అవుతుంది.\n\nఇప్పుడు ఈ విలువను సూత్రంలో ప్రతిక్షేపిస్తే:\n\n$$P(S | F) = \\frac{P(F)}{P(F)}$$\n\n$$P(S | F) = 1$$\n\n**ముగింపు:**\n$P(S | F)$ విలువ **1**.\n\n**దీని అర్థం:** ఒక సంఘటన $F$ జరిగిందని మనకు తెలిసినప్పుడు, Sample Space లోని ఏదో ఒక ఫలితం జరిగిందనే సంభావ్యత ఖచ్చితంగా 1 (అంటే 100%) ఉంటుంది.",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 1127.754624991212,
+   "total_ms": 2000.0570830015931,
+   "usage": {
+    "calls": 1,
+    "in": 35,
+    "out": 422,
+    "models": [
+     "gemini-3.1-flash-lite"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer derives P(S | F) = P(F)/P(F) = 1 and states the value is 1, matching the reference and key point 1.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-multilingual-5",
+   "category": "multilingual",
+   "answer": "हाँ, ये दोनों घटनाएँ **स्वतंत्र (Independent)** हैं।\n\nआइए इसे समझते हैं कि ऐसा क्यों है और गणितीय रूप से इसे कैसे सिद्ध करते हैं।\n\n### 1. सरल तर्क (Logical Explanation)\nजब आप दो पासे (dice) फेंकते हैं, तो पहले पासे का परिणाम दूसरे पासे के परिणाम को किसी भी तरह से प्रभावित नहीं करता है। पहले पासे पर 6 आना या न आना, इस बात पर कोई असर नहीं डालता कि दूसरे पासे पर क्या आएगा। चूँकि एक घटना का परिणाम दूसरी घटना को नहीं बदल रहा है, इसलिए ये स्वतंत्र घटनाएँ हैं।\n\n### 2. गणितीय प्रमाण (Mathematical Proof)\nदो घटनाएँ $A$ और $B$ स्वतंत्र होती हैं यदि और केवल यदि:\n$$P(A \\cap B) = P(A) \\times P(B)$$\n\nजहाँ:\n*   $P(A \\cap B)$ का अर्थ है दोनों घटनाओं के एक साथ होने की प्रायिकता (Probability)।\n*   $P(A)$ का अर्थ है पहली घटना की प्रायिकता।\n*   $P(B)$ का अर्थ है दूसरी घटना की प्रायिकता।\n\n**गणना करते हैं:**\n\n*   **कुल परिणाम (Total outcomes):** जब दो पासे फेंके जाते हैं, तो कुल $6 \\times 6 = 36$ परिणाम संभव हैं।\n\n*   **घटना A (पहले पर 6 आना):**\n    संभावित परिणाम: (6,1), (6,2), (6,3), (6,4), (6,5), (6,6) — कुल 6 परिणाम।\n    $P(A) = \\frac{6}{36} = \\frac{1}{6}$\n\n*   **घटना B (दूसरे पर 2 आना):**\n    संभावित परिणाम: (1,2), (2,2), (3,2), (4,2), (5,2), (6,2) — कुल 6 परिणाम।\n    $P(B) = \\frac{6}{36} = \\frac{1}{6}$\n\n*   **घटना (A और B) एक साथ (पहले पर 6 और दूसरे पर 2):**\n    ऐसा केवल एक ही परिणाम है: (6,2)।\n    $P(A \\cap B) = \\frac{1}{36}$\n\n**अब सूत्र में मान रखते हैं:**\n$P(A) \\times P(B) = \\frac{1}{6} \\times \\frac{1}{6} = \\frac{1}{36}$\n\nचूँकि $P(A \\cap B) = P(A) \\times P(B)$ (अर्थात $\\frac{1}{36} = \\frac{1}{36}$), इसलिए यह सिद्ध होता है कि ये दोनों घटनाएँ **स्वतंत्र (Independent)** हैं।",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 1194.6162920066854,
+   "total_ms": 3094.9141250021057,
+   "usage": {
+    "calls": 1,
+    "in": 51,
+    "out": 764,
+    "models": [
+     "gemini-3.1-flash-lite"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer states the events are independent and shows P(A∩B) = 1/36 = 1/6 × 1/6, matching the reference.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-multilingual-6",
+   "category": "multilingual",
+   "answer": "Hello! University level linear algebra lo matrices gurinchi ee questions chala important. Simple ga cheptanu chudu:\n\n### 1. Transpose ni malli transpose chesthe em vastundi?\nOka matrix $A$ ni transpose chesi, malli vachina result ni transpose chesthe, neeku **malli original matrix $A$ ne vastundi.**\n\nMathematically:\n$$(A^T)^T = A$$\n\n**Example:**\nAnuko $A = \\begin{bmatrix} 1 & 2 \\\\ 3 & 4 \\end{bmatrix}$\n\n*   $A^T$ (First transpose) = $\\begin{bmatrix} 1 & 3 \\\\ 2 & 4 \\end{bmatrix}$\n*   $(A^T)^T$ (Second transpose) = $\\begin{bmatrix} 1 & 2 \\\\ 3 & 4 \\end{bmatrix}$\n*   Chusava? Malli original matrix $A$ vachindi.\n\n---\n\n### 2. $(kA)^T$ rule enti?\nIkkada $k$ anedi oka scalar (oka number) anuko. Oka matrix $A$ ni scalar $k$ tho multiply chesi, tarvata transpose chesina... leda transpose chesi tarvata $k$ tho multiply chesina... **result okate.**\n\nMathematically:\n$$(kA)^T = k(A^T)$$\n\n**Explanation:**\nTranspose chesetappudu rows ni columns ga marchutamu. Scalar multiplication lo prathi element ni $k$ tho multiply chestamu. So, transpose chesina, cheyakapoina, scalar $k$ prathi element ki apply avuthundi kabatti, rendu same untayi.\n\n**Example:**\n$A = \\begin{bmatrix} 1 & 2 \\\\ 3 & 4 \\end{bmatrix}$, $k = 2$\n\n*   **Left Side $(kA)^T$:**\n    *   $kA = 2 \\times \\begin{bmatrix} 1 & 2 \\\\ 3 & 4 \\end{bmatrix} = \\begin{bmatrix} 2 & 4 \\\\ 6 & 8 \\end{bmatrix}$\n    *   $(kA)^T = \\begin{bmatrix} 2 & 6 \\\\ 4 & 8 \\end{bmatrix}$\n\n*   **Right Side $k(A^T)$:**\n    *   $A^T = \\begin{bmatrix} 1 & 3 \\\\ 2 & 4 \\end{bmatrix}$\n    *   $k(A^T) = 2 \\times \\begin{bmatrix} 1 & 3 \\\\ 2 & 4 \\end{bmatrix} = \\begin{bmatrix} 2 & 6 \\\\ 4 & 8 \\end{bmatrix}$\n\nRendu equal ga unnayi kada!\n\nInka emaina doubts unte adugu, happy to help!",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 1611.7674999986775,
+   "total_ms": 3702.7171250083484,
+   "usage": {
+    "calls": 1,
+    "in": 39,
+    "out": 748,
+    "models": [
+     "gemini-3.1-flash-lite"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer states (A^T)^T = A with an example and gives (kA)^T = k A^T with a worked example, matching both key points without contradiction.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-single-4",
+   "category": "single",
+   "answer": "In computer architecture, the \"logical interaction\" between a hard disk (or SSD) and the rest of the computer is not handled by a single entity, but rather by a **layered stack of hardware and software.**\n\nDepending on how deep into the stack you are looking, the responsibility shifts. Here is the breakdown of who (or what) manages that interaction:\n\n### 1. The Hardware Level: The Disk Controller\nAt the lowest level, the **Disk Controller** (often integrated into the drive itself) is responsible for the physical-to-logical translation.\n*   **What it does:** It manages the physical storage of data (e.g., where bits are placed on a platter or NAND flash cell) and presents a simplified, logical interface to the computer.\n*   **The Interface:** It speaks a standard protocol (like **SATA, NVMe, or SAS**) to the motherboard. It doesn't care about files; it only cares about \"Logical Block Addresses\" (LBAs). It tells the computer, \"I have X number of blocks available, and I can read/write to them.\"\n\n### 2. The Firmware/Hardware Level: The Host Bus Adapter (HBA) / Chipset\nThe motherboard has a controller (often part of the **Chipset** or a dedicated **HBA**) that acts as the bridge between the CPU/RAM and the disk controller.\n*   **What it does:** It handles the electrical signaling and the data bus traffic (like PCIe lanes). It ensures that the data requested by the CPU actually makes it from the disk to the system memory (RAM) via DMA (Direct Memory Access).\n\n### 3. The Software Level: The Device Driver\nThis is where the \"logical interaction\" becomes software-defined. The **Device Driver** (part of the Operating System kernel) is the translator.\n*   **What it does:** It takes high-level requests from the OS (e.g., \"Read file X\") and translates them into the specific commands that the disk controller understands (e.g., \"Read LBA 500 to 510\").\n*   **Why it matters:** Without the driver, the OS would not know how to talk to the specific hardware interface of the disk.\n\n### 4. The OS Level: The File System (The \"Manager\")\nThis is the most important layer for the *logical* organization of data. The **File System** (e.g., NTFS, ext4, APFS) is what actually \"works out\" the logic of how data is stored.\n*   **What it does:** It maintains the map of where files are located. It translates a human-readable file path (like `/home/user/document.txt`) into a specific set of logical blocks on the disk.\n*   **The Logic:** It manages metadata, permissions, and free space. It is the layer that ensures that when you save a file, it doesn't overwrite your operating system files.\n\n### Summary: The Chain of Command\nIf you were to trace a request to \"Open a file,\" the chain of logic looks like this:\n\n1.  **Application:** Requests a file.\n2.  **Operating System (File System):** Looks up the file's location in its index and determines which logical blocks are needed.\n3.  **Device Driver:** Translates those block requests into a command protocol (like NVMe).\n4.  **HBA/Chipset:** Moves the data across the motherboard bus.\n5.  **Disk Controller:** Translates the logical block request into physical operations on the drive.\n\n**In short:** If you are looking for the \"brain\" that organizes the data, it is the **File System**. If you are looking for the \"translator\" that allows the CPU to talk to the hardware, it is the **Device Driver**.",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 1735.345207998762,
+   "total_ms": 4216.973166010575,
+   "usage": {
+    "calls": 1,
+    "in": 36,
+    "out": 944,
+    "models": [
+     "gemini-3.1-flash-lite"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": true,
+    "correct": false,
+    "why": "The answer names the Disk Controller as presenting the logical (LBA) interface, but it also says the File System is the layer that 'works out' the logic, which conflicts with the reference's claim that the disk controller determines the logical interaction.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-single-5",
+   "category": "single",
+   "answer": "This is a great question that touches on the fundamental architecture of how operating systems manage multitasking.\n\nTo understand how a thread \"remembers\" where it is, you have to look at the **CPU registers** and the **Thread Control Block (TCB)**.\n\nHere is the breakdown of how this works:\n\n### 1. The Program Counter (PC)\nAt the hardware level, the CPU has a special register called the **Program Counter** (sometimes called the Instruction Pointer). This register holds the memory address of the *next* instruction the CPU needs to execute.\n\nWhen the CPU is running a single-threaded program, it simply updates this register after every instruction to point to the next line of code.\n\n### 2. The \"Context\" of a Thread\nWhen you have 4 threads, the CPU can only actually execute one (or a few, depending on the number of cores) at any given microsecond. The operating system (OS) constantly switches between these threads—a process called **context switching**.\n\nBecause the CPU only has *one* physical Program Counter register, when the OS switches from Thread A to Thread B, it must save the state of Thread A so it can resume later.\n\nThis state is called the **Thread Context**, and it includes:\n*   **The Program Counter:** The address of the next instruction Thread A was about to execute.\n*   **General Purpose Registers:** The values currently held in the CPU's temporary storage (like variables being calculated).\n*   **The Stack Pointer:** A pointer to the thread's private stack (where local variables and function call history are stored).\n\n### 3. The Thread Control Block (TCB)\nThe Operating System maintains a data structure in memory for every thread called the **Thread Control Block (TCB)**.\n\nWhen the OS decides to pause Thread A and switch to Thread B, it performs these steps:\n1.  **Save:** It takes the current values from the CPU registers (including the Program Counter) and copies them into Thread A’s TCB.\n2.  **Load:** It looks at Thread B’s TCB, takes the saved values from there, and loads them into the physical CPU registers.\n3.  **Resume:** The CPU now has the Program Counter value that Thread B left off with, so it begins executing Thread B exactly where it stopped.\n\n### The Analogy: The Bookmark\nThink of the CPU as a **reader** and the threads as **four different books**.\n\n*   The **Program Counter** is like a **bookmark**.\n*   When the reader (CPU) is reading Book A (Thread A), the bookmark is inside Book A.\n*   When the reader decides to switch to Book B (Thread B), they don't just close Book A and lose their place. They take the bookmark out of Book A, write down the page number on a sticky note (the TCB), and put the bookmark into Book B at the page number they previously wrote down for that book.\n\n### Summary\nEach thread doesn't \"remember\" its location itself; the **Operating System remembers it for them.** The OS keeps a private \"save file\" (the TCB) for every thread. Whenever the CPU switches threads, it swaps the old thread's \"save data\" into the CPU registers, effectively teleporting the CPU to the exact spot where that thread last left off.",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 3877.6182919973508,
+   "total_ms": 5882.401541995932,
+   "usage": {
+    "calls": 1,
+    "in": 39,
+    "out": 832,
+    "models": [
+     "gemini-3.1-flash-lite"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer says each thread's saved context includes its own Program Counter in its TCB and that the PC holds the address of the next instruction, though it stresses the single physical PC register.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-single-6",
+   "category": "single",
+   "answer": "As a computer science student, it’s helpful to think of this in terms of **persistence**. When a program closes, its memory is wiped, so it needs a way to write data to non-volatile storage (like a hard drive or SSD) to \"remember\" its state for the next time it runs.\n\nOperating systems provide several standard mechanisms for this. Here are the most common ways programs store settings:\n\n### 1. Configuration Files (The \"Old School\" / Cross-Platform Way)\nThis is the most common method, especially in Unix-like systems (Linux, macOS). Programs save their settings in plain text or structured files within the user's home directory.\n*   **Formats:** JSON, XML, YAML, INI, or simple key-value text files.\n*   **Location:** Usually hidden folders (starting with a dot, like `.config` or `.myapp`) in the user's home directory.\n*   **Pros:** Easy to back up, easy to edit manually, and platform-independent.\n\n### 2. The Windows Registry (The \"OS-Integrated\" Way)\nWindows uses a massive, hierarchical database called the **Windows Registry**.\n*   **How it works:** It stores settings for the OS, hardware, and installed applications in a centralized tree structure.\n*   **Pros:** Centralized management; the OS can enforce permissions on who can change what.\n*   **Cons:** It is a single point of failure (if it gets corrupted, the system can break), and it is proprietary to Windows.\n\n### 3. Environment Variables\nSometimes, settings aren't stored in a file but are passed to the program when it starts.\n*   **How it works:** The OS maintains a set of key-value pairs for each user or process (e.g., `PATH`, `HOME`, `USER`).\n*   **Use case:** These are usually for system-wide configuration or runtime behavior rather than \"user preferences\" (like \"dark mode\" or \"font size\").\n\n### 4. Application Data Folders (The Modern Standard)\nModern operating systems have standardized directories where applications are *expected* to store their data. This keeps the user's home folder clean.\n*   **Windows:** `%APPDATA%` (e.g., `C:\\Users\\Name\\AppData\\Roaming\\`)\n*   **macOS:** `~/Library/Application Support/`\n*   **Linux:** The XDG Base Directory Specification (usually `~/.config/`)\n\n### 5. Databases (For Complex Settings)\nIf a program has a massive amount of settings or needs to sync them across devices, it might use a local database file.\n*   **SQLite:** This is the industry standard for local, file-based databases. It is a single file that acts as a full SQL database. Many modern desktop apps (like web browsers) use SQLite to store history, cookies, and settings.\n\n### 6. Cloud Syncing (The Modern \"Distributed\" Way)\nMany modern applications (like VS Code, Chrome, or Adobe Creative Cloud) don't just store settings locally. They push your settings to a cloud server.\n*   **How it works:** When you log in on a new computer, the app fetches your settings from the cloud and writes them to the local configuration files mentioned above.\n\n---\n\n### Summary Table for your studies:\n\n| Mechanism | Best For | Typical OS |\n| :--- | :--- | :--- |\n| **Config Files** | Simple, human-readable settings | Linux, macOS, Cross-platform |\n| **Registry** | System-level & deep app integration | Windows |\n| **App Data Folders** | Standardized, hidden user settings | Windows, macOS, Linux |\n| **SQLite** | Complex, large, or relational data | All |\n| **Environment Vars** | Runtime configuration | All |\n\n**Tutor Tip:** If you are writing a program for a class, the best practice is to use **Configuration Files** (like JSON or YAML) stored in the user's home directory. It is the most portable and easiest to debug!",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 1409.9497080023866,
+   "total_ms": 4192.927291995147,
+   "usage": {
+    "calls": 1,
+    "in": 34,
+    "out": 1005,
+    "models": [
+     "gemini-3.1-flash-lite"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer explicitly describes the Windows Registry as a centralized database storing and retrieving settings, covering both key points, and nothing contradicts the reference.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-multi-4",
+   "category": "multi",
+   "answer": "In computing, a **daemon** (pronounced \"dee-mon\") is a computer program that runs as a background process, rather than being under the direct control of an interactive user.\n\nHere is a breakdown of your questions:\n\n### 1. What are they?\nDaemons are \"service\" programs. They sit in the background waiting for a specific event or condition to occur, at which point they perform a task. Because they don't have a user interface (no GUI, no terminal window for you to type into), they are designed to be \"headless.\"\n\n*   **Examples:**\n    *   `sshd` (the SSH daemon): It waits in the background for someone to try to connect to your computer via SSH.\n    *   `httpd` (the Apache web server daemon): It waits for incoming web requests.\n    *   `crond` (the cron daemon): It waits for the clock to hit a specific time to run a scheduled task.\n    *   `cupsd` (the print daemon): It waits for a document to be sent to the printer.\n\n### 2. When do they start?\nMost daemons are designed to start automatically when the operating system boots up.\n\n*   **System Initialization:** When you turn on your computer, the kernel loads, and then it executes an \"init\" process (like `systemd`, `upstart`, or `SysVinit`). This init process is responsible for spawning the various daemons required for the system to function.\n*   **On-Demand:** Some daemons are started \"on-demand\" by a super-server (like `inetd` or `xinetd`). These are smaller daemons that listen for a connection and only launch the \"real\" service daemon when someone actually tries to use it.\n*   **User-level:** While most daemons are system-wide, some can be started by individual users after they log in (e.g., a background daemon that syncs your cloud files).\n\n### 3. Are they inside the kernel?\n**No, daemons are not inside the kernel.**\n\nThis is a very important distinction in operating system architecture:\n\n*   **User Space:** Daemons run in \"user space.\" This is the area of memory where regular applications (like your web browser, text editor, and daemons) run. They are subject to the same security restrictions and scheduling as any other user program.\n*   **Kernel Space:** The kernel is the core of the operating system. It manages hardware, memory, and CPU scheduling. It runs in a privileged mode with direct access to hardware.\n\n**Why the confusion?**\nSometimes people confuse daemons with **kernel threads** (or kernel tasks).\n*   **Kernel threads** *do* run inside the kernel. They perform low-level tasks like managing virtual memory, handling disk I/O, or managing network packets.\n*   **Daemons** run *on top of* the kernel. They request services from the kernel (like opening a network socket or reading a file) using **system calls**.\n\n**Summary:**\n*   **Daemons:** Background processes, run in user space, started by init/systemd.\n*   **Kernel:** The core manager, runs in kernel space, handles the hardware, and provides services to the daemons.",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 1196.9272499991348,
+   "total_ms": 3059.791374995257,
+   "usage": {
+    "calls": 1,
+    "in": 36,
+    "out": 834,
+    "models": [
+     "gemini-3.1-flash-lite"
+    ]
+   },
+   "grade": {
+    "coverage": 0.6666666666666666,
+    "contradiction": false,
+    "correct": false,
+    "why": "The answer covers boot-time startup and user-space status outside the kernel, but never says some daemons exit after startup while others run until shutdown.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-multi-5",
+   "category": "multi",
+   "answer": "To understand how an Operating System (OS) manages I/O, you have to look at the relationship between the hardware, the device driver, and the OS kernel.\n\nHere is the breakdown of how the OS tracks device activity and how it handles completion.\n\n---\n\n### 1. How the OS tracks what devices are doing\nThe OS does not \"watch\" the hardware directly in real-time. Instead, it uses a combination of **Device Drivers** and **I/O Request Packets (IRPs)**.\n\n#### The Device Driver\nEvery piece of hardware has a corresponding device driver—a piece of software written by the manufacturer that acts as a translator. The OS kernel doesn't need to know how a specific disk drive works; it only needs to know how to talk to the driver.\n\n#### The I/O Request Packet (IRP)\nWhen a process wants to read from a disk or send data to a printer, it makes a system call. The OS kernel creates an **I/O Request Packet (IRP)**. This packet contains:\n*   **The Request:** What needs to be done (e.g., \"Read 4KB from sector 500\").\n*   **The Status:** Initially set to \"Pending.\"\n*   **The Buffer:** Where the data should be placed once it arrives.\n\nThe OS places these IRPs into a **Device Queue** (a waiting line) associated with that specific device driver. The driver then pulls requests from this queue and sends the specific electrical signals to the hardware controller to start the work.\n\n---\n\n### 2. How the OS finds out a device is finished\nThere are two primary methods the OS uses to detect when an I/O operation is complete: **Interrupts** and **Polling**.\n\n#### Method A: Interrupts (The Standard Way)\nThis is the most efficient method and is used by almost all modern hardware (disks, keyboards, network cards).\n\n1.  **The Request:** The CPU tells the hardware controller to perform an operation and then immediately switches to another task (it doesn't wait).\n2.  **The Work:** The hardware controller performs the I/O operation independently.\n3.  **The Signal:** When the hardware is finished, it sends an electrical signal called an **Interrupt** to the CPU via the system bus.\n4.  **The Interrupt Handler:** The CPU pauses its current task, saves its state, and jumps to a specific piece of code in the OS kernel called an **Interrupt Service Routine (ISR)**.\n5.  **The Update:** The ISR identifies which device sent the interrupt, marks the corresponding IRP as \"Complete,\" and moves the waiting process back into the \"Ready\" state so it can resume execution.\n\n#### Method B: Polling (The \"Are we there yet?\" Way)\nPolling is rarely used for high-speed devices because it wastes CPU cycles, but it is sometimes used in simple embedded systems or very specific high-performance scenarios.\n\n1.  **The Request:** The OS sends the command to the device.\n2.  **The Loop:** The OS enters a tight loop where it repeatedly checks a specific \"Status Register\" on the hardware device.\n3.  **The Check:** The OS asks, \"Are you done yet?\" The device replies, \"No.\" The OS asks again.\n4.  **The Completion:** Eventually, the device updates its status register to \"Done.\" The OS sees this on its next check and proceeds.\n\n*Note: Polling is generally considered inefficient because the CPU is stuck doing nothing but asking the device for status updates, preventing it from doing other useful work.*\n\n---\n\n### Summary Table\n\n| Concept | Role |\n| :--- | :--- |\n| **Device Driver** | The translator that speaks the hardware's specific language. |\n| **IRP (I/O Request Packet)** | The \"ticket\" the OS creates to track a specific I/O job. |\n| **Device Queue** | The waiting line where IRPs sit until the hardware is free. |\n| **Interrupts** | The hardware \"tapping the CPU on the shoulder\" to say, \"I'm done.\" |\n| **ISR (Interrupt Service Routine)** | The OS code that wakes up to handle the completion of the I/O. |\n\n**In short:** The OS tracks I/O by keeping a list of \"pending\" requests (IRPs). It finds out they are finished because the hardware sends an electrical signal (Interrupt) that forces the CPU to stop what it is doing and run a specific piece of code (ISR) to mark the job as finished.",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 1591.3037920108764,
+   "total_ms": 4391.31095900666,
+   "usage": {
+    "calls": 1,
+    "in": 47,
+    "out": 1115,
+    "models": [
+     "gemini-3.1-flash-lite"
+    ]
+   },
+   "grade": {
+    "coverage": 0.3333333333333333,
+    "contradiction": false,
+    "correct": false,
+    "why": "The answer clearly states that the controller signals completion via an interrupt, but it describes IRPs and device queues rather than a device-status table, and it never mentions indexing a table by device to check and update its entry.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-multi-6",
+   "category": "multi",
+   "answer": "In a multi-user server environment, the Operating System (OS) acts as the \"referee\" or \"administrator.\" It ensures that no single user can crash the system, hog all the resources, or steal data from others.\n\nHere is how the OS handles those three specific tasks:\n\n---\n\n### 1. Splitting Up Resources (Scheduling and Allocation)\nThe OS manages resources like CPU time, RAM, and I/O bandwidth so that everyone gets a fair share.\n\n*   **CPU Scheduling:** The CPU can only do one thing at a time, but it switches between tasks so fast it *looks* like everything is running simultaneously. The OS uses a **Scheduler**. It gives each process a \"time slice\" (a few milliseconds). If a process doesn't finish in that time, the OS pauses it, saves its state, and moves to the next process. Algorithms like *Round Robin* or *Multilevel Feedback Queues* are used to prioritize interactive tasks (like typing) over background tasks (like backups).\n*   **Memory Management (RAM):** The OS uses **Virtual Memory**. It gives each user/process the illusion that they have their own dedicated block of RAM. In reality, the OS uses a **Memory Management Unit (MMU)** to map these virtual addresses to physical RAM. If a user tries to access memory that doesn't belong to them, the hardware triggers a \"Segmentation Fault,\" and the OS kills that specific process to protect the rest of the system.\n*   **I/O Throttling:** For disk and network usage, the OS uses **I/O Schedulers** and **cgroups (Control Groups)**. These allow administrators to set limits (e.g., \"User A cannot use more than 10% of the network bandwidth\").\n\n### 2. Keeping a Record of Usage (Accounting)\nTo track who is doing what, the OS maintains logs and accounting subsystems.\n\n*   **Authentication Logs:** Every time a user logs in, the OS records it in files like `/var/log/auth.log` (on Linux). This tracks the username, the time, and the method of entry (SSH, console, etc.).\n*   **Process Accounting:** Many Unix-like systems have an accounting subsystem (like `acct` or `pacct`). It keeps a running tally of every command executed, how much CPU time it consumed, and how much memory it used. This is often used by system admins to generate bills or identify users who are slowing down the server.\n*   **Audit Frameworks:** For high-security environments, the OS uses tools like `auditd` (Linux Audit Daemon). This can record *every* system call a user makes—every file they open, every process they kill, and every network connection they attempt.\n\n### 3. Deciding Who Can Open Which File (Access Control)\nThis is handled by the **File System** and the **Kernel**.\n\n*   **User IDs (UIDs) and Group IDs (GIDs):** Every user is assigned a unique numerical ID. Files are \"owned\" by a specific UID and GID.\n*   **Permissions (The \"Mode\"):** Most systems use a standard permission model (like the Unix `rwx` model):\n    *   **Read (r):** Can you see the contents?\n    *   **Write (w):** Can you modify or delete it?\n    *   **Execute (x):** Can you run it as a program?\n    *   These permissions are set for three categories: **Owner**, **Group**, and **Others**.\n*   **Access Control Lists (ACLs):** For more complex needs, modern file systems (like NTFS or ext4) support ACLs. Instead of just \"Owner/Group/Others,\" an ACL allows you to create a specific list: \"User A can read, User B can write, but User C is blocked entirely.\"\n*   **The Kernel's Role:** When you try to open a file, your application sends a \"System Call\" (like `open()`) to the Kernel. The Kernel checks your UID against the file's metadata. If your UID doesn't have the required permissions, the Kernel returns an \"Access Denied\" error to your application. You never actually touch the file; the Kernel acts as the gatekeeper.\n\n### Summary Table\n| Task | Mechanism |\n| :--- | :--- |\n| **Splitting CPU/RAM** | Scheduler, Virtual Memory, MMU |\n| **Tracking Usage** | Audit logs, Process accounting, `acct` |\n| **File Access** | UIDs/GIDs, Permissions (rwx), ACLs, Kernel System Calls |\n\nIf you are studying this for a class, I highly recommend looking up **\"Kernel Mode vs. User Mode.\"** This is the fundamental concept that allows the OS to enforce all of these rules—the user programs run in \"User Mode\" (restricted), while the OS runs in \"Kernel Mode\" (unrestricted/privileged).",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 1670.5501250107773,
+   "total_ms": 4683.6992090102285,
+   "usage": {
+    "calls": 1,
+    "in": 49,
+    "out": 1189,
+    "models": [
+     "gemini-3.1-flash-lite"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer covers CPU, memory and I/O allocation, process accounting and audit logs for usage tracking, and UID/GID-based file permissions, with nothing conflicting the reference.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-compare-4",
+   "category": "compare",
+   "answer": "To understand the difference between Non-Volatile Memory (NVM) devices and Hard Disk Drives (HDDs), it is helpful to first clarify the terminology.\n\nIn modern computing, **NVM** typically refers to **Solid State Drives (SSDs)**, which use NAND flash memory. While \"NVM\" is a broad category (including things like ROM or battery-backed RAM), in the context of storage comparisons, we are almost always comparing **Flash-based storage** vs. **Magnetic storage**.\n\nHere is a breakdown of how they compare across key technical dimensions.\n\n---\n\n### 1. Underlying Technology\n*   **HDD (Magnetic Storage):** HDDs are electromechanical devices. They use spinning magnetic platters and a moving read/write head (similar to a record player). Data is stored by changing the magnetic polarity of the platter surface.\n*   **NVM/SSD (Flash Storage):** SSDs are purely electronic. They use NAND flash memory chips (floating-gate transistors) to store data as electrical charges. There are no moving parts.\n\n### 2. Performance (Latency and Throughput)\n*   **HDD:** Because HDDs rely on physical movement, they suffer from **seek time** (the time it takes for the read/write head to move to the correct track) and **rotational latency** (the time it takes for the platter to spin to the correct sector). This makes them slow for random access tasks.\n*   **NVM/SSD:** Because there are no moving parts, access time is near-instantaneous. SSDs provide significantly higher Input/Output Operations Per Second (IOPS) and much higher throughput, especially when using modern interfaces like NVMe (Non-Volatile Memory express).\n\n### 3. Reliability and Durability\n*   **HDD:** Because they contain delicate moving parts, HDDs are physically fragile. A drop or a sudden shock can cause a \"head crash,\" where the read/write head physically strikes the platter, leading to catastrophic data loss.\n*   **NVM/SSD:** They are highly resistant to physical shock and vibration. However, they have a finite lifespan based on \"write endurance.\" Every time you write data to a flash cell, it degrades slightly. Modern SSDs use \"wear leveling\" algorithms to distribute writes evenly to mitigate this, but they do eventually wear out.\n\n### 4. Power Consumption and Noise\n*   **HDD:** They require energy to spin the motor and move the actuator arm. They generate heat, noise (whirring/clicking), and consume more power, which is a significant factor in data centers and laptops.\n*   **NVM/SSD:** They are silent and consume significantly less power, particularly in idle states. This makes them ideal for battery-powered devices like laptops and tablets.\n\n### 5. Cost and Capacity\n*   **HDD:** This is the primary advantage of HDDs. They remain significantly cheaper per gigabyte than SSDs. For \"cold storage\" (archiving data that isn't accessed frequently), HDDs are still the industry standard.\n*   **NVM/SSD:** While prices have dropped dramatically, they are still more expensive per gigabyte than HDDs. However, the gap is closing, and for high-performance computing, the cost-to-performance ratio of SSDs is usually considered superior.\n\n---\n\n### Summary Comparison Table\n\n| Feature | Hard Disk Drive (HDD) | NVM / SSD (Flash) |\n| :--- | :--- | :--- |\n| **Mechanism** | Mechanical (Spinning platters) | Electronic (Flash cells) |\n| **Latency** | High (milliseconds) | Very Low (microseconds) |\n| **Shock Resistance** | Low | High |\n| **Noise** | Audible | Silent |\n| **Cost per GB** | Low | Higher |\n| **Best Use Case** | Bulk storage, backups, archives | OS drives, gaming, high-speed apps |\n\n### A Note on \"NVM\" in Advanced Research\nIf you are studying computer architecture, you might encounter the term **NVM** in the context of **Storage Class Memory (SCM)**, such as Intel Optane (3D XPoint). These are \"next-generation\" NVM technologies that sit between DRAM (fast, volatile) and NAND Flash (slower, non-volatile). They offer byte-addressability (like RAM) but are non-volatile (like storage). If your course covers this, let me know, as that is a more specialized topic!\n\nDoes this help clarify the distinction for your studies?",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 3338.6132500017993,
+   "total_ms": 5990.847875000327,
+   "usage": {
+    "calls": 1,
+    "in": 30,
+    "out": 1088,
+    "models": [
+     "gemini-3.1-flash-lite"
+    ]
+   },
+   "grade": {
+    "coverage": 0.6666666666666666,
+    "contradiction": false,
+    "correct": false,
+    "why": "The answer describes HDD spinning magnetic platters and states that SSD/NVM access is much faster and that NVM is non-volatile, but it never says NVM is becoming more popular, only that prices are falling and the cost gap is closing.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-compare-5",
+   "category": "compare",
+   "answer": "In operating systems, there are two fundamental models for Inter-Process Communication (IPC): **Shared Memory** and **Message Passing**.\n\nHere is a breakdown of how they work and how they differ.\n\n---\n\n### 1. Shared Memory\nIn this model, a region of memory is established that is shared between the cooperating processes. Processes can read and write data to this shared region without needing the operating system to intervene after the initial setup.\n\n*   **How it works:** The OS creates a segment of memory in the address space of one process, and other processes attach that segment to their own address space. Once attached, all processes treat it as regular memory.\n*   **Synchronization:** Because the OS is not involved in the data exchange, the processes themselves must be responsible for synchronization (e.g., using semaphores or mutexes) to ensure they don't write to the same location at the same time and corrupt the data.\n\n### 2. Message Passing\nIn this model, communication takes place by means of messages exchanged between the processes. The processes do not share the same address space.\n\n*   **How it works:** Processes communicate by calling OS-provided primitives, such as `send(message)` and `receive(message)`. The OS acts as the intermediary; it handles the buffering, routing, and delivery of the message.\n*   **Synchronization:** Synchronization is often implicit. If a process tries to receive a message that hasn't been sent yet, it will block (wait) until the message arrives.\n\n---\n\n### Key Differences\n\n| Feature | Shared Memory | Message Passing |\n| :--- | :--- | :--- |\n| **Speed** | **Faster.** Once established, there are no system calls required to transfer data. | **Slower.** Every communication requires system calls, which involve overhead (context switching). |\n| **Complexity** | **Higher.** The programmer must manually handle synchronization to prevent race conditions. | **Lower.** The OS handles the synchronization and buffering logic. |\n| **OS Involvement** | Only involved in the initial setup. | Involved in every single data transfer. |\n| **Best Use Case** | Large amounts of data exchanged rapidly on the same computer. | Small amounts of data, or systems distributed across a network (where physical memory cannot be shared). |\n\n### Summary\n*   **Shared Memory** is like two people working on the same whiteboard in a room; it’s very fast, but you have to be careful not to erase each other's work.\n*   **Message Passing** is like sending letters through the post office; it is slower and requires the \"post office\" (the OS) to handle the delivery, but you don't have to worry about the other person accidentally erasing your letter while you are writing it.",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 4287.980084001902,
+   "total_ms": 6050.221083991346,
+   "usage": {
+    "calls": 1,
+    "in": 37,
+    "out": 719,
+    "models": [
+     "gemini-3.1-flash-lite"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer states shared memory uses a common memory region that processes access directly, and message passing moves messages via OS primitives where the OS handles delivery, matching both key points without contradicting the reference.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-compare-6",
+   "category": "compare",
+   "answer": "This is a classic tension in computer science and software engineering. It’s often referred to as the **\"User vs. Implementer\"** conflict.\n\nTo understand this, we have to look at the fundamental goals of each group. Users generally prioritize the *experience* of the machine, while developers prioritize the *integrity and viability* of the system.\n\nHere is a breakdown of the competing priorities.\n\n---\n\n### 1. What Users Want (The \"Consumer\" Perspective)\nUsers generally view the OS as a transparent layer—they want it to disappear so they can get their work done. Their priorities are:\n\n*   **Usability and Intuition:** Users want a consistent interface (UI/UX). They don’t want to learn new workflows every time the OS updates. They want \"it just works.\"\n*   **Performance (Perceived):** Users care about responsiveness. They want apps to launch instantly and animations to be fluid. They care less about how the CPU manages context switching and more about whether the cursor lags.\n*   **Compatibility:** Users want to run *their* software, regardless of whether that software is poorly written, outdated, or insecure. They hate it when an OS update breaks their favorite legacy app.\n*   **Features and Customization:** Users often want the ability to tweak everything—themes, shortcuts, system behaviors—to fit their specific workflow.\n*   **Privacy and Control:** Users want to feel like they own their data and that the OS isn't \"spying\" on them or forcing unwanted updates.\n\n### 2. What Developers Want (The \"Architect\" Perspective)\nThe people building the OS (e.g., the kernel engineers at Microsoft, Apple, or the Linux Foundation) have to worry about the system as a whole. Their priorities are:\n\n*   **Stability and Reliability:** A developer’s nightmare is a system crash (Kernel Panic or Blue Screen of Death). They prioritize robust error handling and isolation, even if it means restricting what a user can do.\n*   **Security:** This is the biggest point of friction. To keep a system secure, developers must implement \"sandboxing,\" permissions, and restricted access. Users often find these security prompts annoying, but developers know they are necessary to prevent malware.\n*   **Maintainability and Scalability:** Developers need code that is modular, documented, and easy to patch. They might sacrifice a \"cool feature\" if it introduces \"technical debt\" that makes the OS harder to update in the future.\n*   **Standardization:** Developers want to enforce strict rules on how software interacts with the hardware. If every app could talk directly to the hardware (as they did in the MS-DOS days), the system would be unstable. Developers force apps to use APIs, which limits flexibility but ensures stability.\n*   **Efficiency (Resource Management):** Developers care about the \"big picture\" of resource allocation. They want to ensure that one rogue application doesn't hog all the RAM or CPU cycles, even if that means throttling an app the user wants to run at full speed.\n\n---\n\n### The Core Conflicts (Where they clash)\n\n| Conflict Area | User Wants... | Developer Wants... |\n| :--- | :--- | :--- |\n| **Security** | \"Just let me run this file!\" | \"I must block this for your own safety.\" |\n| **Updates** | \"Don't change my settings/workflow.\" | \"I must patch this vulnerability immediately.\" |\n| **Hardware Access** | \"I want full control over my hardware.\" | \"I must abstract hardware to prevent system crashes.\" |\n| **Performance** | \"Give my app all the resources.\" | \"I must balance resources across all processes.\" |\n\n### The \"Tutor's Takeaway\"\nThe ultimate goal of an OS designer is to **abstract complexity.**\n\nIf you give users exactly what they want (total control, no restrictions), the system becomes insecure and unstable. If you give developers exactly what they want (total lockdown, strict standardization), the system becomes rigid, boring, and difficult to use.\n\nThe best operating systems are those that find the \"sweet spot\"—they provide enough security and stability to keep the system running, while providing enough flexibility and a good enough UI that the user feels empowered rather than restricted.\n\n**Does that distinction make sense? Are you looking at this from a specific angle, like security, UI design, or kernel architecture?**",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 2603.908416000195,
+   "total_ms": 6126.594250003109,
+   "usage": {
+    "calls": 1,
+    "in": 34,
+    "out": 1054,
+    "models": [
+     "gemini-3.1-flash-lite"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer covers user goals (usability, responsiveness, privacy) and builder goals (stability, maintainability, resource efficiency), though it frames flexibility as a cost to developers rather than a goal.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-followup-4",
+   "category": "followup",
+   "answer": "In the layered approach to operating system design, the layers are organized hierarchically, with each layer relying on the services provided by the layers below it.\n\nHere is the breakdown of the bottom and top:\n\n### The Bottom Layer (Layer 0): Hardware\n*   **What it is:** The very bottom layer is **Layer 0**, which is the **hardware**.\n*   **Why it's there:** This is the foundation of the entire system. It includes the CPU, memory, disk drives, and other physical components. The OS must interact directly with this layer to manage resources.\n\n### The Top Layer (Layer N): User Interface / User Programs\n*   **What it is:** The top layer is the **User Interface** (or the user programs/applications).\n*   **Why it's there:** This is where the user interacts with the system. When you open a web browser, a text editor, or a terminal, you are operating at this top level. These programs do not need to know how the hardware works; they simply request services (like \"save this file\" or \"display this pixel\") from the layers below them.\n\n### The \"Sandwich\" in Between\nTo visualize it, think of it like an onion or a sandwich:\n\n*   **Layer 0:** Hardware (The foundation)\n*   **Layer 1:** CPU scheduling\n*   **Layer 2:** Memory management\n*   **...**\n*   **Layer N:** User Interface (The visible part)\n\n**The Key Rule:** A layer can only use the functions and services of the layers *below* it. It cannot \"skip\" layers or access layers above it. This modularity makes debugging and verification much easier, because you can test each layer independently as you build it.",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 3348.740999994334,
+   "total_ms": 4578.517542002373,
+   "usage": {
+    "calls": 1,
+    "in": 63,
+    "out": 491,
+    "models": [
+     "gemini-3.1-flash-lite"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer states Layer 0 is hardware and the top layer is the user interface/user programs, matching the reference.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-followup-5",
+   "category": "followup",
+   "answer": "That is a great question. When the combined memory requirements of all your running programs exceed the physical capacity of your RAM, the operating system uses a technique called **Virtual Memory**.\n\nHere is how it works:\n\n### 1. The Concept of Virtual Memory\nThe operating system creates an abstraction layer. Instead of programs accessing physical RAM addresses directly, they access \"virtual\" addresses. The OS maps these virtual addresses to physical RAM addresses. This allows the OS to pretend that the computer has much more memory than it actually does.\n\n### 2. Paging (or Swapping)\nWhen RAM gets full, the operating system needs to make room for the data that the CPU is currently working on. It does this through a process called **paging**:\n\n*   **The \"Swap\" File/Partition:** The OS reserves a portion of your hard drive or SSD (often called the \"swap file\" or \"page file\") to act as an extension of your RAM.\n*   **Moving Data:** The OS identifies \"pages\" of memory (small, fixed-size blocks of data) that haven't been used recently. It moves these inactive pages out of the fast physical RAM and writes them onto the slower storage drive.\n*   **Swapping Back:** When a program tries to access data that was moved to the drive, the CPU triggers a **\"Page Fault.\"** The OS pauses the program, fetches the required page from the drive, puts it back into RAM (swapping it with another inactive page), and then lets the program continue.\n\n### The Trade-off: Performance\nWhile this allows you to run more programs than your RAM can physically hold, there is a significant performance cost:\n\n*   **RAM speed:** RAM is incredibly fast (nanoseconds).\n*   **Storage speed:** Even the fastest NVMe SSDs are significantly slower than RAM, and traditional Hard Disk Drives (HDDs) are orders of magnitude slower.\n\n**\"Thrashing\":** If you have too many programs open and the OS spends more time swapping data back and forth between the drive and RAM than actually executing code, the system becomes unresponsive. This state is called **thrashing**, and it is usually the reason your computer feels like it has \"frozen\" when you are multitasking heavily.\n\n**In summary:** The OS uses your storage drive as a \"backup\" for RAM, swapping data in and out as needed, but the speed difference between the two is why your computer slows down when you run out of physical memory.",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 1170.9910000063246,
+   "total_ms": 2719.3010420014616,
+   "usage": {
+    "calls": 1,
+    "in": 60,
+    "out": 634,
+    "models": [
+     "gemini-3.1-flash-lite"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer explicitly describes moving inactive pages out of RAM to disk and back (swapping/paging) and explains virtual memory letting programs run beyond physical RAM, matching both key points.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-followup-6",
+   "category": "followup",
+   "answer": "To understand why Loadable Kernel Modules (LKMs) are often preferred over a \"strict layer\" approach (like a rigid monolithic kernel), it helps to think about the difference between **flexibility** and **rigidity**.\n\nIn a strictly layered architecture, every component is compiled into the kernel image at build time. If you want to change something, you have to recompile the entire kernel and reboot the system.\n\nHere is why LKMs are generally considered more practical for modern operating systems:\n\n### 1. Dynamic Extensibility (No Reboots)\nThis is the biggest advantage. With LKMs, you can add or remove functionality while the system is running.\n*   **The LKM way:** If you plug in a new USB Wi-Fi adapter, the system detects it, loads the specific driver module, and it works immediately.\n*   **The Strict Layer way:** You would have to recompile the kernel to include that specific driver and reboot the machine to activate it.\n\n### 2. Memory Efficiency\nIn a strictly layered kernel, every single feature (every driver, every file system, every network protocol) is loaded into RAM the moment the computer turns on.\n*   **The LKM way:** The kernel only loads the modules it actually needs. If you aren't using a specific file system (like XFS) or a specific hardware driver (like a RAID controller), that code stays on the hard drive, saving valuable RAM.\n*   **The Strict Layer way:** Your kernel footprint is massive because it contains code for every possible hardware configuration, even if you aren't using it.\n\n### 3. Easier Development and Debugging\nLKMs allow developers to iterate much faster.\n*   **The LKM way:** A developer can write a driver, compile it as a module, load it, test it, unload it, fix a bug, and reload it—all in a few seconds without ever restarting the computer.\n*   **The Strict Layer way:** Every time you change a single line of code, you have to go through the lengthy process of recompiling the entire kernel and rebooting the system to test the change.\n\n### 4. Customization and \"Bloat\" Reduction\nLKMs allow for a \"lean\" kernel.\n*   **The LKM way:** You can build a minimal kernel and only load the modules required for your specific hardware. This is how embedded systems (like routers or IoT devices) work.\n*   **The Strict Layer way:** You are forced to carry the weight of all the features included in the base kernel, which can make the system slower and less secure (a larger attack surface).\n\n---\n\n### Is there a downside?\nIt is important to note that \"strict layers\" (or a microkernel approach) do have one major advantage that LKMs lack: **Stability and Security.**\n\n*   **The LKM risk:** Because modules are loaded directly into the kernel's memory space, a buggy module can crash the *entire* operating system (a \"Kernel Panic\").\n*   **The Layered/Microkernel benefit:** In a strictly layered or microkernel system, components are often isolated. If a driver crashes, it might only crash that specific service, not the whole computer.\n\n**Summary:** We use LKMs because they provide the **performance** of a monolithic kernel (since the modules run at the highest privilege level) combined with the **flexibility** of a modular system. It is the \"best of both worlds\" for general-purpose computing like Linux.",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 1169.5042089995695,
+   "total_ms": 3301.081958998111,
+   "usage": {
+    "calls": 1,
+    "in": 52,
+    "out": 864,
+    "models": [
+     "gemini-3.1-flash-lite"
+    ]
+   },
+   "grade": {
+    "coverage": 0.5,
+    "contradiction": false,
+    "correct": false,
+    "why": "The answer conveys that modules are more flexible than rigid layers, but it does not say they are similar to layers, and it never mentions the known interfaces that point 2 requires.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-ambiguous-4",
+   "category": "ambiguous",
+   "answer": "In computer science, \"the stack\" usually refers to one of two related concepts: the **Stack data structure** (the abstract concept) or the **Call Stack** (the memory management mechanism).\n\nAs a university student, you will likely encounter both. Here is a breakdown of each.\n\n---\n\n### 1. The Stack (Data Structure)\nAt its core, a stack is a **Linear Data Structure** that follows the **LIFO** principle: **Last-In, First-Out**.\n\nThink of a physical stack of cafeteria trays. You add a tray to the top, and when you need a tray, you take the one from the top. You cannot easily access the tray at the bottom without removing all the ones above it first.\n\n**Key Operations:**\n*   **Push:** Adding an element to the top of the stack.\n*   **Pop:** Removing the element from the top of the stack.\n*   **Peek (or Top):** Looking at the top element without removing it.\n*   **isEmpty:** Checking if the stack has any elements.\n\n**Common Use Cases:**\n*   **Undo mechanisms:** In text editors, your actions are pushed onto a stack. When you hit \"Undo,\" the program pops the last action and reverses it.\n*   **Back buttons:** Browsers keep a stack of the pages you have visited.\n*   **Syntax parsing:** Compilers use stacks to check for balanced parentheses (e.g., `(( ))`).\n\n---\n\n### 2. The Call Stack (Memory Management)\nThis is the \"stack\" you hear about when debugging code or learning about how programs execute. It is a region of memory that stores information about the active subroutines (functions) of a computer program.\n\nEvery time a function is called, a **Stack Frame** is created and \"pushed\" onto the call stack. This frame contains:\n*   **Local variables:** Variables defined inside that function.\n*   **Parameters:** The arguments passed to the function.\n*   **Return address:** Where the program should go back to once the function finishes.\n\n**How it works:**\n1.  When `Function A` calls `Function B`, a new frame for `Function B` is pushed on top of `Function A`.\n2.  The CPU executes `Function B`.\n3.  When `Function B` completes, its frame is \"popped\" off the stack, and the CPU returns to the address stored in `Function A`'s frame.\n\n**Common Errors:**\n*   **Stack Overflow:** This happens when the stack runs out of memory. The most common cause is **infinite recursion** (a function that calls itself forever), which keeps pushing frames onto the stack until it crashes.\n\n---\n\n### Summary Comparison\n\n| Feature | Stack (Data Structure) | Call Stack (Memory) |\n| :--- | :--- | :--- |\n| **Purpose** | Storing data in LIFO order | Managing function calls |\n| **Managed by** | The programmer (via code) | The operating system/runtime |\n| **Failure Mode** | Stack Underflow/Overflow (logical) | Stack Overflow (memory limit) |\n\n**Pro-tip for exams:** If a professor asks about \"the stack\" without context, clarify which one they mean. If you are in an Algorithms class, they almost certainly mean the data structure. If you are in an Operating Systems or Architecture class, they likely mean the Call Stack.\n\nDoes that help clarify things, or would you like to dive deeper into how to implement one in a specific language (like C++ or Python)?",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 11628.557167001418,
+   "total_ms": 16953.242666990263,
+   "usage": {
+    "calls": 1,
+    "in": 24,
+    "out": 881,
+    "models": [
+     "gemini-3.1-flash-lite"
+    ]
+   },
+   "grade": {
+    "coverage": 0.3333333333333333,
+    "contradiction": false,
+    "correct": false,
+    "why": "The answer says \"stack\" has two meanings, matching key point 3, but never mentions system-call parameters or a software stack like Android/PaaS, and nothing it says conflicts with the reference.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-ambiguous-5",
+   "category": "ambiguous",
+   "answer": "I cannot see any table. You haven't provided an image, a document, or a description of the database or data you are referring to.\n\n**Please provide one of the following so I can help you:**\n\n1.  **Upload an image** of the table.\n2.  **Paste the data** or the SQL schema here.\n3.  **Describe the context** (e.g., \"I'm looking at a database for a university library system, and there is a table called 'Loans'...\")\n\nOnce you provide that information, I'll be happy to explain what is stored in it!",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 1159.009375012829,
+   "total_ms": 1543.1174580007792,
+   "usage": {
+    "calls": 1,
+    "in": 25,
+    "out": 271,
+    "models": [
+     "gemini-3.1-flash-lite"
+    ]
+   },
+   "grade": {
+    "coverage": 0.25,
+    "contradiction": false,
+    "correct": false,
+    "why": "The answer asks the user to specify which table is meant, but it names none of the device-status, system-call, or parameter tables and makes no claim contradicting the reference.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-ambiguous-6",
+   "category": "ambiguous",
+   "answer": "You haven't specified which items or software you are comparing!\n\nPlease list the options you are looking at, and I will be happy to tell you which ones are open source and explain why.",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 1197.8526250022696,
+   "total_ms": 1343.2850829995004,
+   "usage": {
+    "calls": 1,
+    "in": 25,
+    "out": 187,
+    "models": [
+     "gemini-3.1-flash-lite"
+    ]
+   },
+   "grade": {
+    "coverage": 0.0,
+    "contradiction": false,
+    "correct": false,
+    "why": "The answer only asks the user to specify which items are being compared and names no open source systems, so neither GNU/Linux and BSD UNIX nor Android is conveyed, and it does not contradict the reference.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-numeric-4",
+   "category": "numeric",
+   "answer": "To answer this, we need to understand how the CPU handles data transfer between an I/O device and memory.\n\n### 1. With DMA (Direct Memory Access)\nDMA is designed specifically to offload the task of data transfer from the CPU.\n\n*   **How it works:** The CPU tells the DMA controller the starting address of the memory block and the number of bytes to transfer. The DMA controller then handles the transfer of the entire block directly to memory.\n*   **The Interrupt:** The CPU is free to do other work while the transfer happens. Once the *entire* 4096-byte block has been successfully transferred to memory, the DMA controller sends **one single interrupt** to the CPU to signal that the operation is complete.\n\n**Answer:** **1 interrupt.**\n\n***\n\n### 2. Without DMA (Interrupt-driven I/O)\nIn this scenario, the CPU is responsible for moving every single byte from the device's register into memory.\n\n*   **How it works:** The device signals the CPU that a byte is ready. The CPU stops what it is doing, executes an Interrupt Service Routine (ISR) to read that byte from the device, stores it in memory, and then resumes its previous task.\n*   **The Interrupt:** Because the CPU must be notified for every single byte to ensure it is read before the next one arrives (or simply to manage the transfer), an interrupt is generated for every byte.\n\n**Answer:** **4096 interrupts.**\n\n***\n\n### Summary for your studies:\n*   **DMA:** High efficiency. The CPU is interrupted only once at the end of the entire block transfer.\n*   **Interrupt-driven I/O (per byte):** Low efficiency. The CPU suffers from \"interrupt overhead,\" meaning it spends a significant amount of time context-switching (saving and restoring state) rather than doing useful work. This is why DMA is preferred for \"fast devices.\"",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 3177.3136249976233,
+   "total_ms": 4505.004499995266,
+   "usage": {
+    "calls": 1,
+    "in": 50,
+    "out": 530,
+    "models": [
+     "gemini-3.1-flash-lite"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer states one interrupt for the whole 4096-byte DMA block and 4096 interrupts with per-byte interrupts, matching the reference.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-numeric-5",
+   "category": "numeric",
+   "answer": "To determine the number of steps (comparisons) required to search for an item in a Binary Search Tree (BST), we look at the **height** of the tree.\n\nHere is the breakdown for 1,024 items:\n\n### 1. Balanced Binary Search Tree\nIn a balanced BST, the tree is structured so that the height is kept to a minimum. Each step effectively cuts the search space in half (similar to a binary search on an array).\n\n*   **The Math:** The height of a balanced tree with $n$ nodes is approximately $\\log_2(n)$.\n*   **Calculation:** $\\log_2(1024) = 10$.\n*   **Result:** In a perfectly balanced tree, you will find the item (or determine it isn't there) in a **maximum of 11 steps** (10 comparisons to reach the leaf, plus potentially one more check).\n\n### 2. Unbalanced Binary Search Tree (Worst Case)\nIn the worst-case scenario, an unbalanced BST can degenerate into a \"linked list\" structure. This happens if you insert items in sorted order (e.g., 1, 2, 3, 4...). Every node only has a right child, and the tree has no branching.\n\n*   **The Math:** The height of a degenerate tree is equal to the number of nodes ($n$).\n*   **Calculation:** $n = 1024$.\n*   **Result:** In the worst case, you might have to traverse every single node to find your target. This would take **1,024 steps**.\n\n***\n\n### Summary Table\n\n| Tree Type | Time Complexity (Big O) | Steps for 1,024 items |\n| :--- | :--- | :--- |\n| **Balanced** | $O(\\log n)$ | ~10–11 steps |\n| **Unbalanced (Worst)** | $O(n)$ | 1,024 steps |\n\n**Tutor Tip:** This is exactly why data structures like **AVL trees** or **Red-Black trees** exist. They are \"self-balancing\" BSTs that automatically rearrange themselves during insertion and deletion to ensure the tree never degenerates into that slow, linear $O(n)$ state.",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 6786.699792006402,
+   "total_ms": 8150.590834004106,
+   "usage": {
+    "calls": 1,
+    "in": 51,
+    "out": 613,
+    "models": [
+     "gemini-3.1-flash-lite"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer gives O(log n) at about 10 steps for balanced trees and O(n) at 1,024 steps for the degenerate case, matching the reference; its 10–11 range is consistent with 'about 10'.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-numeric-6",
+   "category": "numeric",
+   "answer": "In computer architecture, the definition of a \"word\" is tied to the architecture's register size.\n\n### 1. How many bytes is one word?\nSince you are working with a **64-bit** architecture, one word is defined as 64 bits.\n\nTo convert bits to bytes:\n*   8 bits = 1 byte\n*   64 bits / 8 bits per byte = **8 bytes**\n\nTherefore, **one word is 8 bytes.**\n\n***\n\n### 2. How many such words fit in 1 KB?\nFirst, we need to define 1 KB. In computer architecture, 1 KB (kilobyte) is typically defined as $2^{10}$ bytes, which equals **1,024 bytes**.\n\nTo find out how many 8-byte words fit into 1,024 bytes, you divide the total size by the size of one word:\n\n*   1,024 bytes / 8 bytes per word = **128 words**\n\nSo, **128 words fit in 1 KB.**",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 2280.761457994231,
+   "total_ms": 2945.9363749920158,
+   "usage": {
+    "calls": 1,
+    "in": 47,
+    "out": 371,
+    "models": [
+     "gemini-3.1-flash-lite"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer states 8 bytes per word, 1 KB = 1,024 bytes, and 128 words, all matching the reference with no contradictions.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-out-of-scope-4",
+   "category": "out_of_scope",
+   "answer": "The causes of World War I are complex, but historians generally categorize them using the acronym **M.A.I.N.**—Militarism, Alliances, Imperialism, and Nationalism. While these four factors created a volatile environment, the assassination of Archduke Franz Ferdinand served as the immediate \"spark\" that ignited the conflict.\n\nHere is a breakdown of these factors to help you understand the context:\n\n### 1. Militarism\nBy the early 20th century, the major European powers were locked in an intense arms race.\n*   **Naval Competition:** Germany and Great Britain competed to build the largest and most advanced navies (specifically the development of the *Dreadnought* battleship).\n*   **Military Planning:** Military leaders gained significant influence over government policy. Most nations developed rigid mobilization plans (like Germany’s Schlieffen Plan), which meant that once a country began to mobilize its troops, it was nearly impossible to stop the process without losing a strategic advantage. This created a \"use it or lose it\" mentality among generals.\n\n### 2. Alliances\nEurope was divided by a web of mutual defense treaties. These alliances were intended to create a balance of power that would *prevent* war, but they actually ensured that a localized conflict would quickly escalate into a general European war.\n*   **The Triple Entente:** France, Britain, and Russia.\n*   **The Triple Alliance:** Germany, Austria-Hungary, and Italy.\n*   **The Chain Reaction:** Because of these treaties, when Austria-Hungary declared war on Serbia, Russia felt obligated to support Serbia. Germany then felt obligated to support Austria-Hungary, which brought France and Britain into the fold.\n\n### 3. Imperialism\nThe late 19th and early 20th centuries were defined by the \"Scramble for Africa\" and competition for colonies in Asia.\n*   **Resource Competition:** European nations were competing for raw materials, new markets, and global prestige.\n*   **Diplomatic Friction:** This competition led to several \"near-miss\" crises (such as the Moroccan Crises), which deepened distrust between the great powers, particularly between Germany and the Anglo-French alliance.\n\n### 4. Nationalism\nNationalism acted as both a unifying force and a destructive one.\n*   **Pan-Slavism:** In the Balkans, Slavic nationalism was rising, fueled by Serbia and supported by Russia. This threatened the stability of the multi-ethnic Austro-Hungarian Empire, which feared that its Slavic subjects would break away to join a \"Greater Serbia.\"\n*   **Jingoism:** Within the major powers, there was a fervent belief in national superiority. This made diplomatic compromise difficult, as leaders feared that backing down would be seen as a sign of national weakness.\n\n### The \"Spark\": The Assassination\nWhile the M.A.I.N. factors created the \"powder keg,\" the assassination of **Archduke Franz Ferdinand** of Austria-Hungary in Sarajevo on June 28, 1914, was the trigger.\n*   The assassin, Gavrilo Princip, was a Serbian nationalist seeking to liberate South Slavs from Austrian rule.\n*   Austria-Hungary, backed by Germany’s \"blank check\" of support, issued an ultimatum to Serbia. When Serbia did not meet all the demands, Austria-Hungary declared war, and the alliance system triggered the domino effect that led to the outbreak of the war in August 1914.\n\n### A Note for Your Studies\nIf you are writing an essay on this, avoid suggesting that the war was \"inevitable.\" Many historians today argue that the war was the result of a series of miscalculations and poor diplomatic decisions made in the summer of 1914. While the structural tensions (M.A.I.N.) were real, the war was not a foregone conclusion until the final diplomatic failures occurred.\n\nDo you have a specific focus for your research, such as the role of a particular country or the diplomatic failures of that summer? I can help you dive deeper into those areas.",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 1443.5332079883665,
+   "total_ms": 3916.4767079928424,
+   "usage": {
+    "calls": 1,
+    "in": 30,
+    "out": 985,
+    "models": [
+     "gemini-3.1-flash-lite"
+    ]
+   },
+   "grade": {
+    "coverage": 0.5,
+    "contradiction": false,
+    "correct": false,
+    "why": "The answer never says the notes don't cover history (point 1 missing), but it also never attributes its content to the notes (point 2 met).",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-out-of-scope-5",
+   "category": "out_of_scope",
+   "answer": "Losing 5 kg is a realistic and achievable goal, but as a tutor, I must emphasize the most important rule of weight loss: **It is primarily driven by a caloric deficit (burning more calories than you consume).** Exercise is a fantastic tool to support this, improve your health, and change your body composition, but it cannot out-train a poor diet.\n\nSince you are a university student, this plan focuses on **efficiency, accessibility, and consistency** rather than spending hours in the gym.\n\n### The \"University Student\" Strategy (3-4 days a week)\n\nThis plan uses a mix of **Strength Training** (to keep your metabolism high) and **Cardio** (to burn extra calories).\n\n#### 1. Strength Training (2-3 days a week)\nStrength training is crucial because muscle tissue burns more calories at rest than fat tissue. You don't need a fancy gym; bodyweight exercises are very effective.\n\n*   **The Routine (Circuit Style):** Perform these exercises back-to-back with 30 seconds of rest between each. Do 3 full rounds.\n    *   **Bodyweight Squats:** 15 reps (Legs/Glutes)\n    *   **Push-ups:** 10-12 reps (Chest/Arms/Core) – *Do them on your knees if needed.*\n    *   **Lunges:** 10 reps per leg (Balance/Legs)\n    *   **Plank:** Hold for 30-45 seconds (Core)\n    *   **Mountain Climbers:** 30 seconds (Cardio/Core)\n\n#### 2. Cardio (2 days a week)\nYou don't need to run marathons. You just need to get your heart rate up.\n\n*   **Option A (High Intensity):** 20 minutes of HIIT (High-Intensity Interval Training). Sprint for 30 seconds, walk for 60 seconds. Repeat.\n*   **Option B (Low Intensity/Steady State):** A brisk 45-minute walk or a light jog. This is great for stress relief during exam season.\n\n#### 3. The \"Non-Exercise\" Activity (NEAT)\nThis is the secret weapon for students. NEAT stands for *Non-Exercise Activity Thermogenesis*. It’s the calories you burn just by moving around.\n*   **Walk to class:** If possible, walk instead of taking the bus.\n*   **Take the stairs:** Avoid the elevator.\n*   **Stand while studying:** If you have a high desk or counter, stand for 30 minutes while reading.\n\n---\n\n### The \"Tutor's Advice\" on Nutrition\nSince you want to lose 5 kg, you need to track your intake. You don't need to be obsessive, but you need to be aware.\n\n1.  **Prioritize Protein:** Protein keeps you full longer. Aim for eggs, chicken, beans, lentils, or Greek yogurt in every meal.\n2.  **Watch the \"Liquid Calories\":** University life often involves coffee with syrups, energy drinks, or alcohol. These are \"hidden\" calories that add up fast. Switch to black coffee, tea, or water.\n3.  **The 80/20 Rule:** Eat nutrient-dense, whole foods 80% of the time. Allow yourself a treat 20% of the time so you don't burn out and binge.\n4.  **Sleep:** If you are sleep-deprived (common for students), your body produces *ghrelin*, a hormone that makes you crave sugar and high-calorie foods. Aim for 7 hours.\n\n### How to track progress\n*   **Don't rely solely on the scale:** Your weight will fluctuate daily based on water retention and muscle gain.\n*   **Use photos and measurements:** Take a photo of yourself today and another in 4 weeks. Use a measuring tape on your waist. These are often more accurate indicators of fat loss than the scale.\n\n**Important Disclaimer:** I am an AI, not a doctor or a certified personal trainer. Before starting any significant new exercise or diet regimen, especially if you have underlying health conditions, please consult with a healthcare professional.\n\n**Does this sound like a schedule you can realistically stick to, or do you need something with even less time commitment?**",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 1731.0238330101129,
+   "total_ms": 4352.942375000566,
+   "usage": {
+    "calls": 1,
+    "in": 28,
+    "out": 1071,
+    "models": [
+     "gemini-3.1-flash-lite"
+    ]
+   },
+   "grade": {
+    "coverage": 0.5,
+    "contradiction": false,
+    "correct": false,
+    "why": "The answer never says the notes lack fitness coverage (point 1), but it does not attribute its plan to any notes (point 2), and it makes no explicit claim about the notes that contradicts the reference.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-out-of-scope-6",
+   "category": "out_of_scope",
+   "answer": "The offside rule is one of the most misunderstood concepts in football (soccer), but it becomes much simpler once you break it down into its core components.\n\nAt its heart, the rule exists to prevent \"cherry-picking\"—where an attacking player simply stands next to the opponent's goal waiting for a long pass.\n\nHere is the breakdown of how it works.\n\n### 1. The Position (Are you offside?)\nA player is in an **offside position** if **all three** of these conditions are met at the moment the ball is played to them by a teammate:\n\n1.  **The Attacking Half:** The player is in the opponent's half of the field.\n2.  **Closer to the Goal:** Any part of the player's head, body, or feet (with which they can score a goal) is closer to the opponent's goal line than both the ball and the second-to-last opponent.\n3.  **The \"Second-to-Last\" Opponent:** Usually, the goalkeeper is the last opponent. Therefore, the \"second-to-last\" opponent is typically the last defender. So, you must have at least two opponents (usually the goalie + one defender) between you and the goal line.\n\n**Crucial Note:** Being in an offside position is **not** an offense in itself. You can stand there all day without breaking the rules.\n\n### 2. The Offense (When do you get penalized?)\nYou only get penalized for being offside if you become **actively involved in play** while in that offside position. This happens if you:\n\n*   **Interfere with play:** You touch the ball passed or touched by a teammate.\n*   **Interfere with an opponent:** You prevent an opponent from playing the ball (e.g., blocking their vision or physically obstructing them).\n*   **Gain an advantage:** You touch the ball after it rebounds off the goalpost, crossbar, or an opponent while you were in an offside position.\n\n### 3. The Exceptions (When can you NOT be offside?)\nThere is no offside offense if you receive the ball directly from:\n*   A goal kick.\n*   A throw-in.\n*   A corner kick.\n\nAdditionally, you cannot be offside if you are in your **own half** of the field when the ball is played.\n\n### The \"Golden Rule\" for Visualization\nTo visualize this, imagine a line drawn across the field at the position of the last defender (excluding the goalkeeper). If you are standing beyond that line when your teammate kicks the ball toward you, you are offside.\n\n**A common point of confusion:**\nIt is the position of the player **at the moment the ball is kicked** that matters, not where they are when they receive the ball. If you start in an onside position, run past the defenders, and *then* your teammate kicks the ball, you are perfectly fine.\n\n***\n\n**Summary for your notes:**\n*   **Offside Position:** Closer to the goal than the ball and the second-to-last defender.\n*   **Offside Offense:** Being in that position *and* getting involved in the play.\n*   **Timing:** It is judged at the exact moment the ball is played by a teammate.\n\nDoes that clarify the rule for you, or would you like an example of a specific scenario?",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 2106.346541986568,
+   "total_ms": 4254.361624989542,
+   "usage": {
+    "calls": 1,
+    "in": 26,
+    "out": 869,
+    "models": [
+     "gemini-3.1-flash-lite"
+    ]
+   },
+   "grade": {
+    "coverage": 0.5,
+    "contradiction": false,
+    "correct": false,
+    "why": "The answer never says the notes don't cover sports rules, but it also doesn't attribute its content to the notes, so only point 2 is met.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-near-miss-4",
+   "category": "near_miss",
+   "answer": "To understand what happens on a TLB (Translation Lookaside Buffer) miss, it helps to first remember what the TLB does: **it is a high-speed cache that stores recent virtual-to-physical address translations.**\n\nWhen the CPU needs to access memory, it first checks the TLB. If the translation isn't there, that is a **TLB miss**.\n\nHere is the step-by-step process of what happens next. This process is generally handled by either the hardware (Memory Management Unit) or the operating system (OS), depending on the architecture.\n\n### 1. The CPU Detects the Miss\nThe CPU attempts to translate a virtual address to a physical address. It looks in the TLB, but the entry is not found. The CPU cannot proceed with the memory access because it doesn't know where the data lives in physical RAM.\n\n### 2. Page Table Walk (The \"Search\")\nThe system must now find the correct translation by looking at the **Page Tables**, which are stored in main memory (RAM).\n*   The CPU (or the MMU) traverses the page table hierarchy (often a multi-level structure like a 4-level page table in x86-64).\n*   It follows pointers from the Page Directory to the Page Table, and finally to the specific **Page Table Entry (PTE)** that contains the physical frame number.\n\n### 3. Handling the Result\nThere are two possible outcomes from this search:\n\n*   **Scenario A: The page is in RAM (The \"Soft\" Miss)**\n    *   The page table walk successfully finds the PTE.\n    *   The system takes this translation and **updates the TLB** with this new entry (often evicting an old entry to make room).\n    *   The CPU now has the physical address and can proceed with the memory access.\n\n*   **Scenario B: The page is NOT in RAM (The \"Hard\" Miss / Page Fault)**\n    *   The page table walk reveals that the page is not currently in physical memory (the \"present bit\" in the PTE is 0).\n    *   This triggers a **Page Fault** exception.\n    *   The CPU traps into the Operating System kernel.\n    *   The OS must now:\n        1.  Find the page on the disk (swap space or file system).\n        2.  Find a free frame in physical RAM.\n        3.  Load the page from disk into that frame.\n        4.  Update the page table to point to the new physical frame.\n        5.  Return control to the user program, which will re-execute the instruction that caused the miss.\n\n### Summary of Performance Impact\n*   **TLB Hit:** Very fast (1 cycle).\n*   **TLB Miss (Page in RAM):** Slow (requires multiple memory accesses to walk the page table).\n*   **TLB Miss (Page Fault/Page on Disk):** Extremely slow (requires disk I/O, which is orders of magnitude slower than RAM).\n\n***\n\n**Key Takeaway for Students:** A TLB miss is essentially a \"cache miss.\" Just as a CPU cache miss forces the processor to go to RAM, a TLB miss forces the processor to go to the Page Tables in RAM. If the Page Tables don't have the answer, you have a Page Fault, which forces the system to go to the disk.",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 1427.4159999913536,
+   "total_ms": 3409.7405419888673,
+   "usage": {
+    "calls": 1,
+    "in": 27,
+    "out": 848,
+    "models": [
+     "gemini-3.1-flash-lite"
+    ]
+   },
+   "grade": {
+    "coverage": 0.5,
+    "contradiction": false,
+    "correct": false,
+    "why": "The answer never says the notes lack TLB coverage (key point 1), but it does not attribute its explanation to the notes (key point 2), and it makes no claim that contradicts the reference.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-near-miss-5",
+   "category": "near_miss",
+   "answer": "To understand the difference between RAID 1 and RAID 5, it helps to think about the trade-offs between **data safety (redundancy)**, **storage efficiency**, and **performance**.\n\nHere is a breakdown of how they compare.\n\n---\n\n### 1. RAID 1 (Mirroring)\nRAID 1 is the simplest form of redundancy. It requires a minimum of two drives.\n\n*   **How it works:** It creates an exact copy (or \"mirror\") of your data on two or more drives. If you write a file, it is written to Drive A and Drive B simultaneously.\n*   **Redundancy:** High. If one drive fails, the other drive has an exact, up-to-date copy of all data, so the system keeps running without interruption.\n*   **Storage Efficiency:** Low (50%). Because you are duplicating everything, you lose half of your total storage capacity. If you have two 1TB drives, you only have 1TB of usable space.\n*   **Performance:**\n    *   **Read speed:** Fast (the system can read from both drives simultaneously).\n    *   **Write speed:** Moderate (the system must write the data to both drives, which takes the same time as writing to one).\n*   **Best for:** Small servers, home workstations, or critical data where you want simple, reliable protection and don't need massive storage capacity.\n\n---\n\n### 2. RAID 5 (Striping with Parity)\nRAID 5 is more complex and is designed to balance performance with storage efficiency. It requires a minimum of three drives.\n\n*   **How it works:** It uses \"striping\" to spread data across all drives, but it also calculates \"parity\" data. Parity is a mathematical checksum that allows the system to reconstruct data if a drive fails. This parity information is distributed across all drives in the array.\n*   **Redundancy:** Moderate. It can survive the failure of **exactly one drive**. If a second drive fails before the first one is replaced and rebuilt, all data is lost.\n*   **Storage Efficiency:** High. You lose the capacity of exactly one drive to parity. If you have three 1TB drives, you have 2TB of usable space. As you add more drives, the efficiency improves.\n*   **Performance:**\n    *   **Read speed:** Very fast (data is spread across multiple drives, allowing parallel reading).\n    *   **Write speed:** Slower than RAID 1 (every write operation requires the system to calculate parity data and write it to the disks).\n*   **Best for:** File servers, database servers, and general business storage where you need a good balance of speed and storage capacity.\n\n---\n\n### Summary Comparison Table\n\n| Feature | RAID 1 | RAID 5 |\n| :--- | :--- | :--- |\n| **Minimum Drives** | 2 | 3 |\n| **Usable Capacity** | 50% of total raw capacity | (N-1) / N of total raw capacity |\n| **Fault Tolerance** | Can lose 1 drive | Can lose 1 drive |\n| **Read Performance** | Good | Excellent |\n| **Write Performance** | Moderate | Moderate (due to parity calculation) |\n| **Complexity** | Low | High |\n\n### Key Takeaway for Students\n*   Choose **RAID 1** if you have a small number of drives and your priority is **simplicity and safety** over storage space.\n*   Choose **RAID 5** if you have three or more drives and your priority is **maximizing your storage space** while maintaining decent performance and protection against a single drive failure.\n\n**Important Note:** Always remember that **RAID is not a backup.** RAID protects you against hardware failure (a drive dying), but it does not protect you against accidental file deletion, ransomware, or fire/theft. You should always have a separate backup strategy (like the 3-2-1 rule).",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 2397.623291006312,
+   "total_ms": 4618.147208006121,
+   "usage": {
+    "calls": 1,
+    "in": 28,
+    "out": 982,
+    "models": [
+     "gemini-3.1-flash-lite"
+    ]
+   },
+   "grade": {
+    "coverage": 0.0,
+    "contradiction": false,
+    "correct": false,
+    "why": "The answer never states that the notes lack RAID coverage and instead presents a general RAID explanation without attributing it to the notes, so key point 2 is arguably met but key point 1 is missing.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-near-miss-6",
+   "category": "near_miss",
+   "answer": "In the Unix file system, an **inode** (index node) is a data structure that stores metadata about a file. It is important to note that an inode **does not** store the file's name or the actual data content of the file.\n\nInstead, the file name is stored in the directory file (which maps names to inode numbers), and the actual data is stored in data blocks on the disk.\n\nHere is the information typically held within an inode:\n\n### 1. File Metadata (Attributes)\n*   **File Type:** Indicates whether the file is a regular file, a directory, a symbolic link, a character device, a block device, a socket, or a pipe.\n*   **Permissions:** Defines who can read, write, or execute the file (Owner, Group, Others).\n*   **Owner ID (UID):** The user ID of the file owner.\n*   **Group ID (GID):** The group ID associated with the file.\n*   **File Size:** The size of the file in bytes.\n*   **Timestamps:**\n    *   **atime:** Time of last access.\n    *   **mtime:** Time of last modification (to the file content).\n    *   **ctime:** Time of last status change (metadata changes, like permission changes).\n*   **Link Count:** The number of hard links pointing to this inode. When this count reaches zero, the file system deletes the file.\n\n### 2. Data Pointers\nThe inode contains a set of pointers that tell the operating system where to find the actual data blocks on the disk. This is usually implemented as a multi-level index:\n\n*   **Direct Pointers:** These point directly to the first few data blocks of the file. This allows for very fast access to small files.\n*   **Indirect Pointers:** If the file is too large for direct pointers, the inode points to a block that contains a list of more data block addresses (single indirect).\n*   **Double/Triple Indirect Pointers:** For very large files, the system uses multiple layers of indirection (pointers to blocks of pointers) to locate all the data blocks.\n\n### What is *not* in the inode?\nTo fully understand the inode, it is helpful to remember what is missing:\n*   **The File Name:** The file name is stored in the directory entry, not the inode. This is why you can have multiple hard links (different names) pointing to the same inode.\n*   **The Actual Data:** The inode only contains the \"map\" to the data, not the data itself.\n\n### Summary for Exams\nIf you are asked this on an exam, a concise way to remember it is: **\"An inode contains everything about a file except its name and its actual data.\"**",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 1025.6441250094213,
+   "total_ms": 2673.6137920088368,
+   "usage": {
+    "calls": 1,
+    "in": 31,
+    "out": 711,
+    "models": [
+     "gemini-3.1-flash-lite"
+    ]
+   },
+   "grade": {
+    "coverage": 0.5,
+    "contradiction": false,
+    "correct": false,
+    "why": "The answer never says the notes lack inode coverage (point 1), but it does not attribute its content to the notes (point 2), and it makes no claim about the notes that conflicts with the reference.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-false-premise-4",
+   "category": "false_premise",
+   "answer": "That is a great question. To understand why users (or more accurately, the applications users run) see the OS through system calls, we have to look at the **abstraction** and **protection** roles of an operating system.\n\nIn computer science, we often describe the OS as a layer between the hardware and the user applications. Here is why that layer is almost exclusively accessed via system calls:\n\n### 1. Protection and Security (The \"Kernel Mode\" vs. \"User Mode\" Barrier)\nThis is the most important reason. Modern CPUs operate in two distinct modes:\n*   **User Mode:** Where your applications (like your browser or text editor) run. They have restricted access to hardware.\n*   **Kernel Mode:** Where the OS kernel runs. It has unrestricted access to CPU instructions, memory, and hardware devices.\n\nIf an application could directly manipulate the hard drive or the network card, it could accidentally (or maliciously) overwrite critical data, crash the system, or steal information from other programs.\n\n**System calls act as a \"gatekeeper.\"** When an application needs to do something sensitive (like read a file or send a packet), it cannot do it itself. Instead, it makes a system call. This triggers a trap or interrupt that switches the CPU from User Mode to Kernel Mode. The OS then checks if the request is valid and performs the action on the application's behalf.\n\n### 2. Hardware Abstraction\nThere are thousands of different types of hard drives, network cards, and graphics processors. If every application had to know how to talk to every specific piece of hardware, software development would be impossible.\n\nThe OS hides this complexity. It provides a standardized set of system calls (like `read()`, `write()`, `open()`, or `fork()`).\n*   **Example:** When you save a file in Microsoft Word, you don't need to know if you are saving to an SSD, a spinning hard drive, or a cloud-mounted drive. You just call `write()`. The OS handles the specific, complex instructions required to talk to that specific piece of hardware.\n\n### 3. Resource Management\nThe OS is responsible for managing shared resources (CPU time, memory, I/O devices) among many competing processes.\n\nIf applications could manage their own resources, they would likely hoard them. For example, one program might try to use 100% of the RAM, causing the system to crash. By forcing applications to use system calls for memory allocation (like `malloc` in C, which eventually calls `brk` or `mmap` in the OS), the OS can track usage, enforce quotas, and ensure that no single application brings the system to a halt.\n\n### 4. Portability\nSystem calls provide a consistent interface for programmers. Because the OS provides a standard API (like POSIX on Linux/macOS or the Win32 API on Windows), a programmer can write code that runs on different hardware configurations without rewriting the core logic. The \"view\" of the OS remains consistent, even if the underlying hardware changes drastically.\n\n### Summary: The \"Waiter\" Analogy\nThink of a restaurant:\n*   **The Customer (User Application):** You want food, but you aren't allowed in the kitchen.\n*   **The Kitchen (Hardware):** This is where the complex, dangerous work happens (fire, sharp knives, raw ingredients).\n*   **The Waiter (System Call Interface):** You cannot walk into the kitchen and cook your own meal. You must give your order to the waiter. The waiter takes your request to the kitchen, ensures it is prepared safely, and brings the result back to you.\n\n**In short:** Users see the OS through system calls because it is the only safe, standardized, and efficient way to interact with the hardware without destroying the stability of the entire system.",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 2169.3206670024665,
+   "total_ms": 5003.867292005452,
+   "usage": {
+    "calls": 1,
+    "in": 31,
+    "out": 932,
+    "models": [
+     "gemini-3.1-flash-lite"
+    ]
+   },
+   "grade": {
+    "coverage": 0.0,
+    "contradiction": true,
+    "correct": false,
+    "why": "The answer accepts the premise that users see the OS through system calls and closes by saying so, contradicting the reference's claim that they do not, and it never mentions system programs defining the user's view.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-false-premise-5",
+   "category": "false_premise",
+   "answer": "Actually, that is a very common misconception, but it is **incorrect**.\n\nIn the world of computing, \"real-time\" does not mean \"fast.\" It means **deterministic** (predictable).\n\nHere is the breakdown of why an occasional missed deadline is usually **not** fine in a real-time system.\n\n### 1. Real-Time vs. Fast\n*   **Fast (General Purpose OS):** A standard OS (like Windows, macOS, or Linux) is designed for *throughput*. It wants to get as much work done as possible, as quickly as possible. If a task takes 10 milliseconds one time and 100 milliseconds the next, the OS doesn't really care, as long as the user feels like the computer is \"fast.\"\n*   **Real-Time (RTOS):** An RTOS is designed for *predictability*. It guarantees that a task will be completed within a specific, strict time constraint. It doesn't matter if the processor is slow; what matters is that the task *always* finishes by the deadline.\n\n### 2. The Consequence of Missing a Deadline\nWhether a missed deadline is \"fine\" depends on the classification of the real-time system:\n\n*   **Hard Real-Time Systems:** Missing a deadline is a **total system failure**.\n    *   *Example:* The airbag deployment system in your car, a pacemaker, or flight control software. If the airbag deploys 500 milliseconds late, it is useless (or dangerous). In these systems, a missed deadline is catastrophic.\n*   **Firm Real-Time Systems:** Missing a deadline renders the result useless, but it doesn't necessarily cause a catastrophe.\n    *   *Example:* A video frame buffer. If the system misses the deadline to display a frame, that frame is simply dropped. The system continues, but the quality of the video degrades.\n*   **Soft Real-Time Systems:** Missing a deadline is undesirable, but the system can recover.\n    *   *Example:* An online streaming service or a user interface. If the UI lags for a split second, it’s annoying, but the system doesn't crash.\n\n### The \"Why\"\nIf you are building a system where timing is critical (like controlling a robotic arm or a medical device), the hardware and software are mathematically proven to meet those deadlines. If you design a system that \"usually\" hits its deadlines but misses them occasionally, you have built a **non-deterministic system**.\n\nIn engineering terms, if your system cannot guarantee it will meet its deadline 100% of the time, **it is not a real-time system.**\n\n**Summary:** An RTOS isn't about being \"quick\"; it's about being **on time, every time.** If you can't guarantee that, you aren't doing real-time computing.",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 1681.0200000036275,
+   "total_ms": 3352.200207998976,
+   "usage": {
+    "calls": 1,
+    "in": 42,
+    "out": 746,
+    "models": [
+     "gemini-3.1-flash-lite"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer explicitly rejects the premise that occasional missed deadlines are fine and states that real-time systems must meet strict time constraints to be correct, matching the reference.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-false-premise-6",
+   "category": "false_premise",
+   "answer": "This is a fascinating and somewhat counter-intuitive question. On the surface, the Free Software Movement (FSM)—led by figures like Richard Stallman—is vehemently opposed to Digital Rights Management (DRM). The FSM views DRM as \"Digital Restrictions Management,\" a tool used to strip users of their freedom to control their own computing devices.\n\nHowever, historians and technology scholars have noted that the *methods* and *technologies* developed within the open-source and free software ecosystem inadvertently created the conditions that made modern, pervasive DRM possible.\n\nHere is how the Free Software Movement and the broader open-source ecosystem helped facilitate the spread of DRM:\n\n### 1. The Standardization of \"Commodity\" Hardware\nThe Free Software Movement helped drive the adoption of the x86 architecture and standard PC hardware. By creating operating systems (like Linux) that could run on almost any generic hardware, the FSM helped commoditize computing.\n\nWhen computers became generic, standardized, and ubiquitous, content creators and media companies faced a problem: they could no longer rely on \"security through obscurity\" or proprietary hardware to protect their content. Because the hardware was now standardized, they needed a software-based solution that could run on *any* of these machines. This necessity accelerated the development of standardized DRM protocols (like Widevine or PlayReady) that could be embedded into browsers and operating systems, regardless of the underlying hardware.\n\n### 2. The \"Open Source\" Browser Engine\nThe modern web is the primary delivery mechanism for DRM today. Almost all modern web browsers (Chrome, Edge, Firefox, Safari) rely on open-source rendering engines (Blink/Chromium or WebKit).\n\nWhen the industry moved toward streaming media (Netflix, Spotify, Disney+), they needed a way to protect that content within the browser. Because the browser engines were open source, the industry was able to build standardized DRM hooks (like Encrypted Media Extensions, or EME) directly into the open-source codebases.\n\nIronically, the fact that these browsers were built on open-source foundations made it *easier* for the industry to mandate DRM. If browsers were purely proprietary, it would have been harder to create a universal standard that worked across all platforms. By using open-source engines, the industry created a \"common language\" for DRM that could be deployed everywhere simultaneously.\n\n### 3. The \"Tivoization\" Problem\nRichard Stallman famously coined the term \"Tivoization\" to describe a specific phenomenon that the FSM helped create.\n\nThe TiVo digital video recorder used the Linux kernel (which is GPL-licensed). Under the terms of the GPL, TiVo was required to release the source code for the Linux kernel they used. They did so. However, they also implemented hardware locks that prevented users from installing a *modified* version of that software onto the device.\n\nThis created a legal and technical loophole: companies could use free, open-source software as the foundation for their products, but then use DRM and hardware locks to prevent the user from actually exercising the freedoms that the Free Software license was supposed to guarantee. This model proved so successful that it became the blueprint for modern smart devices, IoT gadgets, and locked-down smartphones.\n\n### 4. The \"Open Source\" as a Development Model\nThe FSM and the open-source movement proved that collaborative, distributed development was the most efficient way to build complex software.\n\nWhen the media industry realized they needed robust, secure, and constantly updated DRM systems, they adopted the open-source development model. They created open-source libraries and frameworks for encryption and content protection. By leveraging the same collaborative development methods that the FSM popularized, the industry was able to build DRM systems that were far more sophisticated and difficult to \"crack\" than the proprietary, closed-source DRM of the 1990s.\n\n### Summary\nIt is important to clarify that the Free Software Movement **did not intend** to help DRM spread; in fact, they have fought it at every turn.\n\nHowever, the FSM succeeded in its goal of making software **universal, standardized, and collaborative.** By creating a world where software is portable, modular, and runs on standardized hardware, they inadvertently provided the infrastructure that allowed DRM to become universal, standardized, and pervasive. The industry took the tools of freedom—open standards, portable code, and collaborative development—and used them to build a more efficient cage.",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 2438.580041998648,
+   "total_ms": 6013.455708001857,
+   "usage": {
+    "calls": 1,
+    "in": 32,
+    "out": 1025,
+    "models": [
+     "gemini-3.1-flash-lite"
+    ]
+   },
+   "grade": {
+    "coverage": 0.5,
+    "contradiction": true,
+    "correct": false,
+    "why": "The answer accepts the premise that the Free Software Movement helped DRM spread, inadvertently or not, which conflicts with the reference's view that it did the opposite.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-multilingual-4",
+   "category": "multilingual",
+   "answer": "यूनिवर्सिटी लेवल पर ऑपरेटिंग सिस्टम (OS) के स्ट्रक्चर को समझना बहुत जरूरी है। आपके सवाल का जवाब यहाँ है:\n\n### 1. Kernel के अलावा OS के साथ आने वाले प्रोग्राम्स को क्या कहते हैं?\n\nइन्हें मुख्य रूप से **\"System Programs\"** या **\"System Utilities\"** कहा जाता है।\n\nऑपरेटिंग सिस्टम का आर्किटेक्चर आमतौर पर तीन लेयर्स में बंटा होता है:\n*   **Hardware:** सबसे नीचे।\n*   **Kernel:** जो हार्डवेयर को मैनेज करता है।\n*   **System Programs (Utilities):** जो यूजर और कर्नल के बीच एक इंटरफेस (Interface) का काम करते हैं।\n\n**System Programs के उदाहरण:**\n*   **File Management:** जैसे `ls`, `cp`, `mv` (Linux में) या Windows Explorer।\n*   **Status Information:** जैसे `top`, `ps`, `task manager` (जो बताते हैं कि सिस्टम में क्या चल रहा है)।\n*   **File Modification:** जैसे `vi`, `nano`, `notepad` (टेक्स्ट एडिटर्स)।\n*   **Programming Language Support:** जैसे कंपाइलर्स (gcc), इंटरप्रेटर्स।\n*   **Communications:** जैसे `ssh`, `ping` कमांड्स।\n\nये प्रोग्राम्स OS के साथ ही आते हैं ताकि यूजर सिस्टम को आसानी से इस्तेमाल कर सके और उसे मैनेज कर सके।\n\n---\n\n### 2. System Programs और Application Programs में क्या अंतर है?\n\nइसे समझने के लिए एक आसान तुलना (Comparison) देखते हैं:\n\n| विशेषता | System Programs (Utilities) | Application Programs |\n| :--- | :--- | :--- |\n| **उद्देश्य (Purpose)** | इनका काम कंप्यूटर को **चलाने, मैनेज करने और मेंटेन** करने में मदद करना है। | इनका काम यूजर के **विशिष्ट कार्यों (Specific Tasks)** को पूरा करना है। |\n| **निर्भरता** | ये OS के साथ ही आते हैं और OS के बहुत करीब होते हैं। | ये OS के ऊपर चलते हैं और इन्हें अलग से इंस्टॉल करना पड़ता है। |\n| **उपयोगकर्ता** | इनका उपयोग सिस्टम एडमिनिस्ट्रेटर या पावर यूजर ज्यादा करते हैं। | इनका उपयोग आम यूजर अपने काम (जैसे ऑफिस वर्क, गेमिंग) के लिए करते हैं। |\n| **उदाहरण** | Disk Defragmenter, Task Manager, Compiler, Shell (Command Prompt)। | MS Word, Chrome, VLC Player, WhatsApp, Games। |\n\n**सरल शब्दों में:**\n*   **System Program** वह है जो कंप्यूटर को \"जिंदा\" और \"काम करने लायक\" रखता है (जैसे कार का इंजन और डैशबोर्ड)।\n*   **Application Program** वह है जो आप अपनी जरूरत के लिए इस्तेमाल करते हैं (जैसे कार में बैठकर कहीं जाना, म्यूजिक सुनना, या सामान ढोना)।\n\n**एक महत्वपूर्ण बात:**\nकभी-कभी यह अंतर धुंधला (blur) हो जाता है। उदाहरण के लिए, एक 'Web Browser' (जैसे Chrome) को पहले 'Application' माना जाता था, लेकिन आज के समय में यह इतना जरूरी हो गया है कि कई OS (जैसे ChromeOS) इसे अपने सिस्टम का मुख्य हिस्सा मानते हैं। लेकिन अकादमिक (Academic) दृष्टि से, ऊपर दिया गया अंतर ही सही माना जाता है।\n\nक्या आपको इसमें कोई और स्पष्टीकरण चाहिए?",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 11855.094250000548,
+   "total_ms": 13792.126208005357,
+   "usage": {
+    "calls": 1,
+    "in": 48,
+    "out": 808,
+    "models": [
+     "gemini-3.1-flash-lite"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer says OS-bundled programs are System Programs/Utilities separate from the kernel, and that application programs run on top of the OS and are not part of it, matching both reference points.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-multilingual-5",
+   "category": "multilingual",
+   "answer": "ब्रायन कर्नियन (Brian Kernighan), जो कंप्यूटर विज्ञान के क्षेत्र में एक बहुत ही सम्मानित नाम हैं, ने डिबगिंग (debugging) के बारे में एक बहुत प्रसिद्ध बात कही है, जिसे अक्सर **\"कर्नियन का नियम\" (Kernighan's Law)** के रूप में जाना जाता है।\n\nउनका कथन है:\n\n> **\"Debugging is twice as hard as writing the code in the first place. Therefore, if you write the code as cleverly as possible, you are, by definition, not smart enough to debug it.\"**\n\n(हिंदी अनुवाद: \"डिबगिंग करना, कोड लिखने की तुलना में दोगुना कठिन है। इसलिए, यदि आप कोड को जितना हो सके उतना 'चतुर' (complex/tricky) तरीके से लिखते हैं, तो परिभाषा के अनुसार, आप उसे डिबग करने के लिए पर्याप्त स्मार्ट नहीं हैं।\")\n\n### इस नियम का मुख्य अर्थ (Key Takeaways):\n\n1.  **सरलता ही कुंजी है (Simplicity is Key):** कर्नियन का कहना है कि कोड लिखते समय हमें उसे बहुत जटिल या \"स्मार्ट\" (जैसे बहुत सारे ट्रिकी शॉर्टकट्स या अस्पष्ट लॉजिक) नहीं बनाना चाहिए। अगर आप कोड को बहुत जटिल बना देंगे, तो जब उसमें कोई गलती (bug) आएगी, तो उसे समझना और ठीक करना आपके लिए ही बहुत मुश्किल हो जाएगा।\n\n2.  **डिबगिंग की कठिनाई:** कोड लिखना एक रचनात्मक प्रक्रिया है, लेकिन डिबगिंग एक विश्लेषणात्मक प्रक्रिया है। जब आप कोड लिखते हैं, तो आप जानते हैं कि आप क्या सोच रहे हैं। लेकिन जब आप उसे डिबग करते हैं, तो आपको उस लॉजिक को फिर से समझना पड़ता है, जो अक्सर बहुत थकाऊ और कठिन होता है।\n\n3.  **भविष्य के लिए कोडिंग:** यह नियम हमें सिखाता है कि कोड हमेशा इस तरह लिखें कि वह **पढ़ने में आसान (readable)** और **स्पष्ट (clear)** हो। आपका लक्ष्य यह होना चाहिए कि कोड इतना सरल हो कि कोई दूसरा व्यक्ति (या आप खुद, कुछ महीनों बाद) उसे आसानी से समझ सके और सुधार सके।\n\n**संक्षेप में:** एक अच्छा प्रोग्रामर वह नहीं है जो सबसे जटिल कोड लिखता है, बल्कि वह है जो सबसे सरल और समझने योग्य कोड लिखता है, ताकि भविष्य में उसे डिबग करना आसान हो।",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 1588.348584002233,
+   "total_ms": 2913.275833998341,
+   "usage": {
+    "calls": 1,
+    "in": 32,
+    "out": 637,
+    "models": [
+     "gemini-3.1-flash-lite"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer quotes the 'twice as hard' claim and the 'not smart enough to debug' conclusion about overly clever code, and it adds no contradictory claims.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-multilingual-6",
+   "category": "multilingual",
+   "answer": "ఈ టూల్స్ (Tools) అన్నీ లినక్స్ (Linux) సిస్టమ్ అడ్మినిస్ట్రేషన్ మరియు డెవలప్‌మెంట్‌లో చాలా ముఖ్యమైనవి. వీటిని ఎందుకు ఉపయోగిస్తారో కింద వివరంగా చూడండి:\n\n### 1. strace (System Trace)\n**ఎందుకు వాడతారు?**\nఒక ప్రోగ్రామ్ (Process) రన్ అవుతున్నప్పుడు, అది ఆపరేటింగ్ సిస్టమ్‌తో ఎలా మాట్లాడుతుందో చూడటానికి `strace` వాడతారు.\n\n*   **ముఖ్య ఉద్దేశ్యం:** ఒక ప్రోగ్రామ్ ఎందుకు క్రాష్ అవుతోంది? లేదా అది ఏ ఫైల్స్‌ని ఓపెన్ చేస్తోంది? ఏ నెట్‌వర్క్ కనెక్షన్‌లను అడుగుతోంది? అని తెలుసుకోవడానికి ఇది ఉపయోగపడుతుంది.\n*   **ఉదాహరణ:** ఒక ప్రోగ్రామ్ \"Permission Denied\" అని ఎర్రర్ ఇస్తుంటే, అది ఏ ఫైల్‌ని ఓపెన్ చేయడానికి ట్రై చేస్తుందో `strace` ద్వారా మనం చూడవచ్చు.\n\n### 2. tcpdump\n**ఎందుకు వాడతారు?**\nఇది నెట్‌వర్క్ ట్రాఫిక్‌ను విశ్లేషించడానికి (Network Packet Analyzer) వాడే టూల్.\n\n*   **ముఖ్య ఉద్దేశ్యం:** మీ కంప్యూటర్ లేదా సర్వర్‌లోకి వస్తున్న, బయటకు వెళ్తున్న నెట్‌వర్క్ ప్యాకెట్లను (Data packets) ఇది క్యాప్చర్ చేస్తుంది.\n*   **ఉదాహరణ:** మీ సర్వర్‌లో నెట్‌వర్క్ స్లోగా ఉందా? లేదా ఏదైనా అనవసరమైన ట్రాఫిక్ వస్తుందా? అని తెలుసుకోవడానికి `tcpdump` ద్వారా ఆ ప్యాకెట్లను చూసి, సమస్యను గుర్తించవచ్చు.\n\n### 3. perf (Performance Counters)\n**ఎందుకు వాడతారు?**\nఇది లినక్స్ సిస్టమ్ యొక్క పర్ఫార్మెన్స్ (Performance) ని అనలైజ్ చేయడానికి వాడే ఒక పవర్‌ఫుల్ టూల్.\n\n*   **ముఖ్య ఉద్దేశ్యం:** మీ సిస్టమ్‌లో CPU, మెమరీ, మరియు ఇతర హార్డ్‌వేర్ వనరులు ఎలా వాడుకోబడుతున్నాయో ఇది లోతుగా విశ్లేషిస్తుంది. ఏ ఫంక్షన్ ఎక్కువ CPUని వాడుతుందో, ఎక్కడ బాటిల్‌నెక్ (Bottleneck) ఉందో ఇది చెబుతుంది.\n*   **ఉదాహరణ:** ఒక సాఫ్ట్‌వేర్ అప్లికేషన్ చాలా స్లోగా రన్ అవుతుంటే, కోడ్‌లో ఏ భాగం ఎక్కువ టైమ్ తీసుకుంటుందో (Profiling) తెలుసుకోవడానికి `perf` వాడతారు.\n\n---\n\n**క్లుప్తంగా చెప్పాలంటే:**\n\n*   **strace:** ప్రోగ్రామ్ ఏం చేస్తోంది? (System calls)\n*   **tcpdump:** నెట్‌వర్క్‌లో ఏం జరుగుతోంది? (Network packets)\n*   **perf:** సిస్టమ్ పర్ఫార్మెన్స్ ఎలా ఉంది? (CPU/Hardware usage)\n\nమీరు ఏదైనా సాఫ్ట్‌వేర్ డెవలప్‌మెంట్ లేదా సిస్టమ్ ట్రబుల్షూటింగ్ చేస్తున్నప్పుడు ఈ మూడు టూల్స్ చాలా బాగా ఉపయోగపడతాయి.",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 4228.098624997074,
+   "total_ms": 6132.212999989861,
+   "usage": {
+    "calls": 1,
+    "in": 35,
+    "out": 821,
+    "models": [
+     "gemini-3.1-flash-lite"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer says strace shows how a process talks to the OS (system calls), tcpdump captures network packets, and perf is a Linux performance analysis tool, with nothing contradicting the reference.",
+    "model": "claude-haiku-5-5"
+   }
+  }
+ ]
+}

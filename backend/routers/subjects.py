@@ -29,10 +29,10 @@ from fastapi import APIRouter, Depends, File, Form, HTTPException, Request, Uplo
 from pydantic import BaseModel, Field
 from starlette.concurrency import run_in_threadpool
 
-from backend.auth import current_owner
-from backend.documents import list_subjects
-from backend import prefs
-from backend.schemas import AddSubjectResponse, PdfInfo, PdfsResponse, SubjectsResponse
+from backend.core.auth import current_owner
+from backend.core.schemas import AddSubjectResponse, PdfInfo, PdfsResponse, SubjectsResponse
+from backend.rag.documents import list_subjects
+from backend.services import prefs
 from backend.services import subjects as subjects_service
 from backend.services import uploads as uploads_service
 from backend.services.subjects import SubjectError

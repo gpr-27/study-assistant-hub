@@ -13,10 +13,11 @@ from fastapi import APIRouter, Depends, HTTPException, Path, Query
 from fastapi.responses import PlainTextResponse
 from pydantic import BaseModel, Field
 
-from backend import db, privacy
-from backend.auth import current_owner
+from backend.core import privacy
+from backend.core.auth import current_owner
 from backend.services import deckio, grading, srs
 from backend.services.deckio import MAX_CARDS_PER_DECK, MAX_DECKS_PER_OWNER, MAX_IMPORT
+from backend.storage import db
 
 router = APIRouter(prefix="/api/flashcards/decks", tags=["flashcard-decks"])
 

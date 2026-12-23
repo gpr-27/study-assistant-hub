@@ -1,0 +1,208 @@
+{
+ "name": "study-assistant-rag-benchmark",
+ "version": "1.0.0",
+ "created": "2026-12-23",
+ "total": 120,
+ "splits": {
+  "development": {
+   "file": "development.json",
+   "sha256": "a5fa7b4ea705901b86607dcd793cbfcaa18ac51aa5de44547297155d0001c0c5",
+   "questions": 40,
+   "answerable": 32,
+   "by_subject": {
+    "Mathematics": 20,
+    "Operating System": 20
+   },
+   "by_category": {
+    "ambiguous": 4,
+    "compare": 4,
+    "false_premise": 4,
+    "followup": 4,
+    "multi": 4,
+    "multilingual": 4,
+    "near_miss": 4,
+    "numeric": 4,
+    "out_of_scope": 4,
+    "single": 4
+   },
+   "by_difficulty": {
+    "easy": 11,
+    "hard": 10,
+    "medium": 19
+   }
+  },
+  "validation": {
+   "file": "validation.json",
+   "sha256": "8206d2e38acf76962d7e4abe6e37aac08868107900109acce5b7d0e8f53f8369",
+   "questions": 20,
+   "answerable": 16,
+   "by_subject": {
+    "Mathematics": 10,
+    "Operating System": 10
+   },
+   "by_category": {
+    "ambiguous": 2,
+    "compare": 2,
+    "false_premise": 2,
+    "followup": 2,
+    "multi": 2,
+    "multilingual": 2,
+    "near_miss": 2,
+    "numeric": 2,
+    "out_of_scope": 2,
+    "single": 2
+   },
+   "by_difficulty": {
+    "easy": 5,
+    "hard": 5,
+    "medium": 10
+   }
+  },
+  "held_out": {
+   "file": "held_out.json",
+   "sha256": "cbfc26ac9c89f3f12e79fa4a1d81310910fe988d6cedfa5a2594fecdfbd22750",
+   "questions": 60,
+   "answerable": 48,
+   "by_subject": {
+    "Mathematics": 30,
+    "Operating System": 30
+   },
+   "by_category": {
+    "ambiguous": 6,
+    "compare": 6,
+    "false_premise": 6,
+    "followup": 6,
+    "multi": 6,
+    "multilingual": 6,
+    "near_miss": 6,
+    "numeric": 6,
+    "out_of_scope": 6,
+    "single": 6
+   },
+   "by_difficulty": {
+    "easy": 12,
+    "hard": 18,
+    "medium": 30
+   }
+  }
+ },
+ "source_chunks_sha256": {
+  "Mathematics": "e08e0e3a5fd1e0e534ae241e9057a6cc3ae86f2eb4d85e5584997480693d8fd3",
+  "Operating System": "cfb6df3c985e69d61f8e5214183959a03d7d1aa02fcba784ecd643a885e0d9d7"
+ },
+ "absent_terms": {
+  "math-out-of-scope-1": [
+   "romeo",
+   "juliet",
+   "shakespeare"
+  ],
+  "math-out-of-scope-2": [
+   "rice",
+   "cook",
+   "basmati"
+  ],
+  "math-out-of-scope-3": [
+   "tide",
+   "ocean",
+   "moon"
+  ],
+  "math-out-of-scope-4": [
+   "supply",
+   "demand",
+   "economics"
+  ],
+  "math-out-of-scope-5": [
+   "goa",
+   "trip",
+   "travel"
+  ],
+  "math-out-of-scope-6": [
+   "india",
+   "prime minister",
+   "nehru",
+   "1947"
+  ],
+  "math-near-miss-1": [
+   "rank",
+   "echelon"
+  ],
+  "math-near-miss-2": [
+   "poisson"
+  ],
+  "math-near-miss-3": [
+   "cramer",
+   "determinant",
+   "linear equation"
+  ],
+  "math-near-miss-4": [
+   "covariance",
+   "correlation"
+  ],
+  "math-near-miss-5": [
+   "z-score",
+   "normal distribution",
+   "gaussian"
+  ],
+  "math-near-miss-6": [
+   "cayley",
+   "hamilton",
+   "characteristic equation"
+  ],
+  "os-out-of-scope-1": [
+   "fever",
+   "medicine",
+   "paracetamol"
+  ],
+  "os-out-of-scope-2": [
+   "mona",
+   "painted",
+   "da vinci"
+  ],
+  "os-out-of-scope-3": [
+   "boiling",
+   "ethanol"
+  ],
+  "os-out-of-scope-4": [
+   "world war",
+   "1914"
+  ],
+  "os-out-of-scope-5": [
+   "workout",
+   "weight",
+   "exercise"
+  ],
+  "os-out-of-scope-6": [
+   "offside",
+   "football"
+  ],
+  "os-near-miss-1": [
+   "thrash"
+  ],
+  "os-near-miss-2": [
+   "c-scan",
+   "scan ",
+   "elevator",
+   "disk head"
+  ],
+  "os-near-miss-3": [
+   "dining",
+   "philosopher",
+   "monitor construct"
+  ],
+  "os-near-miss-4": [
+   "tlb",
+   "translation look",
+   "page table"
+  ],
+  "os-near-miss-5": [
+   "raid",
+   "mirroring",
+   "parity"
+  ],
+  "os-near-miss-6": [
+   "inode",
+   "i-node",
+   "file control block"
+  ]
+ }
+}

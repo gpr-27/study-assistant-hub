@@ -6,5 +6,5 @@
     grounding.py  numbered context blocks, grounding prompts, citation verification
 
 The orchestration (adaptive LLM step, tool-style re-search, SSE steps) lives in
-``backend.agentic_rag``. Nothing here calls an LLM.
+``backend.rag.agentic_rag``. Nothing here calls an LLM.
 """

@@ -4,7 +4,7 @@ from __future__ import annotations
 from fastapi import HTTPException, UploadFile
 from starlette.concurrency import run_in_threadpool
 
-from backend.documents import extract_pdf_text
+from backend.rag.documents import PdfTooLongError, extract_pdf_text
 from backend.services._gen import MAX_NAME_CHARS, MAX_UPLOAD_BYTES
 
 
@@ -24,6 +24,8 @@ async def read_pdf_upload(file: UploadFile) -> tuple[str, str]:
         raise HTTPException(status_code=415, detail="Please upload a PDF file.")
     try:
         text = await run_in_threadpool(extract_pdf_text, data)
+    except PdfTooLongError as exc:
+        raise HTTPException(status_code=413, detail=str(exc)) from exc
     except Exception as exc:  # noqa: BLE001 — corrupt/encrypted PDF -> a clean 422, never a 500
         raise HTTPException(status_code=422, detail="That PDF could not be read.") from exc
     if not text or not text.strip():

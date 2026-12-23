@@ -13,17 +13,16 @@ from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, Upload
 from pydantic import BaseModel, Field
 from starlette.concurrency import run_in_threadpool
 
-from backend import db
-from backend import privacy
-from backend.auth import current_owner
-from backend.documents import read_pdf
-from backend.routers._common import model_of, read_pdf_upload, require_text, require_topic
-from backend.schemas import (
+from backend.core import privacy
+from backend.core.auth import current_owner
+from backend.core.schemas import (
     Flashcard,
     FlashcardsRequest,
     FlashcardsResponse,
     FlashcardsTopicRequest,
 )
+from backend.rag.documents import read_pdf
+from backend.routers._common import model_of, read_pdf_upload, require_text, require_topic
 from backend.services import attempts, grading, srs
 from backend.services.flashcards import (
     MAX_CARDS,
@@ -32,6 +31,7 @@ from backend.services.flashcards import (
     make_flashcards_from_topic,
     make_typed_cards,
 )
+from backend.storage import db
 
 router = APIRouter(prefix="/api/flashcards", tags=["flashcards"])
 

@@ -4,11 +4,8 @@
    inline widgets, teach-back and flashcard reviews, so every surface marks (POST /api/grade) and
    shows results the same way.
 
-     GradeUI.newId()                                   -> client attempt id (idempotency key)
      GradeUI.gradeInto(container, payload, opts)       -> POST /grade, then render the result (loading / error+Retry)
      GradeUI.renderResult(container, result, opts)     -> the result component
-     GradeUI.runPaper(container, rawItems, meta, opts) -> a one-page practice paper that grades itself
-     GradeUI.toMarkdown(result)                        -> string (export)
 
    opts: { payload, onNew, newLabel, onStudyWeak(topics), items (raw signed items for "retry wrong"), compact }
    Scoped classes: gr-*. Design tokens only; no globals restyled. Results are announced via aria-live.
@@ -376,5 +373,5 @@
     return paper;
   }
 
-  window.GradeUI = { newId, gradeInto, renderResult, runPaper, toMarkdown };
+  window.GradeUI = { gradeInto, renderResult };
 })();

@@ -10,7 +10,7 @@ _ROOT = str(Path(__file__).resolve().parent.parent)
 if _ROOT not in sys.path:  # the repo root holds the `backend` package
     sys.path.insert(0, _ROOT)
 
-from backend import prewarm as _prewarm  # noqa: E402  (stdlib-only; stamps T0 = start of our import work)
+from backend.core import prewarm as _prewarm  # noqa: E402  (stdlib-only; stamps T0 = start of our import work)
 
 _prewarm.start()   # Mongo connect / JWKS / index preload overlap the (slow) fastapi + router imports below
 

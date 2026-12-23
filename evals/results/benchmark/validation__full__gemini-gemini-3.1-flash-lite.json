@@ -1,0 +1,1330 @@
+{
+ "date": "2026-12-23",
+ "config": "full",
+ "model": "gemini:gemini-3.1-flash-lite",
+ "dataset_version": "1.0.0",
+ "temperature": 0.3,
+ "rows": [
+  {
+   "id": "math-single-3",
+   "category": "single",
+   "answer": "No, having the same number of rows and columns (the same order) is not enough to say two matrices are equal.\n\nAccording to your notes, two matrices $A = [a_{ij}]$ and $B = [b_{ij}]$ are only considered equal if they satisfy two conditions:\n1. They are of the same order.\n2. Each element of $A$ is equal to the corresponding element of $B$ (meaning $a_{ij} = b_{ij}$ for all $i$ and $j$) [1].\n\nTherefore, even if both matrices are $3 \\times 2$, they are only equal if every single entry in the first matrix matches the entry in the exact same position in the second matrix.",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-1.pdf",
+     1,
+     3
+    ],
+    [
+     "Lec-1.pdf",
+     20,
+     22
+    ],
+    [
+     "Lec-2.pdf",
+     28,
+     28
+    ]
+   ],
+   "cited": [
+    1
+   ],
+   "abstained": false,
+   "ttft_ms": 4122.739457990974,
+   "total_ms": 4696.835333001218,
+   "hit8": true,
+   "recall8": 1.0,
+   "cite_total": 1,
+   "cite_valid": 1,
+   "confidence": 0.765,
+   "usage": {
+    "calls": 1,
+    "in": 4340,
+    "out": 781,
+    "models": [
+     "gemini-3.1-flash-lite"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer says same order is not enough and that every corresponding entry must match, matching both key points with no contradiction.",
+    "model": "claude-haiku-5-5"
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "unsupported": [],
+    "n_claims": 4,
+    "relevance": 5,
+    "completeness": 5,
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-multi-3",
+   "category": "multi",
+   "answer": "Yes, the experiment of tossing a coin three times is considered to have a binomial distribution [1].\n\nTo determine if it fits, we can check it against the conditions for **Bernoulli trials** [2], which are required for a binomial distribution:\n\n*   **Finite number of trials:** Yes, there are three tosses [1].\n*   **Independent trials:** Yes, the trials are independent of each other [1].\n*   **Exactly two outcomes:** Yes, each trial results in either success or failure (e.g., heads or tails) [2].\n*   **Constant probability:** Yes, the probability of success (or failure) remains the same in each trial [2].\n\nFor a fair coin, the parameters are:\n*   **$n = 3$** (the number of trials/tosses) [1].\n*   **$p = 0.5$** (the probability of success, such as getting a head, in a single trial). While the notes do not explicitly state $p=0.5$ for a fair coin, they define the binomial distribution with parameters $n$ and $p$, where $q = 1 - p$ [2].",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-2.pdf",
+     13,
+     16
+    ],
+    [
+     "Lec-2.pdf",
+     3,
+     5
+    ],
+    [
+     "Lec-2.pdf",
+     18,
+     18
+    ],
+    [
+     "Lec-2.pdf",
+     21,
+     21
+    ],
+    [
+     "Lec-2.pdf",
+     10,
+     10
+    ]
+   ],
+   "cited": [
+    1,
+    2
+   ],
+   "abstained": false,
+   "ttft_ms": 2190.283082993119,
+   "total_ms": 3040.5334160022903,
+   "hit8": true,
+   "recall8": 1.0,
+   "cite_total": 8,
+   "cite_valid": 8,
+   "confidence": 0.551,
+   "usage": {
+    "calls": 1,
+    "in": 5199,
+    "out": 406,
+    "models": [
+     "gemini-3.1-flash-lite"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer covers finite independent trials, two outcomes with constant probability, and n = 3 with p = 0.5, with nothing contradicting the reference.",
+    "model": "claude-haiku-5-5"
+   },
+   "judge": {
+    "faithfulness": 0.75,
+    "unsupported": [
+     "Bernoulli trials' conditions are required for a binomial distribution.",
+     "The coin tosses are independent of each other."
+    ],
+    "n_claims": 9,
+    "relevance": 5,
+    "completeness": 4,
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-compare-3",
+   "category": "compare",
+   "answer": "No, rectangular matrices cannot be inverted. Your notes explicitly state that a rectangular matrix does not possess an inverse [1].\n\nHere is the breakdown of why:\n\n*   **Definition:** For a matrix $A$ to be invertible, there must exist another matrix $B$ such that $AB = BA = I_m$ (where $I_m$ is the identity matrix) [1].\n*   **Requirement:** For the products $AB$ and $BA$ to be defined and equal, both $A$ and $B$ must be square matrices of the same order [1].",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-1.pdf",
+     1,
+     4
+    ],
+    [
+     "Lec-1.pdf",
+     21,
+     22
+    ],
+    [
+     "Lec-1.pdf",
+     10,
+     10
+    ],
+    [
+     "Lec-2.pdf",
+     28,
+     28
+    ]
+   ],
+   "cited": [
+    1
+   ],
+   "abstained": false,
+   "ttft_ms": 4297.297083001467,
+   "total_ms": 4803.909207999823,
+   "hit8": true,
+   "recall8": 1.0,
+   "cite_total": 3,
+   "cite_valid": 3,
+   "confidence": 0.579,
+   "usage": {
+    "calls": 1,
+    "in": 4891,
+    "out": 1104,
+    "models": [
+     "gemini-3.1-flash-lite"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer states rectangular matrices cannot be inverted and gives the AB = BA = I definition with the same-order square requirement, which implies square matrices can have an inverse, though it doesn't say so outright.",
+    "model": "claude-haiku-5-5"
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "unsupported": [],
+    "n_claims": 4,
+    "relevance": 5,
+    "completeness": 4,
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-followup-3",
+   "category": "followup",
+   "answer": "When the conditions for Bernoulli trials are met, the random variable $X$ (representing the number of successes) follows a **binomial distribution** [1].\n\nThe probability of getting exactly $r$ successes is calculated using this formula:\n\n**$P(X = r) = ^nC_r p^r q^{n–r}$** [1]\n\nHere is what the variables mean:\n*   **$n$**: The total number of trials [1].\n*   **$p$**: The probability of success in a single trial [1].\n*   **$q$**: The probability of failure, which is calculated as $1 - p$ [1].\n*   **$r$**: The specific number of successes you are looking for (where $r$ can be any integer from $0$ to $n$) [1].",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-2.pdf",
+     2,
+     6
+    ],
+    [
+     "Lec-2.pdf",
+     25,
+     27
+    ],
+    [
+     "Lec-2.pdf",
+     13,
+     14
+    ],
+    [
+     "Lec-2.pdf",
+     16,
+     16
+    ],
+    [
+     "Lec-2.pdf",
+     8,
+     8
+    ]
+   ],
+   "cited": [
+    1
+   ],
+   "abstained": false,
+   "ttft_ms": 4034.574582998175,
+   "total_ms": 4753.303290999611,
+   "hit8": true,
+   "recall8": 1.0,
+   "cite_total": 6,
+   "cite_valid": 6,
+   "confidence": 0.631,
+   "usage": {
+    "calls": 1,
+    "in": 6132,
+    "out": 1105,
+    "models": [
+     "gemini-3.1-flash-lite"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer gives P(X = r) = nCr p^r q^(n-r) and defines q = 1 - p, matching both key points with no contradictions.",
+    "model": "claude-haiku-5-5"
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "unsupported": [],
+    "n_claims": 6,
+    "relevance": 5,
+    "completeness": 4,
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-ambiguous-3",
+   "category": "ambiguous",
+   "answer": "In your notes, the \"little dash\" after $A$ (written as $A'$) denotes the **transpose** of a matrix [1].\n\nSpecifically, if $A = [a_{ij}]$ is an $m \\times n$ matrix, the transpose $A'$ (also denoted as $A^T$) is the matrix obtained by interchanging the rows and columns of $A$, resulting in an $n \\times m$ matrix [1].",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-1.pdf",
+     1,
+     5
+    ],
+    [
+     "Lec-1.pdf",
+     10,
+     12
+    ],
+    [
+     "Lec-1.pdf",
+     7,
+     7
+    ],
+    [
+     "Lec-2.pdf",
+     3,
+     3
+    ],
+    [
+     "Lec-2.pdf",
+     21,
+     21
+    ]
+   ],
+   "cited": [
+    1
+   ],
+   "abstained": false,
+   "ttft_ms": 2465.0567909993697,
+   "total_ms": 2797.7923750004265,
+   "hit8": true,
+   "recall8": 0.5,
+   "cite_total": 2,
+   "cite_valid": 2,
+   "confidence": 0.365,
+   "usage": {
+    "calls": 1,
+    "in": 5841,
+    "out": 245,
+    "models": [
+     "gemini-3.1-flash-lite"
+    ]
+   },
+   "grade": {
+    "coverage": 0.5,
+    "contradiction": false,
+    "correct": false,
+    "why": "The answer correctly gives the matrix transpose meaning but omits the probability complement meaning, which it neither states nor contradicts.",
+    "model": "claude-haiku-5-5"
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "unsupported": [],
+    "n_claims": 4,
+    "relevance": 5,
+    "completeness": 4,
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-numeric-3",
+   "category": "numeric",
+   "answer": "To calculate the probability that there are exactly 2 girls on the committee given that there is at least one girl, we can use the conditional probability formula $P(B | A)$, where:\n\n*   **Event A** is the event that at least one girl is chosen.\n*   **Event B** is the event that exactly 2 girls are chosen.\n\n**1. Calculate P(A):**\nSince **A** is the event that at least one girl is chosen, **A'** (the complement) is the event that no girls are chosen (meaning all 4 students are boys).\n*   The total number of ways to choose 4 students from 12 (8 boys + 4 girls) is $^{12}C_4 = 495$ [1].\n*   The number of ways to choose 4 boys from 8 is $^8C_4 = 70$ [1].\n*   $P(A') = \\frac{70}{495} = \\frac{14}{99}$ [1].\n*   Therefore, $P(A) = 1 - P(A') = 1 - \\frac{14}{99} = \\frac{85}{99}$ [1].\n\n**2. Calculate P(A ∩ B):**\nThis represents the event of choosing exactly 2 girls and 2 boys.\n*   The number of ways to choose 2 girls from 4 and 2 boys from 8 is $^4C_2 \\times ^8C_2 = 6 \\times 28 = 168$ [1].\n*   $P(A \\cap B) = \\frac{168}{495} = \\frac{56}{165}$ [1].\n\n**3. Calculate P(B | A):**\nUsing the formula $P(B | A) = \\frac{P(A \\cap B)}{P(A)}$:\n*   $P(B | A) = \\frac{56/165}{85/99} = \\frac{56}{165} \\times \\frac{99}{85} = \\frac{168}{425}$ [1].\n\nThe probability that there are exactly 2 girls on the committee, given that there is at least one girl, is **168/425** [1].",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-2.pdf",
+     5,
+     8
+    ],
+    [
+     "Lec-2.pdf",
+     24,
+     26
+    ],
+    [
+     "Lec-2.pdf",
+     14,
+     14
+    ],
+    [
+     "Lec-2.pdf",
+     28,
+     28
+    ],
+    [
+     "Lec-2.pdf",
+     18,
+     18
+    ]
+   ],
+   "cited": [
+    1
+   ],
+   "abstained": false,
+   "ttft_ms": 2710.0094579946017,
+   "total_ms": 4241.307249991223,
+   "hit8": true,
+   "recall8": 1.0,
+   "cite_total": 8,
+   "cite_valid": 8,
+   "confidence": 0.886,
+   "usage": {
+    "calls": 1,
+    "in": 4865,
+    "out": 680,
+    "models": [
+     "gemini-3.1-flash-lite"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer states P(at least one girl) = 85/99, P(2 girls and 2 boys) = 56/165, and the final result 168/425, all matching the reference.",
+    "model": "claude-haiku-5-5"
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "unsupported": [],
+    "n_claims": 10,
+    "relevance": 5,
+    "completeness": 5,
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-out-of-scope-3",
+   "category": "out_of_scope",
+   "answer": "I couldn't find this in your notes. The provided documents focus on matrix algebra (definitions, types, operations) and probability theory (conditional probability, random variables, distributions).",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-1.pdf",
+     1,
+     2
+    ],
+    [
+     "Lec-2.pdf",
+     18,
+     20
+    ],
+    [
+     "Lec-2.pdf",
+     1,
+     3
+    ],
+    [
+     "Lec-2.pdf",
+     14,
+     14
+    ],
+    [
+     "Lec-2.pdf",
+     12,
+     12
+    ],
+    [
+     "Lec-2.pdf",
+     26,
+     26
+    ],
+    [
+     "Lec-1.pdf",
+     3,
+     3
+    ]
+   ],
+   "cited": [],
+   "abstained": true,
+   "ttft_ms": 11883.712708004168,
+   "total_ms": 12381.046333000995,
+   "hit8": null,
+   "recall8": null,
+   "cite_total": 0,
+   "cite_valid": 0,
+   "confidence": 0.059,
+   "usage": {
+    "calls": 1,
+    "in": 4713,
+    "out": 166,
+    "models": [
+     "gemini-3.1-flash-lite"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer says the notes don't contain this, matching the reference, and gives no tide explanation attributed to the notes.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-near-miss-3",
+   "category": "near_miss",
+   "answer": "I couldn't find this in your notes. The provided passages cover various matrix operations—such as addition, multiplication, finding inverses, and properties of symmetric or skew-symmetric matrices—but they do not mention Cramer's rule.\n\nFrom general knowledge (not from your notes): Cramer's rule is a method used to solve a system of linear equations that has the same number of equations as unknowns. It calculates the values of the variables by using determinants of the coefficient matrix and matrices formed by replacing the columns of the coefficient matrix with the column vector of constants.",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-1.pdf",
+     12,
+     15
+    ],
+    [
+     "Lec-1.pdf",
+     4,
+     5
+    ],
+    [
+     "Lec-1.pdf",
+     7,
+     7
+    ],
+    [
+     "Lec-1.pdf",
+     20,
+     21
+    ],
+    [
+     "Lec-2.pdf",
+     7,
+     7
+    ]
+   ],
+   "cited": [],
+   "abstained": true,
+   "ttft_ms": 3868.2697500044014,
+   "total_ms": 4382.004416009295,
+   "hit8": null,
+   "recall8": null,
+   "cite_total": 0,
+   "cite_valid": 0,
+   "confidence": 0.356,
+   "usage": {
+    "calls": 1,
+    "in": 6067,
+    "out": 1048,
+    "models": [
+     "gemini-3.1-flash-lite"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer states the notes do not cover Cramer's rule and explicitly labels its general-knowledge explanation as not coming from the notes, matching both key points and not contradicting the reference.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-false-premise-3",
+   "category": "false_premise",
+   "answer": "I couldn't find this in your notes. In fact, your notes state that not every square matrix has an inverse [1].\n\nSpecifically, the notes mention the following regarding the existence of an inverse:\n\n*   **Invertibility:** A square matrix $A$ is invertible if there exists a matrix $B$ such that $AB = BA = I_m$ [1].\n*   **Existence:** When finding an inverse using elementary row or column operations, if you obtain all zeros in one or more rows of the matrix $A$ on the left-hand side, then $A^{-1}$ does not exist [1].\n\nRegarding methods, the notes describe finding the inverse using **elementary row or column operations** [1]. They do not compare these methods to determine which is \"fastest.\"",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-1.pdf",
+     3,
+     6
+    ],
+    [
+     "Lec-1.pdf",
+     16,
+     19
+    ],
+    [
+     "Lec-1.pdf",
+     21,
+     22
+    ]
+   ],
+   "cited": [
+    1
+   ],
+   "abstained": true,
+   "ttft_ms": 12146.430207998492,
+   "total_ms": 12730.304666998563,
+   "hit8": true,
+   "recall8": 1.0,
+   "cite_total": 4,
+   "cite_valid": 4,
+   "confidence": 0.644,
+   "usage": {
+    "calls": 1,
+    "in": 5278,
+    "out": 341,
+    "models": [
+     "gemini-3.1-flash-lite"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer rejects the premise that every square matrix has an inverse and states that a matrix with an all-zero row on the left-hand side has no inverse, matching both key points.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-multilingual-3",
+   "category": "multilingual",
+   "answer": "Nahi, agar **AB = AC** ho, to yeh hamesha zaroori nahi hai ki **B = C** ho.\n\nAapke notes mein Example 19 ke antargat yeh spasht kiya gaya hai ki \"AB = AC ⇒ B = C\" ek **False** (galat) kathan hai [3]. Iske alawa, notes mein yeh bhi bataya gaya hai ki agar A = B ho, to AC = BC hota hai, lekin iska ulta (converse) hamesha sahi nahi hota [2].",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-1.pdf",
+     22,
+     22
+    ],
+    [
+     "Lec-1.pdf",
+     2,
+     3
+    ],
+    [
+     "Lec-1.pdf",
+     10,
+     12
+    ],
+    [
+     "Lec-1.pdf",
+     14,
+     14
+    ],
+    [
+     "Lec-1.pdf",
+     16,
+     16
+    ],
+    [
+     "Lec-1.pdf",
+     4,
+     4
+    ]
+   ],
+   "cited": [
+    2,
+    3
+   ],
+   "abstained": false,
+   "ttft_ms": 3691.2631250015693,
+   "total_ms": 4178.854290992604,
+   "hit8": true,
+   "recall8": 1.0,
+   "cite_total": 2,
+   "cite_valid": 2,
+   "confidence": 0.498,
+   "usage": {
+    "calls": 1,
+    "in": 4608,
+    "out": 921,
+    "models": [
+     "gemini-3.1-flash-lite"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer states clearly in Hinglish that B = C need not hold when AB = AC, matching key point 1, and nothing contradicts the reference.",
+    "model": "claude-haiku-5-5"
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "unsupported": [],
+    "n_claims": 4,
+    "relevance": 5,
+    "completeness": 4,
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-single-3",
+   "category": "single",
+   "answer": "This is known as **privilege escalation** [1]. It allows a user to change to an effective ID that possesses more rights than their original one [1].",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-1.pdf",
+     43,
+     45
+    ],
+    [
+     "Lec-1.pdf",
+     67,
+     68
+    ],
+    [
+     "Lec-2.pdf",
+     23,
+     27
+    ],
+    [
+     "Lec-1.pdf",
+     29,
+     31
+    ],
+    [
+     "Lec-2.pdf",
+     43,
+     43
+    ],
+    [
+     "Lec-2.pdf",
+     11,
+     11
+    ]
+   ],
+   "cited": [
+    1
+   ],
+   "abstained": false,
+   "ttft_ms": 3085.446166995098,
+   "total_ms": 3187.653417000547,
+   "hit8": true,
+   "recall8": 1.0,
+   "cite_total": 2,
+   "cite_valid": 2,
+   "confidence": 0.638,
+   "usage": {
+    "calls": 1,
+    "in": 2314,
+    "out": 609,
+    "models": [
+     "gemini-3.1-flash-lite"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer names 'privilege escalation' as the term and describes switching to an effective ID with more rights, matching the reference and key point 1.",
+    "model": "claude-haiku-5-5"
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "unsupported": [],
+    "n_claims": 2,
+    "relevance": 5,
+    "completeness": 3,
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-multi-3",
+   "category": "multi",
+   "answer": "Modern operating systems often use **Hybrid Systems** to combine different structural approaches to meet specific needs like performance, security, and usability [1].\n\n*   **Windows:** This system is primarily **monolithic**, but it also incorporates a **microkernel** to support different \"subsystem personalities\" [1].\n*   **macOS:** This is a **hybrid** and **layered** system [1]. It features the **Aqua UI** and the **Cocoa programming environment** [1]. Its kernel is constructed from a combination of the **Mach microkernel** and **BSD Unix** parts, along with an **I/O kit** and dynamically loadable modules called **kernel extensions** [1].",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-2.pdf",
+     37,
+     44
+    ],
+    [
+     "Lec-1.pdf",
+     29,
+     29
+    ],
+    [
+     "Lec-1.pdf",
+     68,
+     68
+    ],
+    [
+     "Lec-1.pdf",
+     7,
+     7
+    ],
+    [
+     "Lec-1.pdf",
+     51,
+     51
+    ]
+   ],
+   "cited": [
+    1
+   ],
+   "abstained": false,
+   "ttft_ms": 3617.9250410059467,
+   "total_ms": 4039.9022080091527,
+   "hit8": true,
+   "recall8": 1.0,
+   "cite_total": 5,
+   "cite_valid": 5,
+   "confidence": 0.621,
+   "usage": {
+    "calls": 1,
+    "in": 2000,
+    "out": 1060,
+    "models": [
+     "gemini-3.1-flash-lite"
+    ]
+   },
+   "grade": {
+    "coverage": 0.6666666666666666,
+    "contradiction": false,
+    "correct": false,
+    "why": "The answer states Windows is primarily monolithic with a microkernel for subsystem personalities, and macOS's kernel combines Mach, BSD parts, the I/O kit and kernel extensions, matching points 1 and 2 without contradiction; point 3 (Mach as a microkernel example) is only implied by calling it the '",
+    "model": "claude-haiku-5-5"
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "unsupported": [],
+    "n_claims": 6,
+    "relevance": 5,
+    "completeness": 4,
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-compare-3",
+   "category": "compare",
+   "answer": "The primary difference between **emulation** and **virtualization** lies in how they handle the underlying hardware and the code being executed:\n\n*   **Emulation:** This is used when the source CPU type is different from the target CPU type (for example, running PowerPC software on an Intel x86 processor) [1]. Because the hardware architectures do not match, the system must translate or interpret the instructions, which is generally the slowest method [1].\n*   **Virtualization:** This involves an operating system that is natively compiled for the CPU, running guest operating systems that are also natively compiled for that same CPU [1]. Because the guest OS runs natively on the hardware, it does not require the same type of translation as emulation [1].\n\nIn short, **virtualization** relies on native compatibility with the CPU, whereas **emulation** is required when the hardware architectures are different [1].",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-1.pdf",
+     44,
+     47
+    ],
+    [
+     "Lec-1.pdf",
+     67,
+     68
+    ],
+    [
+     "Lec-2.pdf",
+     37,
+     37
+    ],
+    [
+     "Lec-1.pdf",
+     63,
+     63
+    ],
+    [
+     "Lec-1.pdf",
+     9,
+     9
+    ]
+   ],
+   "cited": [
+    1
+   ],
+   "abstained": false,
+   "ttft_ms": 12665.26912500558,
+   "total_ms": 13261.484167000162,
+   "hit8": true,
+   "recall8": 1.0,
+   "cite_total": 5,
+   "cite_valid": 5,
+   "confidence": 0.739,
+   "usage": {
+    "calls": 1,
+    "in": 2117,
+    "out": 331,
+    "models": [
+     "gemini-3.1-flash-lite"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer states that emulation is used when source and target CPU types differ and is slowest, and that virtualization relies on natively compiled OS and guests on the same CPU, matching the reference.",
+    "model": "claude-haiku-5-5"
+   },
+   "judge": {
+    "faithfulness": 0.8571428571428571,
+    "unsupported": [
+     "Because the hardware architectures do not match, the system must translate or interpret the instructions."
+    ],
+    "n_claims": 7,
+    "relevance": 5,
+    "completeness": 4,
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-followup-3",
+   "category": "followup",
+   "answer": "I couldn't find information in your notes about how a new machine discovers which services are offered by others in a network.\n\nThe provided notes define **Client-Server** computing as a system where \"many systems now servers, responding to requests generated by clients,\" such as compute-server systems (providing interfaces to request services) or file-server systems (providing interfaces to store and retrieve files) [3]. However, the notes do not explain the discovery mechanism for how a client finds these servers.",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-1.pdf",
+     67,
+     69
+    ],
+    [
+     "Lec-1.pdf",
+     3,
+     4
+    ],
+    [
+     "Lec-1.pdf",
+     60,
+     60
+    ],
+    [
+     "Lec-1.pdf",
+     45,
+     45
+    ],
+    [
+     "Lec-1.pdf",
+     29,
+     29
+    ],
+    [
+     "Lec-1.pdf",
+     51,
+     51
+    ],
+    [
+     "Lec-2.pdf",
+     43,
+     43
+    ]
+   ],
+   "cited": [
+    3
+   ],
+   "abstained": true,
+   "ttft_ms": 2604.3897089984966,
+   "total_ms": 3016.5876249957364,
+   "hit8": false,
+   "recall8": 0.0,
+   "cite_total": 1,
+   "cite_valid": 1,
+   "confidence": 0.523,
+   "usage": {
+    "calls": 1,
+    "in": 2271,
+    "out": 240,
+    "models": [
+     "gemini-3.1-flash-lite"
+    ]
+   },
+   "grade": {
+    "coverage": 0.0,
+    "contradiction": false,
+    "correct": false,
+    "why": "The answer says the notes don't explain how a new machine discovers services, so neither the central lookup service (key point 1) nor broadcast discovery (key point 2) is conveyed, and it states nothing contradicting the reference.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-ambiguous-3",
+   "category": "ambiguous",
+   "answer": "In your notes, \"VM\" stands for **Virtual Machine** and is used in two distinct contexts:\n\n*   **As a Runtime Environment:** A VM can be a software environment that allows applications to run. For example, Java uses a VM to contain a running application [2]. Similarly, Android uses the Dalvik virtual machine to execute translated Java bytecode [1].\n*   **As a System for Virtualization:** A VM is also used in the context of virtualization, where an operating system runs within another host operating system [3]. This process is managed by a **Virtual Machine Manager (VMM)**, which provides the necessary virtualization services [3]. Tools like VirtualBox are examples of this type of virtual machine manager [5].",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-2.pdf",
+     47,
+     47
+    ],
+    [
+     "Lec-2.pdf",
+     32,
+     33
+    ],
+    [
+     "Lec-1.pdf",
+     44,
+     46
+    ],
+    [
+     "Lec-1.pdf",
+     9,
+     9
+    ],
+    [
+     "Lec-1.pdf",
+     68,
+     68
+    ],
+    [
+     "Lec-1.pdf",
+     23,
+     23
+    ],
+    [
+     "Lec-1.pdf",
+     4,
+     4
+    ]
+   ],
+   "cited": [
+    1,
+    2,
+    3,
+    5
+   ],
+   "abstained": false,
+   "ttft_ms": 4712.544083988178,
+   "total_ms": 5284.5710839901585,
+   "hit8": true,
+   "recall8": 0.5,
+   "cite_total": 5,
+   "cite_valid": 5,
+   "confidence": 0.838,
+   "usage": {
+    "calls": 1,
+    "in": 2201,
+    "out": 1240,
+    "models": [
+     "gemini-3.1-flash-lite"
+    ]
+   },
+   "grade": {
+    "coverage": 0.3333333333333333,
+    "contradiction": true,
+    "correct": false,
+    "why": "The answer states flatly that VM stands for Virtual Machine, which conflicts with the reference's point that it can also mean virtual memory, and it never mentions virtual memory.",
+    "model": "claude-haiku-5-5"
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "unsupported": [],
+    "n_claims": 7,
+    "relevance": 5,
+    "completeness": 4,
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-numeric-3",
+   "category": "numeric",
+   "answer": "In a multitasking (timesharing) system, the response time should be less than 1 second [1].\n\nThis rapid switching between jobs creates an interactive computing experience, allowing users to interact with each program while it is running [1].",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-1.pdf",
+     29,
+     29
+    ],
+    [
+     "Lec-2.pdf",
+     5,
+     7
+    ],
+    [
+     "Lec-1.pdf",
+     39,
+     41
+    ],
+    [
+     "Lec-1.pdf",
+     65,
+     65
+    ],
+    [
+     "Lec-1.pdf",
+     33,
+     33
+    ],
+    [
+     "Lec-1.pdf",
+     68,
+     68
+    ],
+    [
+     "Lec-1.pdf",
+     60,
+     60
+    ],
+    [
+     "Lec-1.pdf",
+     7,
+     7
+    ]
+   ],
+   "cited": [
+    1
+   ],
+   "abstained": false,
+   "ttft_ms": 4854.934791001142,
+   "total_ms": 5064.879583005677,
+   "hit8": true,
+   "recall8": 1.0,
+   "cite_total": 2,
+   "cite_valid": 2,
+   "confidence": 0.566,
+   "usage": {
+    "calls": 1,
+    "in": 2350,
+    "out": 198,
+    "models": [
+     "gemini-3.1-flash-lite"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer states the response time should be less than 1 second, matching key point 1 and the reference with no contradiction.",
+    "model": "claude-haiku-5-5"
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "unsupported": [],
+    "n_claims": 3,
+    "relevance": 5,
+    "completeness": 3,
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-out-of-scope-3",
+   "category": "out_of_scope",
+   "answer": "I couldn't find this in your notes.",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-1.pdf",
+     6,
+     7
+    ],
+    [
+     "Lec-1.pdf",
+     67,
+     68
+    ],
+    [
+     "Lec-1.pdf",
+     23,
+     27
+    ],
+    [
+     "Lec-2.pdf",
+     52,
+     53
+    ],
+    [
+     "Lec-1.pdf",
+     73,
+     73
+    ]
+   ],
+   "cited": [],
+   "abstained": true,
+   "ttft_ms": 12232.207332999678,
+   "total_ms": 12334.595291002188,
+   "hit8": null,
+   "recall8": null,
+   "cite_total": 0,
+   "cite_valid": 0,
+   "confidence": 0.279,
+   "usage": {
+    "calls": 1,
+    "in": 2386,
+    "out": 152,
+    "models": [
+     "gemini-3.1-flash-lite"
+    ]
+   },
+   "grade": {
+    "coverage": 0.5,
+    "contradiction": false,
+    "correct": false,
+    "why": "The answer says it couldn't find the information in the notes, which does not present an answer as coming from them, but it does not state that the notes don't cover chemistry.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-near-miss-3",
+   "category": "near_miss",
+   "answer": "I couldn't find this in your notes.\n\nFrom general knowledge (not from your notes): The dining philosophers problem is a classic synchronization challenge used to illustrate issues in concurrent computing, such as deadlock and starvation. It is typically solved by implementing resource allocation strategies—such as using semaphores, monitors, or resource hierarchies—to ensure that processes (philosophers) can access shared resources (forks) without blocking each other indefinitely.",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-1.pdf",
+     3,
+     7
+    ],
+    [
+     "Lec-2.pdf",
+     35,
+     37
+    ],
+    [
+     "Lec-1.pdf",
+     40,
+     40
+    ],
+    [
+     "Lec-1.pdf",
+     27,
+     27
+    ],
+    [
+     "Lec-1.pdf",
+     73,
+     73
+    ],
+    [
+     "Lec-2.pdf",
+     54,
+     54
+    ],
+    [
+     "Lec-1.pdf",
+     35,
+     35
+    ]
+   ],
+   "cited": [],
+   "abstained": true,
+   "ttft_ms": 3955.5282500077737,
+   "total_ms": 4318.350333007402,
+   "hit8": null,
+   "recall8": null,
+   "cite_total": 0,
+   "cite_valid": 0,
+   "confidence": 0.414,
+   "usage": {
+    "calls": 1,
+    "in": 1980,
+    "out": 1076,
+    "models": [
+     "gemini-3.1-flash-lite"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer says it couldn't find the topic in the notes and labels its general-knowledge explanation as not from the notes, which matches the reference.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-false-premise-3",
+   "category": "false_premise",
+   "answer": "I couldn't find this in your notes. In fact, your notes state the opposite: a **public cloud** is defined as being \"available via Internet to anyone willing to pay,\" whereas a **private cloud** is the type that is \"run by a company for the company’s own use\" [1].",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-1.pdf",
+     62,
+     68
+    ],
+    [
+     "Lec-2.pdf",
+     5,
+     7
+    ],
+    [
+     "Lec-1.pdf",
+     55,
+     55
+    ],
+    [
+     "Lec-1.pdf",
+     31,
+     31
+    ]
+   ],
+   "cited": [
+    1
+   ],
+   "abstained": true,
+   "ttft_ms": 2132.6068750058766,
+   "total_ms": 2406.5368750016205,
+   "hit8": true,
+   "recall8": 1.0,
+   "cite_total": 1,
+   "cite_valid": 1,
+   "confidence": 0.475,
+   "usage": {
+    "calls": 1,
+    "in": 2264,
+    "out": 214,
+    "models": [
+     "gemini-3.1-flash-lite"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer rejects the premise, states that a public cloud is available to anyone willing to pay, and states that a private cloud is run for the company's own use, all consistent with the reference.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-multilingual-3",
+   "category": "multilingual",
+   "answer": "ఆండ్రాయిడ్ యాప్‌లు **Java** మరియు **Android API** ఉపయోగించి అభివృద్ధి చేయబడతాయి [1].\n\nఅవి ఫోన్‌లో రన్ అయ్యే విధానం:\n*   ముందుగా, Java క్లాస్ ఫైళ్లు **Java bytecode**గా కంపైల్ చేయబడతాయి [1].\n*   తర్వాత, అవి ఎగ్జిక్యూటబుల్ (executable) ఫార్మాట్‌లోకి అనువదించబడతాయి [1].\n*   చివరగా, ఈ ఎగ్జిక్యూటబుల్ ఫైల్ **Dalvik virtual machine (VM)**లో రన్ అవుతుంది [1].",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-2.pdf",
+     47,
+     50
+    ],
+    [
+     "Lec-1.pdf",
+     60,
+     60
+    ],
+    [
+     "Lec-2.pdf",
+     37,
+     37
+    ],
+    [
+     "Lec-2.pdf",
+     31,
+     33
+    ],
+    [
+     "Lec-1.pdf",
+     45,
+     45
+    ]
+   ],
+   "cited": [
+    1
+   ],
+   "abstained": false,
+   "ttft_ms": 3844.380042006378,
+   "total_ms": 4348.654209010419,
+   "hit8": true,
+   "recall8": 1.0,
+   "cite_total": 4,
+   "cite_valid": 4,
+   "confidence": 0.518,
+   "usage": {
+    "calls": 1,
+    "in": 1601,
+    "out": 1024,
+    "models": [
+     "gemini-3.1-flash-lite"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer states Java with the Android API, compilation to Java bytecode then translation to an executable, and execution in the Dalvik VM, with nothing contradicting the reference.",
+    "model": "claude-haiku-5-5"
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "unsupported": [],
+    "n_claims": 5,
+    "relevance": 5,
+    "completeness": 4,
+    "model": "claude-haiku-5-5"
+   }
+  }
+ ]
+}

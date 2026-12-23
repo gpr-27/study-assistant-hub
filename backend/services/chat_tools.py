@@ -8,7 +8,7 @@ per-user history — exactly as if it had been generated inside the tool — and
 returns an artifact card for the thread.
 
 Design rules:
-  * Detection is two-stage: a cheap regex gate (creation verb + tool noun) so the
+  * Detection is two-stage: a cheap regex gate (tool name or request wording) so the
     vast majority of messages never pay an extra LLM call, then one small JSON
     LLM call to confirm intent and extract parameters. Any parse failure means
     "not a request" — the message falls through to the normal RAG answer.
@@ -24,29 +24,29 @@ Design rules:
 from __future__ import annotations
 
 import datetime
-import json
 import logging
 import re
-
 import time
 from collections import OrderedDict
 from threading import Lock
 
-from backend import config, db, deadline, llm_chain
-from backend.errors import public_message
-from backend.llm_chain import LLMChainError
-from backend.services.llm_json import extract_json_object
-from backend.documents import list_pdf_names, read_pdf
+from backend.core import deadline, privacy
+from backend.core.errors import public_message
+from backend.llm import llm_chain
+from backend.llm.llm_chain import LLMChainError
+from backend.rag.documents import list_pdf_names, read_pdf
 from backend.services import cheatsheet as cheatsheet_service
 from backend.services import exam as exam_service
-from backend.services import grading
 from backend.services import flashcards as flashcards_service
+from backend.services import grading
 from backend.services import mindmap as mindmap_service
 from backend.services import planner as planner_service
 from backend.services import predictor as predictor_service
 from backend.services import progress as progress_service
 from backend.services import quiz as quiz_service
 from backend.services import teachback as teachback_service
+from backend.services.llm_json import extract_json_object
+from backend.storage import db
 
 log = logging.getLogger(__name__)
 
@@ -54,6 +54,14 @@ log = logging.getLogger(__name__)
 _VERBS = r"(?:create|make|generate|build|prepare|design|predict|start|begin|take|attempt|give\s+me|set\s+up|setup|let'?s\s+(?:start|do|take|make|create|build|begin|generate)|can\s+you\s+(?:create|make|generate|build|predict|start|do|take|begin))"
 _TOOLS = r"(?:quiz(?:zes)?|test|flash\s?cards?|summar(?:y|ies|ize|ise)|study\s?plan|plan(?:ner)?|mind\s?map|cheat\s?sheet|predict(?:ion|or)?s?|likely\s+(?:exam\s+)?questions|(?:mock\s?)?exam|teach[\s-]?back|feynman)"
 _GATE = re.compile(rf"\b{_VERBS}\b.{{0,60}}\b{_TOOLS}\b", re.IGNORECASE | re.DOTALL)
+# Students also ask without a creation verb ("I need flashcards on DMA", "quiz me on paging"): an unmistakable
+# tool name or a direct imperative is enough, unless the message opens like a question ABOUT the tool.
+_DIRECT = re.compile(
+    r"\b(?:quiz(?:zes)?|flash\s?cards?|mind\s?maps?|cheat\s?sheets?|(?:study|revision)\s?(?:plan|schedule)|mock\s?(?:exam|test)"
+    r"|practi[cs]e\s+(?:questions?|tests?|exams?)|teach[\s-]?back|feynman)\b"
+    r"|\b(?:test|ask)\s+me\b|\bplan\s+my\b|\blet\s+me\s+(?:explain|teach)\b",
+    re.IGNORECASE)
+_QUESTION = re.compile(r"\s*(?:what|why|how|when|where|who|which|is|are|was|were|do|does|did|should|define|explain)\b", re.IGNORECASE)
 
 _INTENT_SYSTEM = (
     "You classify whether a student's chat message is a request to CREATE a study "
@@ -170,7 +178,9 @@ def _coerce_intent(item: object) -> dict | None:
 
 def needs_llm_detection(message: str) -> bool:
     """Cheap regex gate: does this message even look like a tool request? (no LLM cost)"""
-    return bool(_PROGRESS_GATE.search(message or "") or _GATE.search(message or ""))
+    text = message or ""
+    return bool(_PROGRESS_GATE.search(text) or _GATE.search(text)
+                or (_DIRECT.search(text) and not _QUESTION.match(text)))
 
 
 def _intent_instruction(message: str) -> str:
@@ -216,12 +226,12 @@ def detect_intent(message: str) -> list[dict] | None:
     """
     if _PROGRESS_GATE.search(message or ""):
         return [{"tool": "progress", "topic": None, "count": None, "days": None}]
-    if not _GATE.search(message or ""):
+    if not needs_llm_detection(message):
         return None
     try:
         result = llm_chain.chat(_INTENT_SYSTEM, [{"role": "user", "content": _intent_instruction(message)}],
                                 max_tokens=700, temperature=0.0, json_mode=True,
-                                deadline_s=deadline.clamp(15.0))
+                                deadline_s=deadline.clamp(15.0), sensitive=privacy.current())
         return _parse_intents(result.text)
     except LLMChainError:
         raise
@@ -234,12 +244,12 @@ async def adetect_intent(message: str) -> list[dict] | None:
     """Async twin of :func:`detect_intent` (never blocks the event loop)."""
     if _PROGRESS_GATE.search(message or ""):
         return [{"tool": "progress", "topic": None, "count": None, "days": None}]
-    if not _GATE.search(message or ""):
+    if not needs_llm_detection(message):
         return None
     try:
         result = await llm_chain.achat(_INTENT_SYSTEM, [{"role": "user", "content": _intent_instruction(message)}],
                                        max_tokens=700, temperature=0.0, json_mode=True,
-                                       deadline_s=deadline.clamp(15.0))
+                                       deadline_s=deadline.clamp(15.0), sensitive=privacy.current())
         return _parse_intents(result.text)
     except LLMChainError:
         raise
@@ -260,7 +270,7 @@ _content_lock = Lock()
 
 
 def _signature(subject: str, pdfs: list[str], owner: str | None) -> tuple:
-    from backend.documents import pdf_signature
+    from backend.rag.documents import pdf_signature
 
     sig = []
     for name in pdfs:
@@ -346,10 +356,6 @@ def _subject_papers_corpus(subject: str, owner: str | None) -> tuple[str, list[s
 
 class _ToolFailure(Exception):
     """A readable reason the artifact couldn't be created (shown as the answer)."""
-
-
-# Roughly the token budget for the stored rendition; keeps follow-up context bounded.
-
 
 
 def _outline(node: object, depth: int = 0) -> list[str]:

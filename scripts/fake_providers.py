@@ -10,7 +10,7 @@ path layouts the real hosts expose:
     POST /v1beta/models/<model>:embedContent|batchEmbedContents   Gemini embeddings (768-d unit vectors)
 
 Point the backend at it with the test-only env var ``LLM_CHAIN_TEST_BASE_URL=http://127.0.0.1:8890``
-(``backend/llm_chain.py`` ignores it whenever ``VERCEL`` is set). Any non-empty API key is accepted.
+(``backend/llm/llm_chain.py`` ignores it whenever ``VERCEL`` is set). Any non-empty API key is accepted.
 
 Replies are deterministic and shaped for what each feature parses: the fake sniffs the prompt (quiz,
 flashcards, mind map, exam, teach-back, insights, overview, predictor, agentic rewrite/grade, intent
@@ -37,7 +37,6 @@ import asyncio
 import json
 import random
 import re
-import time
 from typing import Any
 
 from starlette.applications import Starlette
@@ -96,6 +95,8 @@ def make_reply(system: str, user: str, json_mode: bool) -> str:
                            "recommendations": [{"action": "Take a quiz on weak topics", "reason": "Low recent score",
                                                 "tool": "quiz"}],
                            "focus_topics": ["Eigenvalues"]})
+    if "you audit answers given by a study assistant" in t:   # evals/judge.py (its payload can contain anything)
+        return json.dumps({"claims": [{"claim": "canned", "label": "supported"}], "relevance": 4, "completeness": 4})
     if '{"queries"' in t:
         return json.dumps({"queries": ["eigenvalues definition", "matrix transformation"]})
     if '"sufficient"' in t:
@@ -206,10 +207,6 @@ def _error_body(provider: str, status: int) -> dict:
         return {"error": {"message": msg, "type": "tokens", "code": "rate_limit_exceeded"}}
     return {"error": {"code": status, "message": "The model is overloaded. Please try again later.",
                       "status": "UNAVAILABLE"}}
-
-
-def _sse(lines: list[str]) -> str:
-    return "".join(lines)
 
 
 async def _stream(provider: str, frames: list[str]):

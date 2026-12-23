@@ -30,7 +30,6 @@
 
   const RENDER_LAST = 40;   // long chats render only the last N messages at first
   const HISTORY_SEND = 40;  // prior turns sent with each message when persistence is off
-  const reduceMotion = () => !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
   const $ = (id) => document.getElementById(id);
   const thread = () => $("chatThread");
   const uid = () => {
@@ -1187,11 +1186,19 @@
       if (!res.ok || !res.body) throw new Error("stream_unavailable_" + (res.status || 0));
 
       const reader = res.body.getReader();
+      // The server sends a keep-alive every 8 s, so a long silence means the connection is dead: end the read
+      // and let the "stream ended early" handling below keep what arrived.
+      const readOrGiveUp = () => {
+        let timer;
+        const silence = new Promise((resolve) => { timer = setTimeout(() => resolve({ done: true, silent: true }), 30_000); });
+        return Promise.race([reader.read(), silence]).finally(() => clearTimeout(timer));
+      };
       const decoder = new TextDecoder();
       let buf = "";
       while (true) {
         if (!isCurrent()) { try { await reader.cancel(); } catch { /* ignore */ } return; }
-        const { value, done } = await reader.read();
+        const { value, done, silent } = await readOrGiveUp();
+        if (silent) reader.cancel().catch(() => {});
         if (done) break;
         started = true;
         buf += decoder.decode(value, { stream: true });

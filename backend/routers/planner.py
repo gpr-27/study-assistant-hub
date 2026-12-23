@@ -9,17 +9,16 @@ global 404 handler; LLMChainError (all providers failed) to the global 503 handl
 from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
 from starlette.concurrency import run_in_threadpool
 
-from backend import db
-from backend import privacy
-from backend.auth import current_owner
-from backend.routers._common import model_of, read_pdf_upload, require_topic
-from backend.schemas import (
+from backend.core import privacy
+from backend.core.auth import current_owner
+from backend.core.schemas import (
     PlanRequest,
     PlanResponse,
     SummariesRequest,
     SummariesResponse,
     TopicPlanRequest,
 )
+from backend.routers._common import model_of, read_pdf_upload, require_topic
 from backend.services.planner import (
     MAX_PDFS,
     PlannerError,
@@ -29,6 +28,7 @@ from backend.services.planner import (
     generate_plan_from_topic_ex,
     summarize_pdfs_ex,
 )
+from backend.storage import db
 
 router = APIRouter(prefix="/api/planner", tags=["planner"])
 
@@ -131,4 +131,3 @@ async def create_plan_upload(
         return _save_plan(owner, plan, llm, title=f"Plan · {label}", source=label, target_date=target_date)
 
     return await run_in_threadpool(work)
-

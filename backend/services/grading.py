@@ -32,7 +32,6 @@ import contextvars
 import hashlib
 import hmac
 import json
-import logging
 import math
 import os
 import re
@@ -41,10 +40,9 @@ import unicodedata
 from concurrent.futures import ThreadPoolExecutor
 from typing import Any
 
-from backend import config, llm_chain
+from backend.core import config
+from backend.llm import llm_chain
 from backend.services import _gen
-
-log = logging.getLogger(__name__)
 
 # ---------------------------------------------------------------------------------------------
 # Constants
@@ -66,7 +64,6 @@ GRADE_TEMPERATURE: float = 0.1      # low: consistent marking
 CHOICE_TYPES = ("mcq", "tf")
 FREE_TYPES = ("short", "long")
 ALL_TYPES = ("mcq", "tf", "numeric", "short", "long")
-KINDS = ("quiz", "exam", "practice", "teachback", "flashcards")
 
 _LETTERS = "ABCDEFGH"
 
@@ -336,7 +333,7 @@ def sign_items(raws: list) -> list:
 
 def verify_sig(item: dict) -> bool:
     sig = item.get("sig")
-    return isinstance(sig, str) and hmac.compare_digest(sig, compute_sig(item))
+    return isinstance(sig, str) and sig.isascii() and hmac.compare_digest(sig, compute_sig(item))
 
 
 # ---------------------------------------------------------------------------------------------
@@ -596,7 +593,7 @@ def _grade_chunk(chunk: list[dict]) -> tuple[dict[str, dict], dict | None]:
         _SYSTEM, _build_prompt(chunk), shape=shape,
         max_tokens=max(2048, min(4096, 380 * len(chunk) + 512)), error_cls=GradingError, what="marking",
         temperature=GRADE_TEMPERATURE, effort="low", budget_s=min(GRADE_BUDGET_S, _gen.default_budget()))
-    # NB: no explicit sensitive= here - ``backend.privacy.current()`` (set per request by the router) is honoured by _gen.
+    # NB: no explicit sensitive= here - ``backend.core.privacy.current()`` (set per request by the router) is honoured by _gen.
     rows: dict[str, dict] = {}
     for iid, g in grades.items():
         try:
@@ -655,7 +652,7 @@ def grade_free_text(entries: list[dict]) -> tuple[dict[str, dict], dict | None, 
         with ThreadPoolExecutor(max_workers=min(MAX_WORKERS, len(chunks))) as pool:
             futs = [pool.submit(contextvars.copy_context().run, run, c) for c in chunks]
             results = [f.result() for f in futs]
-    for chunk, (got, llm, reason) in zip(chunks, results):
+    for got, llm, reason in results:
         rows.update(got)
         if llm and "provider" in llm and llm_public is None:
             llm_public = llm
@@ -788,36 +785,6 @@ def teachback_result(*, attempt_id: str, concept: str, subject: str | None, eval
                graded=True, provisional=False)
     return build_result(items=[item], rows=[row], kind="teachback", attempt_id=attempt_id, subject=subject,
                         topic=concept, title=f"Teach-back · {concept}", verified=True, llm=llm)
-
-
-# ---------------------------------------------------------------------------------------------
-# Result -> markdown (export)
-# ---------------------------------------------------------------------------------------------
-def result_markdown(result: dict) -> str:
-    lines = [f"# {result.get('title') or 'Results'}", "",
-             f"**Score:** {result.get('total')} / {result.get('max')} ({result.get('percent')}%) - "
-             f"{result.get('grade_band')}"]
-    if result.get("duration_seconds"):
-        d = int(result["duration_seconds"])
-        lines.append(f"**Time:** {d // 60}m {d % 60}s")
-    if (result.get("llm") or {}).get("label"):
-        lines.append(f"**Marking:** {result['llm']['label']}")
-    lines.append("")
-    if result.get("topic_breakdown"):
-        lines += ["## By topic", ""] + [f"- {b['topic']}: {b['earned']} / {b['possible']} ({b['percent']}%)"
-                                        for b in result["topic_breakdown"]] + [""]
-    if result.get("weak_topics"):
-        lines += ["## Weak topics", ""] + [f"- {t}" for t in result["weak_topics"]] + [""]
-    lines += ["## Questions", ""]
-    for i, it in enumerate(result.get("items") or [], 1):
-        lines.append(f"{i}. **{it.get('question')}** ({it.get('score')}/{it.get('max')}, {it.get('verdict')})")
-        if it.get("user_answer") is not None:
-            lines.append(f"   - Your answer: {it['user_answer']}")
-        if it.get("correct_answer"):
-            lines.append(f"   - Correct answer: {it['correct_answer']}")
-        if it.get("feedback"):
-            lines.append(f"   - Feedback: {it['feedback']}")
-    return "\n".join(lines) + "\n"
 
 
 # ---------------------------------------------------------------------------------------------

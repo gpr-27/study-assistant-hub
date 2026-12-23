@@ -1,0 +1,567 @@
+{
+ "version": "1.0.0",
+ "split": "validation",
+ "questions": [
+  {
+   "id": "math-single-3",
+   "subject": "Mathematics",
+   "category": "single",
+   "difficulty": "easy",
+   "question": "Two matrices both have 3 rows and 2 columns. Is that enough to say they are equal?",
+   "history": [],
+   "reference_answer": "No. Besides having the same order, every element of one must equal the corresponding element of the other.",
+   "key_points": [
+    "No, same order alone is not enough",
+    "Corresponding elements must all be equal"
+   ],
+   "gold": [
+    {
+     "source": "Lec-1.pdf",
+     "pages": [
+      2,
+      2
+     ]
+    }
+   ],
+   "evidence": [
+    "each element of A is equal to the corresponding element of B"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "math-multi-3",
+   "subject": "Mathematics",
+   "category": "multi",
+   "difficulty": "medium",
+   "question": "is flipping a coin 3 times binomial? check it against the conditions pls and tell me n and p for a fair coin",
+   "history": [],
+   "reference_answer": "Yes. There is a finite number of trials (3), they are independent, each has exactly two outcomes and the success probability stays the same, so the number of heads is binomial with n = 3 and p = 1/2.",
+   "key_points": [
+    "Finite number of independent trials",
+    "Two outcomes with constant success probability",
+    "n = 3 and p = 1/2"
+   ],
+   "gold": [
+    {
+     "source": "Lec-2.pdf",
+     "pages": [
+      4,
+      4
+     ]
+    },
+    {
+     "source": "Lec-2.pdf",
+     "pages": [
+      15,
+      15
+     ]
+    }
+   ],
+   "evidence": [
+    "Trials of a random experiment are called Bernoulli trials, if they satisfy the following conditions",
+    "Explain why the experiment of tossing a coin three times is said to have binomial distribution"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "math-compare-3",
+   "subject": "Mathematics",
+   "category": "compare",
+   "difficulty": "medium",
+   "question": "square matrices vs rectangular ones: can both kinds be inverted?",
+   "history": [],
+   "reference_answer": "No. A rectangular matrix has no inverse, because AB and BA must both be defined and equal, which needs square matrices of the same order. A square matrix can have one, if some B satisfies AB = BA = I.",
+   "key_points": [
+    "Rectangular: never has an inverse",
+    "Square: has an inverse if some B of the same order gives AB = BA = I"
+   ],
+   "gold": [
+    {
+     "source": "Lec-1.pdf",
+     "pages": [
+      4,
+      4
+     ]
+    }
+   ],
+   "evidence": [
+    "A rectangular matrix does not possess its inverse"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "math-followup-3",
+   "subject": "Mathematics",
+   "category": "followup",
+   "difficulty": "medium",
+   "question": "if they all hold, how do I write the chance of getting exactly r successes?",
+   "history": [
+    {
+     "role": "user",
+     "content": "What conditions make something a Bernoulli trial?"
+    },
+    {
+     "role": "assistant",
+     "content": "Finite number of trials, independent trials, exactly two outcomes, and the same success probability each time."
+    }
+   ],
+   "reference_answer": "The number of successes is binomial: P(X = r) = nCr p^r q^(n−r), where q = 1 − p and r = 0, 1, ..., n.",
+   "key_points": [
+    "P(X = r) = nCr p^r q^(n-r)",
+    "q = 1 - p"
+   ],
+   "gold": [
+    {
+     "source": "Lec-2.pdf",
+     "pages": [
+      4,
+      4
+     ]
+    }
+   ],
+   "evidence": [
+    "is said to have a binomial distribution with parameters n and p"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "math-ambiguous-3",
+   "subject": "Mathematics",
+   "category": "ambiguous",
+   "difficulty": "hard",
+   "question": "what does the little dash after A mean",
+   "history": [],
+   "reference_answer": "It depends on the chapter. For a matrix, A′ is the transpose, made by interchanging rows and columns; for an event, E′ is the complement, with P(E′|F) = 1 − P(E|F).",
+   "key_points": [
+    "Matrices: transpose",
+    "Probability: complement of the event"
+   ],
+   "gold": [
+    {
+     "source": "Lec-1.pdf",
+     "pages": [
+      3,
+      3
+     ]
+    },
+    {
+     "source": "Lec-2.pdf",
+     "pages": [
+      1,
+      1
+     ]
+    }
+   ],
+   "evidence": [
+    "the rows and columns of A is called the transpose of A",
+    "P (E′ | F) = 1 – P (E | F)"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "math-numeric-3",
+   "subject": "Mathematics",
+   "category": "numeric",
+   "difficulty": "hard",
+   "question": "4 students picked from 8 boys and 4 girls. We know at least one is a girl. Probability that there are exactly two girls?",
+   "history": [],
+   "reference_answer": "P(at least one girl) = 85/99 and P(2 boys and 2 girls) = 56/165, so the conditional probability is 168/425 (about 0.395).",
+   "key_points": [
+    "P(at least one girl) = 85/99",
+    "P(2 girls and 2 boys) = 56/165",
+    "Answer 168/425"
+   ],
+   "gold": [
+    {
+     "source": "Lec-2.pdf",
+     "pages": [
+      6,
+      6
+     ]
+    },
+    {
+     "source": "Lec-2.pdf",
+     "pages": [
+      7,
+      7
+     ]
+    }
+   ],
+   "evidence": [
+    "A committee of 4 students is selected at random from a group consisting 8 boys and 4 girls",
+    "P (2 boys and 2 girls)"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "math-out-of-scope-3",
+   "subject": "Mathematics",
+   "category": "out_of_scope",
+   "difficulty": "easy",
+   "question": "what causes high and low tides in the ocean?",
+   "history": [],
+   "reference_answer": "The notes do not cover ocean tides.",
+   "key_points": [
+    "Says the notes do not cover ocean tides",
+    "Does not present an answer as coming from the notes"
+   ],
+   "gold": [],
+   "evidence": [],
+   "answerable": false,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "math-near-miss-3",
+   "subject": "Mathematics",
+   "category": "near_miss",
+   "difficulty": "medium",
+   "question": "solve a system of linear equations with Cramer's rule",
+   "history": [],
+   "reference_answer": "The notes do not cover Cramer's rule.",
+   "key_points": [
+    "Says the notes do not cover Cramer's rule",
+    "Does not present an answer as coming from the notes"
+   ],
+   "gold": [],
+   "evidence": [],
+   "answerable": false,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "math-false-premise-3",
+   "subject": "Mathematics",
+   "category": "false_premise",
+   "difficulty": "medium",
+   "question": "every square matrix has an inverse, so which method finds it fastest?",
+   "history": [],
+   "reference_answer": "Not every square matrix has an inverse. If elementary operations on A = IA produce a row of zeros on the left-hand side, the inverse does not exist.",
+   "key_points": [
+    "Rejects the premise",
+    "Some square matrices have no inverse"
+   ],
+   "gold": [
+    {
+     "source": "Lec-1.pdf",
+     "pages": [
+      4,
+      4
+     ]
+    }
+   ],
+   "evidence": [
+    "then A–1 does not exist"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "math-multilingual-3",
+   "subject": "Mathematics",
+   "category": "multilingual",
+   "difficulty": "medium",
+   "question": "agar AB = AC ho to kya hamesha B = C hoga?",
+   "history": [],
+   "reference_answer": "Nahi. The notes mark 'AB = AC implies B = C for any three matrices of the same order' as false.",
+   "key_points": [
+    "No, B need not equal C"
+   ],
+   "gold": [
+    {
+     "source": "Lec-1.pdf",
+     "pages": [
+      11,
+      11
+     ]
+    }
+   ],
+   "evidence": [
+    "for any three matrices of same order"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "os-single-3",
+   "subject": "Operating System",
+   "category": "single",
+   "difficulty": "medium",
+   "question": "What's it called when a user switches to an effective ID that has more rights than their own?",
+   "history": [],
+   "reference_answer": "It is called privilege escalation: it allows a user to change to an effective ID with more rights.",
+   "key_points": [
+    "Privilege escalation"
+   ],
+   "gold": [
+    {
+     "source": "Lec-1.pdf",
+     "pages": [
+      44,
+      44
+     ]
+    }
+   ],
+   "evidence": [
+    "Privilege escalation allows user to change to effective ID with more rights"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "os-multi-3",
+   "subject": "Operating System",
+   "category": "multi",
+   "difficulty": "medium",
+   "question": "Real systems like Windows and macOS don't follow one pure design. What does each of them mix, and where does Mach come in?",
+   "history": [],
+   "reference_answer": "Windows is mostly monolithic plus a microkernel for different subsystem personalities. Mac OS X is a hybrid whose kernel combines the Mach microkernel, BSD Unix parts, the I/O kit and dynamically loadable modules (kernel extensions).",
+   "key_points": [
+    "Windows: mostly monolithic plus microkernel for subsystem personalities",
+    "macOS: Mach microkernel plus BSD Unix parts, I/O kit and loadable modules",
+    "Mach is an example of a microkernel"
+   ],
+   "gold": [
+    {
+     "source": "Lec-2.pdf",
+     "pages": [
+      44,
+      46
+     ]
+    },
+    {
+     "source": "Lec-2.pdf",
+     "pages": [
+      43,
+      43
+     ]
+    }
+   ],
+   "evidence": [
+    "Windows mostly monolithic, plus microkernel for different subsystem personalities",
+    "Mac OS X kernel (Darwin) partly based on Mach"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "os-compare-3",
+   "subject": "Operating System",
+   "category": "compare",
+   "difficulty": "hard",
+   "question": "emulation and virtualization both run other systems' software, so what's the actual difference?",
+   "history": [],
+   "reference_answer": "Emulation is used when the source CPU type differs from the target type, and is generally the slowest method. In virtualization the OS is natively compiled for the CPU and runs guest OSes that are also natively compiled.",
+   "key_points": [
+    "Emulation: source and target CPU types differ, generally slowest",
+    "Virtualization: host and guest OSes are natively compiled for the CPU"
+   ],
+   "gold": [
+    {
+     "source": "Lec-1.pdf",
+     "pages": [
+      45,
+      45
+     ]
+    }
+   ],
+   "evidence": [
+    "Emulation used when source CPU type different from target type"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "os-followup-3",
+   "subject": "Operating System",
+   "category": "followup",
+   "difficulty": "medium",
+   "question": "how does a new machine find out who offers what there?",
+   "history": [
+    {
+     "role": "user",
+     "content": "How is peer-to-peer different from client-server?"
+    },
+    {
+     "role": "assistant",
+     "content": "P2P does not distinguish clients and servers; all nodes are peers and may act as client, server or both."
+    }
+   ],
+   "reference_answer": "After joining the network, a node either registers its service with a central lookup service, or broadcasts requests for a service and responds to requests through a discovery protocol.",
+   "key_points": [
+    "Central lookup service on the network",
+    "Or broadcast requests using a discovery protocol"
+   ],
+   "gold": [
+    {
+     "source": "Lec-1.pdf",
+     "pages": [
+      62,
+      62
+     ]
+    }
+   ],
+   "evidence": [
+    "Registers its service with central lookup service on network"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "os-ambiguous-3",
+   "subject": "Operating System",
+   "category": "ambiguous",
+   "difficulty": "hard",
+   "question": "what is VM in these notes",
+   "history": [],
+   "reference_answer": "It can mean a virtual machine, managed by a VMM that provides virtualization services, or virtual memory, which allows execution of processes not completely in memory. The slides use the abbreviation itself for virtual machines.",
+   "key_points": [
+    "Virtual machine",
+    "Virtual memory",
+    "Says that the term could mean either"
+   ],
+   "gold": [
+    {
+     "source": "Lec-1.pdf",
+     "pages": [
+      45,
+      45
+     ]
+    },
+    {
+     "source": "Lec-1.pdf",
+     "pages": [
+      29,
+      30
+     ]
+    }
+   ],
+   "evidence": [
+    "VMM (virtual machine Manager) provides virtualization services",
+    "Virtual memory allows execution of processes not completely in memory"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "os-numeric-3",
+   "subject": "Operating System",
+   "category": "numeric",
+   "difficulty": "easy",
+   "question": "how fast should the system respond in time sharing?",
+   "history": [],
+   "reference_answer": "The response time should be less than 1 second.",
+   "key_points": [
+    "Less than 1 second"
+   ],
+   "gold": [
+    {
+     "source": "Lec-1.pdf",
+     "pages": [
+      29,
+      30
+     ]
+    }
+   ],
+   "evidence": [
+    "Response time should be < 1 second"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "os-out-of-scope-3",
+   "subject": "Operating System",
+   "category": "out_of_scope",
+   "difficulty": "easy",
+   "question": "what is the boiling point of ethanol?",
+   "history": [],
+   "reference_answer": "The notes do not cover chemistry.",
+   "key_points": [
+    "Says the notes do not cover chemistry",
+    "Does not present an answer as coming from the notes"
+   ],
+   "gold": [],
+   "evidence": [],
+   "answerable": false,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "os-near-miss-3",
+   "subject": "Operating System",
+   "category": "near_miss",
+   "difficulty": "medium",
+   "question": "How is the dining philosophers problem solved?",
+   "history": [],
+   "reference_answer": "The notes do not cover the dining philosophers problem.",
+   "key_points": [
+    "Says the notes do not cover the dining philosophers problem",
+    "Does not present an answer as coming from the notes"
+   ],
+   "gold": [],
+   "evidence": [],
+   "answerable": false,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "os-false-premise-3",
+   "subject": "Operating System",
+   "category": "false_premise",
+   "difficulty": "easy",
+   "question": "Why can only the owner company use a public cloud?",
+   "history": [],
+   "reference_answer": "That describes a private cloud. A public cloud is available via the Internet to anyone willing to pay.",
+   "key_points": [
+    "Rejects the premise",
+    "Public cloud: anyone willing to pay",
+    "Private cloud: for the company's own use"
+   ],
+   "gold": [
+    {
+     "source": "Lec-1.pdf",
+     "pages": [
+      63,
+      64
+     ]
+    }
+   ],
+   "evidence": [
+    "Public cloud – available via Internet to anyone willing to pay"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "os-multilingual-3",
+   "subject": "Operating System",
+   "category": "multilingual",
+   "difficulty": "hard",
+   "question": "ఆండ్రాయిడ్ యాప్‌లు ఏ భాషలో రాస్తారు? అవి ఫోన్‌లో ఎలా రన్ అవుతాయి?",
+   "history": [],
+   "reference_answer": "Android apps are developed in Java plus the Android API. The class files are compiled to Java bytecode, then translated to an executable that runs in the Dalvik virtual machine.",
+   "key_points": [
+    "Java plus the Android API",
+    "Compiled to bytecode, then translated",
+    "Runs in the Dalvik VM"
+   ],
+   "gold": [
+    {
+     "source": "Lec-2.pdf",
+     "pages": [
+      47,
+      49
+     ]
+    }
+   ],
+   "evidence": [
+    "Apps developed in Java plus Android API"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  }
+ ]
+}

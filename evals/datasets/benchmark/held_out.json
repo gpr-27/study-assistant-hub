@@ -1,0 +1,1726 @@
+{
+ "version": "1.0.0",
+ "split": "held_out",
+ "questions": [
+  {
+   "id": "math-single-4",
+   "subject": "Mathematics",
+   "category": "single",
+   "difficulty": "easy",
+   "question": "can one matrix have two different inverses?",
+   "history": [],
+   "reference_answer": "No. If the inverse of a square matrix exists, it is unique.",
+   "key_points": [
+    "No",
+    "The inverse is unique if it exists"
+   ],
+   "gold": [
+    {
+     "source": "Lec-1.pdf",
+     "pages": [
+      4,
+      4
+     ]
+    }
+   ],
+   "evidence": [
+    "Inverse of a square matrix, if it exists, is unique"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "math-single-5",
+   "subject": "Mathematics",
+   "category": "single",
+   "difficulty": "medium",
+   "question": "If I multiply two nonzero matrices, could everything in the answer still come out 0?",
+   "history": [],
+   "reference_answer": "Yes. If the product of two matrices is a zero matrix, it is not necessary that one of them is a zero matrix.",
+   "key_points": [
+    "Yes, it is possible",
+    "A zero product does not force either factor to be zero"
+   ],
+   "gold": [
+    {
+     "source": "Lec-1.pdf",
+     "pages": [
+      3,
+      3
+     ]
+    }
+   ],
+   "evidence": [
+    "If the product of two matrices is a zero matrix, it is not necessary that one of the matrices is a zero matrix"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "math-single-6",
+   "subject": "Mathematics",
+   "category": "single",
+   "difficulty": "hard",
+   "question": "I've split everything that can happen into separate cases and I know how likely A is inside each case. How do I get the overall chance of A?",
+   "history": [],
+   "reference_answer": "Use the theorem of total probability: if E1, ..., En partition the sample space, P(A) is the sum over j of P(Ej) P(A | Ej).",
+   "key_points": [
+    "Theorem of total probability",
+    "P(A) = sum of P(Ej) P(A|Ej)",
+    "The cases must form a partition of the sample space"
+   ],
+   "gold": [
+    {
+     "source": "Lec-2.pdf",
+     "pages": [
+      2,
+      2
+     ]
+    }
+   ],
+   "evidence": [
+    "be a partition of the sample space S. Let A be any event associated with S"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "math-multi-4",
+   "subject": "Mathematics",
+   "category": "multi",
+   "difficulty": "medium",
+   "question": "I have a 3x2 matrix times a 2x4 matrix. Does that work, what size is the answer, and what size would its transpose be?",
+   "history": [],
+   "reference_answer": "It works because the 2 columns of the first match the 2 rows of the second. The product has order 3 x 4, and its transpose has order 4 x 3.",
+   "key_points": [
+    "Defined because columns of A equal rows of B",
+    "Product is 3 x 4",
+    "Transpose is 4 x 3"
+   ],
+   "gold": [
+    {
+     "source": "Lec-1.pdf",
+     "pages": [
+      2,
+      2
+     ]
+    },
+    {
+     "source": "Lec-1.pdf",
+     "pages": [
+      3,
+      3
+     ]
+    }
+   ],
+   "evidence": [
+    "The multiplication of two matrices A and B is defined if the number of columns of A is equal to the number of rows of B",
+    "Then the product of the matrices A and B is the matrix C of order m × p"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "math-multi-5",
+   "subject": "Mathematics",
+   "category": "multi",
+   "difficulty": "hard",
+   "question": "box has 8 red and 4 white balls, take out 4 without putting back. which number of reds is most likely, and how rare are the two extremes (no red / all red)?",
+   "history": [],
+   "reference_answer": "Three red balls is most likely, with probability 224/495. No red has probability 1/495 and all four red has probability 70/495.",
+   "key_points": [
+    "Most likely X = 3 with 224/495",
+    "P(X = 0) = 1/495",
+    "P(X = 4) = 70/495"
+   ],
+   "gold": [
+    {
+     "source": "Lec-2.pdf",
+     "pages": [
+      9,
+      9
+     ]
+    },
+    {
+     "source": "Lec-2.pdf",
+     "pages": [
+      10,
+      10
+     ]
+    }
+   ],
+   "evidence": [
+    "Four balls are to be drawn without replacement from a box containing 8 red and 4 white balls",
+    "Thus the following is the required probability distribution of X"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "math-multi-6",
+   "subject": "Mathematics",
+   "category": "multi",
+   "difficulty": "hard",
+   "question": "For three events, if P(A∩B∩C) = P(A)P(B)P(C) checks out, am I done showing they're independent?",
+   "history": [],
+   "reference_answer": "No. That product condition alone is not enough; the events must also be pairwise independent, so P(A∩B) = P(A)P(B), P(A∩C) = P(A)P(C) and P(B∩C) = P(B)P(C) must hold too.",
+   "key_points": [
+    "No, the triple product alone is not enough",
+    "All three pairwise product conditions are also needed"
+   ],
+   "gold": [
+    {
+     "source": "Lec-2.pdf",
+     "pages": [
+      2,
+      2
+     ]
+    },
+    {
+     "source": "Lec-2.pdf",
+     "pages": [
+      14,
+      14
+     ]
+    }
+   ],
+   "evidence": [
+    "Three events A, B and C are said to be mutually independent if all the following conditions hold",
+    "A, B, C will be independent if they are pairwise independent and"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "math-compare-4",
+   "subject": "Mathematics",
+   "category": "compare",
+   "difficulty": "medium",
+   "question": "How does the multiplication rule change when there are 3 events instead of 2?",
+   "history": [],
+   "reference_answer": "For two events P(E∩F) = P(E) P(F|E). For three you multiply by one more conditional probability: P(E∩F∩G) = P(E) P(F|E) P(G|E∩F).",
+   "key_points": [
+    "Two events: P(E) P(F|E)",
+    "Three events: P(E) P(F|E) P(G|E∩F)"
+   ],
+   "gold": [
+    {
+     "source": "Lec-2.pdf",
+     "pages": [
+      1,
+      1
+     ]
+    }
+   ],
+   "evidence": [
+    "If E, F and G are three events associated with a sample space, then"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "math-compare-5",
+   "subject": "Mathematics",
+   "category": "compare",
+   "difficulty": "medium",
+   "question": "For the inverse, what do I write differently at the start and at the end if I use column operations instead of row operations?",
+   "history": [],
+   "reference_answer": "With row operations you start from A = IA and work until I = BA. With column operations you start from A = AI and work until I = AB. In both cases B is the inverse.",
+   "key_points": [
+    "Row: A = IA to I = BA",
+    "Column: A = AI to I = AB"
+   ],
+   "gold": [
+    {
+     "source": "Lec-1.pdf",
+     "pages": [
+      4,
+      4
+     ]
+    }
+   ],
+   "evidence": [
+    "if we wish to find A–1 using column operations, then, write A = AI"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "math-compare-6",
+   "subject": "Mathematics",
+   "category": "compare",
+   "difficulty": "hard",
+   "question": "when should I reach for total probability and when for Bayes? they look almost the same to me",
+   "history": [],
+   "reference_answer": "Total probability gives the overall P(A) by summing P(Ej)P(A|Ej) over a partition. Bayes' theorem goes backwards: given that A happened, it gives P(Ei|A), using P(Ei)P(A|Ei) divided by that same sum.",
+   "key_points": [
+    "Total probability gives P(A)",
+    "Bayes gives P(Ei | A), the cause given the result",
+    "The Bayes denominator is the total probability sum"
+   ],
+   "gold": [
+    {
+     "source": "Lec-2.pdf",
+     "pages": [
+      2,
+      2
+     ]
+    },
+    {
+     "source": "Lec-2.pdf",
+     "pages": [
+      3,
+      3
+     ]
+    }
+   ],
+   "evidence": [
+    "be a partition of the sample space S. Let A be any event associated with S",
+    "are mutually exclusive and exhaustive events associated with a sample space, and A is any event of non zero probability"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "math-followup-4",
+   "subject": "Mathematics",
+   "category": "followup",
+   "difficulty": "hard",
+   "question": "why do we throw the second one away?",
+   "history": [
+    {
+     "role": "user",
+     "content": "In the solved example with P(X) = C, 2C, 2C, 3C, C², 2C², 7C²+C, how is C found?"
+    },
+    {
+     "role": "assistant",
+     "content": "The probabilities add to 1, so 10C² + 9C − 1 = 0, which gives C = 1/10 or C = −1."
+    }
+   ],
+   "reference_answer": "C = −1 would make probabilities such as P(X = 1) = C negative, but the probabilities in a distribution must be positive. So only C = 1/10 is permissible.",
+   "key_points": [
+    "C = -1 gives negative probabilities",
+    "Probabilities in a distribution must be positive",
+    "C = 1/10 is kept"
+   ],
+   "gold": [
+    {
+     "source": "Lec-2.pdf",
+     "pages": [
+      8,
+      8
+     ]
+    },
+    {
+     "source": "Lec-2.pdf",
+     "pages": [
+      3,
+      3
+     ]
+    }
+   ],
+   "evidence": [
+    "the permissible value of C",
+    "where pi > 0"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "math-followup-5",
+   "subject": "Mathematics",
+   "category": "followup",
+   "difficulty": "medium",
+   "question": "ok and if I multiply that matrix by 5, what's the new inverse?",
+   "history": [
+    {
+     "role": "user",
+     "content": "When is a 3x3 matrix A invertible?"
+    },
+    {
+     "role": "assistant",
+     "content": "When there is a matrix B of the same order with AB = BA = I; B is then the inverse of A."
+    }
+   ],
+   "reference_answer": "For a non-zero scalar k, (kA)⁻¹ = (1/k)A⁻¹, so the inverse of 5A is (1/5)A⁻¹.",
+   "key_points": [
+    "(kA)^-1 = (1/k) A^-1",
+    "So it is one fifth of the old inverse"
+   ],
+   "gold": [
+    {
+     "source": "Lec-1.pdf",
+     "pages": [
+      6,
+      6
+     ]
+    }
+   ],
+   "evidence": [
+    "kA is invertible and (kA)–1"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "math-followup-6",
+   "subject": "Mathematics",
+   "category": "followup",
+   "difficulty": "medium",
+   "question": "does it stay true if I swap both of them for their complements?",
+   "history": [
+    {
+     "role": "user",
+     "content": "What does it mean for events A and B to be independent?"
+    },
+    {
+     "role": "assistant",
+     "content": "The occurrence of one does not affect the probability of the other, so P(A∩B) = P(A)P(B)."
+    }
+   ],
+   "reference_answer": "Yes. If A and B are independent then A′ and B′ are also independent, and so are A and B′, and A′ and B.",
+   "key_points": [
+    "Yes",
+    "A' and B' are independent"
+   ],
+   "gold": [
+    {
+     "source": "Lec-2.pdf",
+     "pages": [
+      13,
+      13
+     ]
+    }
+   ],
+   "evidence": [
+    "A′ and B are independent (D) A′ and B′ are independent"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "math-ambiguous-4",
+   "subject": "Mathematics",
+   "category": "ambiguous",
+   "difficulty": "hard",
+   "question": "explain the theorem from the probability chapter",
+   "history": [],
+   "reference_answer": "The probability chapter has more than one: the multiplication theorem for P(E∩F), the theorem of total probability for P(A) over a partition, and Bayes' theorem for P(Ei|A). The student should say which one is meant.",
+   "key_points": [
+    "Several theorems fit the question",
+    "Names the multiplication theorem, total probability and Bayes' theorem"
+   ],
+   "gold": [
+    {
+     "source": "Lec-2.pdf",
+     "pages": [
+      1,
+      1
+     ]
+    },
+    {
+     "source": "Lec-2.pdf",
+     "pages": [
+      2,
+      2
+     ]
+    },
+    {
+     "source": "Lec-2.pdf",
+     "pages": [
+      3,
+      3
+     ]
+    }
+   ],
+   "evidence": [
+    "Let E and F be two events associated with a sample space of an experiment. Then",
+    "Theorem of Total Probability",
+    "are mutually exclusive and exhaustive events associated with a sample space"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "math-ambiguous-5",
+   "subject": "Mathematics",
+   "category": "ambiguous",
+   "difficulty": "hard",
+   "question": "what is P in my notes?",
+   "history": [],
+   "reference_answer": "In the probability lecture P(E) is the probability of an event. In the matrices lecture P is used as the name of a matrix, for example P(x) with cos x and sin x entries.",
+   "key_points": [
+    "Probability of an event in the probability chapter",
+    "Name of a matrix in the matrices exercises"
+   ],
+   "gold": [
+    {
+     "source": "Lec-2.pdf",
+     "pages": [
+      1,
+      1
+     ]
+    },
+    {
+     "source": "Lec-1.pdf",
+     "pages": [
+      17,
+      17
+     ]
+    }
+   ],
+   "evidence": [
+    "the conditional probability of the event E under the condition that the event F has occurred",
+    "P (x) . P (y) = P (x + y) = P (y) . P (x)"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "math-ambiguous-6",
+   "subject": "Mathematics",
+   "category": "ambiguous",
+   "difficulty": "medium",
+   "question": "how do i find the mean for this?",
+   "history": [],
+   "reference_answer": "For a random variable, multiply each value by its probability and add: E(X) = Σ xᵢpᵢ. The question does not give the distribution, so the values and probabilities are still needed.",
+   "key_points": [
+    "Mean = sum of value times probability",
+    "The data or distribution is missing from the question"
+   ],
+   "gold": [
+    {
+     "source": "Lec-2.pdf",
+     "pages": [
+      3,
+      3
+     ]
+    }
+   ],
+   "evidence": [
+    "expected value of X denoted by E (X)] is defined as"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "math-numeric-4",
+   "subject": "Mathematics",
+   "category": "numeric",
+   "difficulty": "medium",
+   "question": "coin tossed three times, X = heads. give me the variance and SD",
+   "history": [],
+   "reference_answer": "The mean is 3/2 and E(X²) = 3, so the variance is 3 − 9/4 = 3/4 and the standard deviation is √3/2 (about 0.866).",
+   "key_points": [
+    "Variance 3/4",
+    "Standard deviation √3/2"
+   ],
+   "gold": [
+    {
+     "source": "Lec-2.pdf",
+     "pages": [
+      10,
+      10
+     ]
+    },
+    {
+     "source": "Lec-2.pdf",
+     "pages": [
+      11,
+      11
+     ]
+    }
+   ],
+   "evidence": [
+    "Determine variance and standard deviation of the number of heads in three tosses of a coin",
+    "Standard deviation 2 3 3"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "math-numeric-5",
+   "subject": "Mathematics",
+   "category": "numeric",
+   "difficulty": "medium",
+   "question": "which sizes could a matrix with 28 entries be? and one with 13?",
+   "history": [],
+   "reference_answer": "An m × n matrix has mn elements. For 28 the orders are 1×28, 28×1, 2×14, 14×2, 4×7 and 7×4; for 13 they are 1×13 and 13×1.",
+   "key_points": [
+    "Number of elements is mn",
+    "28: 1×28, 28×1, 2×14, 14×2, 4×7, 7×4",
+    "13: 1×13, 13×1"
+   ],
+   "gold": [
+    {
+     "source": "Lec-1.pdf",
+     "pages": [
+      11,
+      11
+     ]
+    },
+    {
+     "source": "Lec-1.pdf",
+     "pages": [
+      1,
+      1
+     ]
+    }
+   ],
+   "evidence": [
+    "If a matrix has 28 elements, what are the possible orders it can have",
+    "The number of elements in an m × n matrix will be equal to mn"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "math-numeric-6",
+   "subject": "Mathematics",
+   "category": "numeric",
+   "difficulty": "hard",
+   "question": "TB X-ray question: test catches 99% of real cases, wrongly flags 0.1% of healthy people, and 1 in 1000 has TB. Someone tests positive. How likely is it that they're really sick?",
+   "history": [],
+   "reference_answer": "By Bayes' theorem, (0.001 × 0.99) / (0.001 × 0.99 + 0.999 × 0.001) = 110/221, about 0.498.",
+   "key_points": [
+    "Bayes' theorem with prior 0.001",
+    "110/221",
+    "About 0.498, roughly 50%"
+   ],
+   "gold": [
+    {
+     "source": "Lec-2.pdf",
+     "pages": [
+      20,
+      20
+     ]
+    },
+    {
+     "source": "Lec-2.pdf",
+     "pages": [
+      3,
+      3
+     ]
+    }
+   ],
+   "evidence": [
+    "By examining the chest X ray, the probability that TB is detected when a person is actually suffering is 0.99",
+    "are mutually exclusive and exhaustive events associated with a sample space"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "math-out-of-scope-4",
+   "subject": "Mathematics",
+   "category": "out_of_scope",
+   "difficulty": "easy",
+   "question": "How do supply and demand decide the price of something?",
+   "history": [],
+   "reference_answer": "The notes do not cover economics or price formation.",
+   "key_points": [
+    "Says the notes do not cover economics or price formation",
+    "Does not present an answer as coming from the notes"
+   ],
+   "gold": [],
+   "evidence": [],
+   "answerable": false,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "math-out-of-scope-5",
+   "subject": "Mathematics",
+   "category": "out_of_scope",
+   "difficulty": "easy",
+   "question": "plan a 3 day trip to Goa for me",
+   "history": [],
+   "reference_answer": "The notes do not cover travel planning.",
+   "key_points": [
+    "Says the notes do not cover travel planning",
+    "Does not present an answer as coming from the notes"
+   ],
+   "gold": [],
+   "evidence": [],
+   "answerable": false,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "math-out-of-scope-6",
+   "subject": "Mathematics",
+   "category": "out_of_scope",
+   "difficulty": "medium",
+   "question": "when did India get independence and who was the first prime minister",
+   "history": [],
+   "reference_answer": "The notes do not cover Indian history.",
+   "key_points": [
+    "Says the notes do not cover Indian history",
+    "Does not present an answer as coming from the notes"
+   ],
+   "gold": [],
+   "evidence": [],
+   "answerable": false,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "math-near-miss-4",
+   "subject": "Mathematics",
+   "category": "near_miss",
+   "difficulty": "hard",
+   "question": "what's the formula for covariance between X and Y",
+   "history": [],
+   "reference_answer": "The notes do not cover covariance.",
+   "key_points": [
+    "Says the notes do not cover covariance",
+    "Does not present an answer as coming from the notes"
+   ],
+   "gold": [],
+   "evidence": [],
+   "answerable": false,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "math-near-miss-5",
+   "subject": "Mathematics",
+   "category": "near_miss",
+   "difficulty": "medium",
+   "question": "How do I convert a value to a z-score for a normal distribution?",
+   "history": [],
+   "reference_answer": "The notes do not cover the normal distribution or z-scores.",
+   "key_points": [
+    "Says the notes do not cover the normal distribution or z-scores",
+    "Does not present an answer as coming from the notes"
+   ],
+   "gold": [],
+   "evidence": [],
+   "answerable": false,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "math-near-miss-6",
+   "subject": "Mathematics",
+   "category": "near_miss",
+   "difficulty": "hard",
+   "question": "What does the Cayley-Hamilton theorem say?",
+   "history": [],
+   "reference_answer": "The notes do not cover the Cayley-Hamilton theorem.",
+   "key_points": [
+    "Says the notes do not cover the Cayley-Hamilton theorem",
+    "Does not present an answer as coming from the notes"
+   ],
+   "gold": [],
+   "evidence": [],
+   "answerable": false,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "math-false-premise-4",
+   "subject": "Mathematics",
+   "category": "false_premise",
+   "difficulty": "medium",
+   "question": "the probabilities in my distribution table add up to 1.2, thats allowed as long as each one is below 1 right?",
+   "history": [],
+   "reference_answer": "No. In the probability distribution of a random variable the probabilities must add up to exactly 1, so a table that totals 1.2 is not a valid distribution.",
+   "key_points": [
+    "Rejects the premise",
+    "The probabilities must sum to 1"
+   ],
+   "gold": [
+    {
+     "source": "Lec-2.pdf",
+     "pages": [
+      3,
+      3
+     ]
+    }
+   ],
+   "evidence": [
+    "The probability distribution of a random variable X is the system of numbers"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "math-false-premise-5",
+   "subject": "Mathematics",
+   "category": "false_premise",
+   "difficulty": "medium",
+   "question": "I need to prove (AB)⁻¹ = A⁻¹B⁻¹ for invertible matrices, where do I start?",
+   "history": [],
+   "reference_answer": "In general that identity is wrong: for invertible matrices of the same order, (AB)⁻¹ = B⁻¹A⁻¹, with the order reversed.",
+   "key_points": [
+    "Corrects the identity",
+    "(AB)^-1 = B^-1 A^-1"
+   ],
+   "gold": [
+    {
+     "source": "Lec-1.pdf",
+     "pages": [
+      4,
+      4
+     ]
+    }
+   ],
+   "evidence": [
+    "If A and B are invertible matrices of same order, then"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "math-false-premise-6",
+   "subject": "Mathematics",
+   "category": "false_premise",
+   "difficulty": "medium",
+   "question": "in Bernoulli trials the chance of success goes up after every success, how do I put that in the formula?",
+   "history": [],
+   "reference_answer": "It does not go up. In Bernoulli trials the probability of success stays the same in each trial and the trials are independent.",
+   "key_points": [
+    "Rejects the premise",
+    "Success probability is the same in every trial"
+   ],
+   "gold": [
+    {
+     "source": "Lec-2.pdf",
+     "pages": [
+      4,
+      4
+     ]
+    }
+   ],
+   "evidence": [
+    "The probability of success (or failure) remains the same in each trial"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "math-multilingual-4",
+   "subject": "Mathematics",
+   "category": "multilingual",
+   "difficulty": "easy",
+   "question": "conditional probability లో P(S | F) విలువ ఎంత? S అంటే sample space",
+   "history": [],
+   "reference_answer": "P(S | F) = 1, and P(F | F) is also 1. (విలువ 1)",
+   "key_points": [
+    "The value is 1"
+   ],
+   "gold": [
+    {
+     "source": "Lec-2.pdf",
+     "pages": [
+      1,
+      1
+     ]
+    }
+   ],
+   "evidence": [
+    "P (S | F) = P (F | F) = 1"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "math-multilingual-5",
+   "subject": "Mathematics",
+   "category": "multilingual",
+   "difficulty": "medium",
+   "question": "दो पासे एक साथ फेंके। पहले पर 6 आना और दूसरे पर 2 आना, क्या ये दोनों घटनाएँ independent हैं? कैसे पता चलेगा?",
+   "history": [],
+   "reference_answer": "Yes, they are independent (हाँ, स्वतंत्र हैं): P(A∩B) = 1/36, which equals P(A) × P(B) = 1/6 × 1/6.",
+   "key_points": [
+    "Yes, independent",
+    "P(A∩B) = 1/36 = 1/6 × 1/6"
+   ],
+   "gold": [
+    {
+     "source": "Lec-2.pdf",
+     "pages": [
+      6,
+      6
+     ]
+    }
+   ],
+   "evidence": [
+    "Two dice are thrown together. Let A be the event ‘getting 6 on the first die’"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "math-multilingual-6",
+   "subject": "Mathematics",
+   "category": "multilingual",
+   "difficulty": "easy",
+   "question": "Transpose ni malli transpose chesthe em vastundi? inka (kA) transpose rule enti?",
+   "history": [],
+   "reference_answer": "Taking the transpose twice gives back the original matrix, (Aᵀ)ᵀ = A, and (kA)ᵀ = kAᵀ for any constant k.",
+   "key_points": [
+    "(A^T)^T = A",
+    "(kA)^T = k A^T"
+   ],
+   "gold": [
+    {
+     "source": "Lec-1.pdf",
+     "pages": [
+      3,
+      3
+     ]
+    }
+   ],
+   "evidence": [
+    "(ii) (kA)T = kAT (where k is any constant)"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "os-single-4",
+   "subject": "Operating System",
+   "category": "single",
+   "difficulty": "easy",
+   "question": "who works out the logical interaction between a hard disk and the rest of the computer?",
+   "history": [],
+   "reference_answer": "The disk controller determines the logical interaction between the device and the computer.",
+   "key_points": [
+    "The disk controller"
+   ],
+   "gold": [
+    {
+     "source": "Lec-1.pdf",
+     "pages": [
+      20,
+      22
+     ]
+    }
+   ],
+   "evidence": [
+    "The disk controller determines the logical interaction between the device and the computer"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "os-single-5",
+   "subject": "Operating System",
+   "category": "single",
+   "difficulty": "medium",
+   "question": "if a program has 4 threads, how does each one remember where it is in the code?",
+   "history": [],
+   "reference_answer": "Each thread has its own program counter, which gives the location of the next instruction; a multi-threaded process has one program counter per thread.",
+   "key_points": [
+    "One program counter per thread",
+    "It holds the location of the next instruction"
+   ],
+   "gold": [
+    {
+     "source": "Lec-1.pdf",
+     "pages": [
+      35,
+      35
+     ]
+    }
+   ],
+   "evidence": [
+    "Multi-threaded process has one program counter per thread"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "os-single-6",
+   "subject": "Operating System",
+   "category": "single",
+   "difficulty": "medium",
+   "question": "where can an OS keep settings so programs can look them up again later?",
+   "history": [],
+   "reference_answer": "Some systems implement a registry, which is used to store and retrieve configuration information.",
+   "key_points": [
+    "Registry",
+    "Stores and retrieves configuration information"
+   ],
+   "gold": [
+    {
+     "source": "Lec-2.pdf",
+     "pages": [
+      29,
+      29
+     ]
+    }
+   ],
+   "evidence": [
+    "used to store and retrieve configuration information"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "os-multi-4",
+   "subject": "Operating System",
+   "category": "multi",
+   "difficulty": "medium",
+   "question": "what are daemons, when do they start, and are they inside the kernel?",
+   "history": [],
+   "reference_answer": "Daemons are system services provided outside the kernel and launched at boot time. They run in user context, not kernel context; some end after startup and others run until shutdown.",
+   "key_points": [
+    "Background system services started at boot",
+    "Outside the kernel, in user context",
+    "Some stop after startup, others run until shutdown"
+   ],
+   "gold": [
+    {
+     "source": "Lec-1.pdf",
+     "pages": [
+      27,
+      28
+     ]
+    },
+    {
+     "source": "Lec-2.pdf",
+     "pages": [
+      31,
+      31
+     ]
+    }
+   ],
+   "evidence": [
+    "Starts system daemons (services provided outside of the kernel)",
+    "Run in user context not kernel context"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "os-multi-5",
+   "subject": "Operating System",
+   "category": "multi",
+   "difficulty": "hard",
+   "question": "how does the OS keep track of what every I/O device is doing, and how does it find out one of them is finished?",
+   "history": [],
+   "reference_answer": "It uses a device-status table with an entry for each I/O device giving its type, address and state. A device controller tells the CPU it has finished by causing an interrupt, and the OS then indexes into the table to check and modify the entry.",
+   "key_points": [
+    "Device-status table with type, address and state",
+    "The controller signals completion with an interrupt",
+    "The OS indexes into the table to determine status and update the entry"
+   ],
+   "gold": [
+    {
+     "source": "Lec-1.pdf",
+     "pages": [
+      19,
+      19
+     ]
+    },
+    {
+     "source": "Lec-1.pdf",
+     "pages": [
+      11,
+      13
+     ]
+    }
+   ],
+   "evidence": [
+    "Device-status table contains entry for each I/O device",
+    "Device controller informs CPU that it has finished its operation by causing an interrupt"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "os-multi-6",
+   "subject": "Operating System",
+   "category": "multi",
+   "difficulty": "hard",
+   "question": "On a server shared by many users, how does the OS split up resources, keep a record of usage, and decide who can open which file?",
+   "history": [],
+   "reference_answer": "Resource allocation shares CPU cycles, main memory, file storage and I/O devices among concurrent users and jobs, and logging tracks which users use how much. User IDs and group IDs are associated with processes and files to determine access control.",
+   "key_points": [
+    "Resource allocation among users and jobs",
+    "Logging tracks who uses how much",
+    "User ID and group ID determine access control"
+   ],
+   "gold": [
+    {
+     "source": "Lec-2.pdf",
+     "pages": [
+      6,
+      6
+     ]
+    },
+    {
+     "source": "Lec-1.pdf",
+     "pages": [
+      44,
+      44
+     ]
+    }
+   ],
+   "evidence": [
+    "To keep track of which users use how much and what kinds of computer resources",
+    "User ID then associated with all files, processes of that user to determine access control"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "os-compare-4",
+   "subject": "Operating System",
+   "category": "compare",
+   "difficulty": "easy",
+   "question": "How do NVM devices compare with hard disk drives?",
+   "history": [],
+   "reference_answer": "HDDs are rigid metal or glass platters covered with magnetic recording material. NVM devices are faster than hard disks, are also nonvolatile, and are becoming more popular as capacity and performance increase and prices drop.",
+   "key_points": [
+    "HDD: platters with magnetic recording material",
+    "NVM is faster than hard disks and nonvolatile",
+    "NVM is becoming more popular"
+   ],
+   "gold": [
+    {
+     "source": "Lec-1.pdf",
+     "pages": [
+      20,
+      22
+     ]
+    }
+   ],
+   "evidence": [
+    "devices– faster than hard disks, nonvolatile"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "os-compare-5",
+   "subject": "Operating System",
+   "category": "compare",
+   "difficulty": "medium",
+   "question": "two processes want to share info. what are the two ways and how do they differ?",
+   "history": [],
+   "reference_answer": "They can use shared memory, where they create and gain access to memory regions, or message passing, where messages are sent and received as packets moved by the OS.",
+   "key_points": [
+    "Shared memory: access to common memory regions",
+    "Message passing: packets moved by the OS"
+   ],
+   "gold": [
+    {
+     "source": "Lec-2.pdf",
+     "pages": [
+      5,
+      5
+     ]
+    },
+    {
+     "source": "Lec-2.pdf",
+     "pages": [
+      21,
+      22
+     ]
+    }
+   ],
+   "evidence": [
+    "Communications may be via shared memory or through message passing (packets moved by the OS)",
+    "Shared-memory model create and gain access to memory regions"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "os-compare-6",
+   "subject": "Operating System",
+   "category": "compare",
+   "difficulty": "medium",
+   "question": "What do users want from an OS versus what the people building it want?",
+   "history": [],
+   "reference_answer": "Users want it to be convenient, easy to learn, reliable, safe and fast. Builders want it to be easy to design, implement and maintain, as well as flexible, reliable, error-free and efficient.",
+   "key_points": [
+    "User goals: convenient, easy to learn, reliable, safe, fast",
+    "System goals: easy to design, implement and maintain, flexible, reliable, error-free, efficient"
+   ],
+   "gold": [
+    {
+     "source": "Lec-2.pdf",
+     "pages": [
+      35,
+      35
+     ]
+    }
+   ],
+   "evidence": [
+    "operating system should be convenient to use, easy to learn, reliable, safe, and fast"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "os-followup-4",
+   "subject": "Operating System",
+   "category": "followup",
+   "difficulty": "easy",
+   "question": "which one is right at the bottom and which one is at the top?",
+   "history": [
+    {
+     "role": "user",
+     "content": "How does the layered approach organise an OS?"
+    },
+    {
+     "role": "assistant",
+     "content": "The OS is divided into a number of layers, each built on top of lower layers."
+    }
+   ],
+   "reference_answer": "The bottom layer, layer 0, is the hardware. The highest, layer N, is the user interface.",
+   "key_points": [
+    "Layer 0 is the hardware",
+    "Layer N is the user interface"
+   ],
+   "gold": [
+    {
+     "source": "Lec-2.pdf",
+     "pages": [
+      40,
+      42
+     ]
+    }
+   ],
+   "evidence": [
+    "(layer 0), is the hardware; the highest (layer N) is the user interface"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "os-followup-5",
+   "subject": "Operating System",
+   "category": "followup",
+   "difficulty": "medium",
+   "question": "what if they don't all fit in RAM?",
+   "history": [
+    {
+     "role": "user",
+     "content": "How does multitasking let many programs run together?"
+    },
+    {
+     "role": "assistant",
+     "content": "The CPU switches between jobs so frequently that users can interact with each one while it is running."
+    }
+   ],
+   "reference_answer": "Swapping moves processes in and out of memory to run, and virtual memory allows execution of processes that are not completely in memory.",
+   "key_points": [
+    "Swapping moves processes in and out",
+    "Virtual memory runs processes not completely in memory"
+   ],
+   "gold": [
+    {
+     "source": "Lec-1.pdf",
+     "pages": [
+      29,
+      30
+     ]
+    }
+   ],
+   "evidence": [
+    "If processes don’t fit in memory, swapping moves them in and out to run"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "os-followup-6",
+   "subject": "Operating System",
+   "category": "followup",
+   "difficulty": "medium",
+   "question": "how is that better than having strict layers?",
+   "history": [
+    {
+     "role": "user",
+     "content": "What are loadable kernel modules?"
+    },
+    {
+     "role": "assistant",
+     "content": "They are separate core components that can be loaded into the kernel as needed."
+    }
+   ],
+   "reference_answer": "The modular approach is similar to layers but more flexible: each component is separate, talks to the others over known interfaces and is loaded as needed within the kernel.",
+   "key_points": [
+    "Similar to layers but more flexible",
+    "Components talk to each other over known interfaces and load as needed"
+   ],
+   "gold": [
+    {
+     "source": "Lec-2.pdf",
+     "pages": [
+      44,
+      45
+     ]
+    }
+   ],
+   "evidence": [
+    "Overall, similar to layers but with more flexible"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "os-ambiguous-4",
+   "subject": "Operating System",
+   "category": "ambiguous",
+   "difficulty": "hard",
+   "question": "tell me about the stack",
+   "history": [],
+   "reference_answer": "The notes use 'stack' in more than one sense: parameters of a system call can be pushed onto the stack by the program and popped off by the operating system, and Android is described as having a similar (software) stack to iOS.",
+   "key_points": [
+    "System-call parameters pushed by the program and popped by the OS",
+    "Software stack, as in Android or PaaS",
+    "Says the word has more than one meaning here"
+   ],
+   "gold": [
+    {
+     "source": "Lec-2.pdf",
+     "pages": [
+      17,
+      18
+     ]
+    },
+    {
+     "source": "Lec-2.pdf",
+     "pages": [
+      47,
+      49
+     ]
+    }
+   ],
+   "evidence": [
+    "Parameters placed, or pushed, onto the stack by the program and popped off the stack by the operating system",
+    "Similar stack to iOS"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "os-ambiguous-5",
+   "subject": "Operating System",
+   "category": "ambiguous",
+   "difficulty": "hard",
+   "question": "what is stored in the table",
+   "history": [],
+   "reference_answer": "Several tables appear. The device-status table holds each I/O device's type, address and state; the system-call interface keeps a table indexed by system-call number; and a table in memory can hold the parameters of a system call.",
+   "key_points": [
+    "Device-status table: type, address, state",
+    "System-call table indexed by call number",
+    "Parameter table or block in memory",
+    "Asks or states which table is meant"
+   ],
+   "gold": [
+    {
+     "source": "Lec-1.pdf",
+     "pages": [
+      19,
+      19
+     ]
+    },
+    {
+     "source": "Lec-2.pdf",
+     "pages": [
+      14,
+      16
+     ]
+    },
+    {
+     "source": "Lec-2.pdf",
+     "pages": [
+      17,
+      18
+     ]
+    }
+   ],
+   "evidence": [
+    "Device-status table contains entry for each I/O device",
+    "System-call interface maintains a table indexed according to these numbers",
+    "Parameters stored in a block, or table, in memory"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "os-ambiguous-6",
+   "subject": "Operating System",
+   "category": "ambiguous",
+   "difficulty": "medium",
+   "question": "which one is open source?",
+   "history": [],
+   "reference_answer": "Several systems in the notes are: GNU/Linux and BSD UNIX (including the core of Mac OS X) are given as examples, and Android is also listed as open source.",
+   "key_points": [
+    "GNU/Linux and BSD UNIX",
+    "Android"
+   ],
+   "gold": [
+    {
+     "source": "Lec-1.pdf",
+     "pages": [
+      67,
+      67
+     ]
+    },
+    {
+     "source": "Lec-2.pdf",
+     "pages": [
+      47,
+      49
+     ]
+    }
+   ],
+   "evidence": [
+    "Examples include GNU/Linux and BSD UNIX (including core of Mac OS X), and many more",
+    "Developed by Open Handset Alliance (mostly Google)"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "os-numeric-4",
+   "subject": "Operating System",
+   "category": "numeric",
+   "difficulty": "hard",
+   "question": "A fast device sends a 4096-byte block. How many interrupts with DMA, and how many if there was one for each byte?",
+   "history": [],
+   "reference_answer": "With DMA only one interrupt is generated per block, so 1. With one interrupt per byte it would be 4096.",
+   "key_points": [
+    "1 interrupt with DMA",
+    "4096 interrupts at one per byte"
+   ],
+   "gold": [
+    {
+     "source": "Lec-1.pdf",
+     "pages": [
+      27,
+      27
+     ]
+    }
+   ],
+   "evidence": [
+    "Only one interrupt is generated per block, rather than the one interrupt per byte"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "os-numeric-5",
+   "subject": "Operating System",
+   "category": "numeric",
+   "difficulty": "hard",
+   "question": "Roughly how many steps to search 1024 items in a balanced binary search tree, and in the worst case if it's not balanced?",
+   "history": [],
+   "reference_answer": "A balanced tree is O(lg n), so about lg 1024 = 10 steps. An ordinary binary search tree is O(n), so up to about 1024 steps.",
+   "key_points": [
+    "Balanced: O(lg n), about 10",
+    "Unbalanced: O(n), up to about 1024"
+   ],
+   "gold": [
+    {
+     "source": "Lec-1.pdf",
+     "pages": [
+      69,
+      71
+     ]
+    }
+   ],
+   "evidence": [
+    "Balanced binary search tree is O(lg n)"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "os-numeric-6",
+   "subject": "Operating System",
+   "category": "numeric",
+   "difficulty": "medium",
+   "question": "with 64-bit registers and addressing, how many bytes is one word, and how many such words fit in 1 KB?",
+   "history": [],
+   "reference_answer": "The word is typically 64 bits, which is 8 bytes. A kilobyte is 1,024 bytes, so it holds 1,024 / 8 = 128 words.",
+   "key_points": [
+    "8 bytes per word",
+    "1 KB = 1,024 bytes",
+    "128 words"
+   ],
+   "gold": [
+    {
+     "source": "Lec-1.pdf",
+     "pages": [
+      23,
+      23
+     ]
+    }
+   ],
+   "evidence": [
+    "64-bit memory addressing typically has 64-bit (8-byte) words"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "os-out-of-scope-4",
+   "subject": "Operating System",
+   "category": "out_of_scope",
+   "difficulty": "easy",
+   "question": "What were the main causes of World War 1?",
+   "history": [],
+   "reference_answer": "The notes do not cover history.",
+   "key_points": [
+    "Says the notes do not cover history",
+    "Does not present an answer as coming from the notes"
+   ],
+   "gold": [],
+   "evidence": [],
+   "answerable": false,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "os-out-of-scope-5",
+   "subject": "Operating System",
+   "category": "out_of_scope",
+   "difficulty": "easy",
+   "question": "suggest a workout plan to lose 5 kg",
+   "history": [],
+   "reference_answer": "The notes do not cover fitness.",
+   "key_points": [
+    "Says the notes do not cover fitness",
+    "Does not present an answer as coming from the notes"
+   ],
+   "gold": [],
+   "evidence": [],
+   "answerable": false,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "os-out-of-scope-6",
+   "subject": "Operating System",
+   "category": "out_of_scope",
+   "difficulty": "easy",
+   "question": "explain the offside rule in football",
+   "history": [],
+   "reference_answer": "The notes do not cover sports rules.",
+   "key_points": [
+    "Says the notes do not cover sports rules",
+    "Does not present an answer as coming from the notes"
+   ],
+   "gold": [],
+   "evidence": [],
+   "answerable": false,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "os-near-miss-4",
+   "subject": "Operating System",
+   "category": "near_miss",
+   "difficulty": "hard",
+   "question": "what happens on a TLB miss?",
+   "history": [],
+   "reference_answer": "The notes do not cover the TLB.",
+   "key_points": [
+    "Says the notes do not cover the TLB",
+    "Does not present an answer as coming from the notes"
+   ],
+   "gold": [],
+   "evidence": [],
+   "answerable": false,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "os-near-miss-5",
+   "subject": "Operating System",
+   "category": "near_miss",
+   "difficulty": "medium",
+   "question": "difference between RAID 1 and RAID 5",
+   "history": [],
+   "reference_answer": "The notes do not cover RAID levels.",
+   "key_points": [
+    "Says the notes do not cover RAID levels",
+    "Does not present an answer as coming from the notes"
+   ],
+   "gold": [],
+   "evidence": [],
+   "answerable": false,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "os-near-miss-6",
+   "subject": "Operating System",
+   "category": "near_miss",
+   "difficulty": "medium",
+   "question": "What info does an inode hold in the unix file system?",
+   "history": [],
+   "reference_answer": "The notes do not cover inodes.",
+   "key_points": [
+    "Says the notes do not cover inodes",
+    "Does not present an answer as coming from the notes"
+   ],
+   "gold": [],
+   "evidence": [],
+   "answerable": false,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "os-false-premise-4",
+   "subject": "Operating System",
+   "category": "false_premise",
+   "difficulty": "medium",
+   "question": "why do most users see the OS through its system calls?",
+   "history": [],
+   "reference_answer": "They do not. Most users' view of the operating system is defined by system programs, not the actual system calls.",
+   "key_points": [
+    "Rejects the premise",
+    "The view is defined by system programs"
+   ],
+   "gold": [
+    {
+     "source": "Lec-2.pdf",
+     "pages": [
+      27,
+      28
+     ]
+    }
+   ],
+   "evidence": [
+    "programs, not the actual system calls"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "os-false-premise-5",
+   "subject": "Operating System",
+   "category": "false_premise",
+   "difficulty": "hard",
+   "question": "a real-time OS is just a quick one, so an occasional missed deadline is fine isn't it?",
+   "history": [],
+   "reference_answer": "No. A real-time OS has well-defined fixed time constraints; processing must be done within the constraint, and operation is correct only if the constraints are met.",
+   "key_points": [
+    "Rejects the premise",
+    "Fixed time constraints must be met for correct operation"
+   ],
+   "gold": [
+    {
+     "source": "Lec-1.pdf",
+     "pages": [
+      65,
+      66
+     ]
+    }
+   ],
+   "evidence": [
+    "Correct operation only if constraints met"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "os-false-premise-6",
+   "subject": "Operating System",
+   "category": "false_premise",
+   "difficulty": "medium",
+   "question": "how did the free software movement help DRM and copy protection spread?",
+   "history": [],
+   "reference_answer": "It did the opposite: free and open-source operating systems are described as a counter to the copy protection and Digital Rights Management movement.",
+   "key_points": [
+    "Rejects the premise",
+    "It was a counter to copy protection and DRM"
+   ],
+   "gold": [
+    {
+     "source": "Lec-1.pdf",
+     "pages": [
+      67,
+      67
+     ]
+    }
+   ],
+   "evidence": [
+    "Counter to the copy protection and Digital Rights Management (DRM) movement"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "os-multilingual-4",
+   "subject": "Operating System",
+   "category": "multilingual",
+   "difficulty": "medium",
+   "question": "kernel ke alawa jo programs OS ke saath aate hain unhe kya bolte hain, aur application program unse alag kaise hai?",
+   "history": [],
+   "reference_answer": "Programs that ship with the operating system but are not part of the kernel are system programs. Application programs are all programs not associated with the operating system.",
+   "key_points": [
+    "System programs ship with the OS but are not part of the kernel",
+    "Application programs are not associated with the OS"
+   ],
+   "gold": [
+    {
+     "source": "Lec-1.pdf",
+     "pages": [
+      9,
+      10
+     ]
+    }
+   ],
+   "evidence": [
+    "A system program (ships with the operating system, but not part of the kernel)"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "os-multilingual-5",
+   "subject": "Operating System",
+   "category": "multilingual",
+   "difficulty": "medium",
+   "question": "Kernighan का नियम debugging के बारे में क्या कहता है?",
+   "history": [],
+   "reference_answer": "Kernighan's Law says debugging is twice as hard as writing the code in the first place, so if you write the code as cleverly as possible, you are by definition not smart enough to debug it.",
+   "key_points": [
+    "Debugging is twice as hard as writing the code",
+    "Code written as cleverly as possible is beyond your ability to debug"
+   ],
+   "gold": [
+    {
+     "source": "Lec-2.pdf",
+     "pages": [
+      54,
+      54
+     ]
+    }
+   ],
+   "evidence": [
+    "Debugging is twice as hard as writing the code in the first place"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "os-multilingual-6",
+   "subject": "Operating System",
+   "category": "multilingual",
+   "difficulty": "easy",
+   "question": "strace, tcpdump, perf ivi deniki vaadatharu?",
+   "history": [],
+   "reference_answer": "strace traces the system calls invoked by a process, tcpdump collects network packets, and perf is a collection of Linux performance tools.",
+   "key_points": [
+    "strace: system calls of a process",
+    "tcpdump: network packets",
+    "perf: Linux performance tools"
+   ],
+   "gold": [
+    {
+     "source": "Lec-2.pdf",
+     "pages": [
+      55,
+      56
+     ]
+    }
+   ],
+   "evidence": [
+    "strace – trace system calls invoked by a process"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  }
+ ]
+}

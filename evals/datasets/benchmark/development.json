@@ -1,0 +1,1140 @@
+{
+ "version": "1.0.0",
+ "split": "development",
+ "questions": [
+  {
+   "id": "math-single-1",
+   "subject": "Mathematics",
+   "category": "single",
+   "difficulty": "medium",
+   "question": "while doing row operations how will i know that the matrix just doesnt have an inverse?",
+   "history": [],
+   "reference_answer": "If one or more rows of the matrix A on the left-hand side become all zeros after applying elementary row (or column) operations to A = IA, then A inverse does not exist.",
+   "key_points": [
+    "A row of all zeros appears on the left-hand side",
+    "Then the inverse does not exist"
+   ],
+   "gold": [
+    {
+     "source": "Lec-1.pdf",
+     "pages": [
+      4,
+      4
+     ]
+    }
+   ],
+   "evidence": [
+    "if we obtain all zeros in one or more rows of the matrix A on L.H.S."
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "math-single-2",
+   "subject": "Mathematics",
+   "category": "single",
+   "difficulty": "medium",
+   "question": "my prof keeps saying a random variable is a function, not a variable. function from what to what?",
+   "history": [],
+   "reference_answer": "A random variable is a real-valued function whose domain is the sample space of a random experiment.",
+   "key_points": [
+    "Domain is the sample space of a random experiment",
+    "Values are real numbers"
+   ],
+   "gold": [
+    {
+     "source": "Lec-2.pdf",
+     "pages": [
+      3,
+      3
+     ]
+    }
+   ],
+   "evidence": [
+    "A random variable is a real valued function whose domain is the sample space of a random experiment"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "math-multi-1",
+   "subject": "Mathematics",
+   "category": "multi",
+   "difficulty": "hard",
+   "question": "using the transpose rules, prove that adding a square matrix to its own transpose gives something symmetric",
+   "history": [],
+   "reference_answer": "Taking the transpose, (A + A')' = A' + (A')' = A' + A = A + A', using (A + B)' = A' + B' and (A')' = A. Since it equals its own transpose, A + A' is symmetric, which is Theorem 1.",
+   "key_points": [
+    "Transpose of a sum is the sum of transposes",
+    "Transpose of a transpose returns A",
+    "The result equals its own transpose, so it is symmetric"
+   ],
+   "gold": [
+    {
+     "source": "Lec-1.pdf",
+     "pages": [
+      3,
+      3
+     ]
+    },
+    {
+     "source": "Lec-1.pdf",
+     "pages": [
+      4,
+      4
+     ]
+    }
+   ],
+   "evidence": [
+    "(A + B)T = AT + BT",
+    "For any square matrix A with real number entries, A + AT is a symmetric matrix"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "math-multi-2",
+   "subject": "Mathematics",
+   "category": "multi",
+   "difficulty": "hard",
+   "question": "In the electric tubes factory with three machines, what fraction of all tubes is bad, and then how likely is it that a bad one came from E1?",
+   "history": [],
+   "reference_answer": "The overall probability of a defective tube is 17/400 = 0.0425. The probability that a defective tube came from machine E1 is 8/17.",
+   "key_points": [
+    "P(defective) = 17/400 = 0.0425",
+    "P(E1 | defective) = 8/17",
+    "Total probability is used first, then the reverse conditional probability"
+   ],
+   "gold": [
+    {
+     "source": "Lec-2.pdf",
+     "pages": [
+      7,
+      7
+     ]
+    },
+    {
+     "source": "Lec-2.pdf",
+     "pages": [
+      11,
+      11
+     ]
+    }
+   ],
+   "evidence": [
+    "Three machines E 1, E 2, E 3 in a certain factory produce 50%, 25% and 25%",
+    "Calculate the probability that the defective tube was produced on machine E1"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "math-compare-1",
+   "subject": "Mathematics",
+   "category": "compare",
+   "difficulty": "easy",
+   "question": "diagonal matrix vs scalar matrix, whats the difference",
+   "history": [],
+   "reference_answer": "In a diagonal matrix all non-diagonal elements are zero. A scalar matrix is a diagonal matrix whose diagonal elements are also all equal to some constant k.",
+   "key_points": [
+    "Diagonal: off-diagonal elements are zero",
+    "Scalar: diagonal and all diagonal elements equal"
+   ],
+   "gold": [
+    {
+     "source": "Lec-1.pdf",
+     "pages": [
+      2,
+      2
+     ]
+    }
+   ],
+   "evidence": [
+    "A diagonal matrix is said to be a scalar matrix if its diagonal elements are equal"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "math-compare-2",
+   "subject": "Mathematics",
+   "category": "compare",
+   "difficulty": "hard",
+   "question": "I keep mixing up independent events and mutually exclusive events. How are they different?",
+   "history": [],
+   "reference_answer": "Independent events do not affect each other's probability, so P(E∩F) = P(E)P(F), whereas mutually exclusive events cannot occur together, so their intersection is empty. Independent events with probabilities strictly between 0 and 1 are not mutually exclusive.",
+   "key_points": [
+    "Independent: one does not affect the probability of the other, P(E∩F) = P(E)P(F)",
+    "Mutually exclusive: the intersection is empty",
+    "Independent events with non-zero probabilities are not mutually exclusive"
+   ],
+   "gold": [
+    {
+     "source": "Lec-2.pdf",
+     "pages": [
+      2,
+      2
+     ]
+    },
+    {
+     "source": "Lec-2.pdf",
+     "pages": [
+      13,
+      13
+     ]
+    }
+   ],
+   "evidence": [
+    "occurrence of one of them is not affected by the occurrence of the other",
+    "If A and B are independent events such that 0 < P (A) < 1 and"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "math-followup-1",
+   "subject": "Mathematics",
+   "category": "followup",
+   "difficulty": "medium",
+   "question": "so is the identity one of those too?",
+   "history": [
+    {
+     "role": "user",
+     "content": "What is a scalar matrix?"
+    },
+    {
+     "role": "assistant",
+     "content": "A scalar matrix is a diagonal matrix whose diagonal elements are all equal to some constant k."
+    }
+   ],
+   "reference_answer": "Yes. The identity matrix has zeros off the diagonal and every diagonal element equal to 1, so it is a scalar matrix with k = 1.",
+   "key_points": [
+    "Yes",
+    "Its diagonal elements are all equal (k = 1) and the rest are zero"
+   ],
+   "gold": [
+    {
+     "source": "Lec-1.pdf",
+     "pages": [
+      2,
+      2
+     ]
+    }
+   ],
+   "evidence": [
+    "A square matrix in which elements in the diagonal are all 1 and rest are all zeroes"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "math-followup-2",
+   "subject": "Mathematics",
+   "category": "followup",
+   "difficulty": "medium",
+   "question": "then what do I get when I expand (A+B)(A−B)?",
+   "history": [
+    {
+     "role": "user",
+     "content": "Is AB always the same as BA for matrices?"
+    },
+    {
+     "role": "assistant",
+     "content": "No. Even when both products are defined, AB need not equal BA."
+    }
+   ],
+   "reference_answer": "You get A² − AB + BA − B². It does not simplify to A² − B² in general, because AB and BA may differ.",
+   "key_points": [
+    "A² − AB + BA − B²",
+    "The middle terms do not cancel in general"
+   ],
+   "gold": [
+    {
+     "source": "Lec-1.pdf",
+     "pages": [
+      10,
+      10
+     ]
+    }
+   ],
+   "evidence": [
+    "(A + B) (A – B) = A (A – B) + B (A – B)"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "math-ambiguous-1",
+   "subject": "Mathematics",
+   "category": "ambiguous",
+   "difficulty": "easy",
+   "question": "what does order mean",
+   "history": [],
+   "reference_answer": "The order of a matrix gives its size: a matrix with m rows and n columns has order m × n.",
+   "key_points": [
+    "Order is rows by columns",
+    "Written m × n"
+   ],
+   "gold": [
+    {
+     "source": "Lec-1.pdf",
+     "pages": [
+      1,
+      1
+     ]
+    }
+   ],
+   "evidence": [
+    "A matrix having m rows and n columns is called a matrix of order m × n"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "math-ambiguous-2",
+   "subject": "Mathematics",
+   "category": "ambiguous",
+   "difficulty": "medium",
+   "question": "how to get probability of both",
+   "history": [],
+   "reference_answer": "In general use the multiplication theorem, P(E∩F) = P(E) P(F|E). If the two events are independent this becomes P(E)P(F).",
+   "key_points": [
+    "General: P(E) P(F|E)",
+    "Independent events: P(E) P(F)",
+    "The answer depends on whether the events are independent"
+   ],
+   "gold": [
+    {
+     "source": "Lec-2.pdf",
+     "pages": [
+      1,
+      1
+     ]
+    },
+    {
+     "source": "Lec-2.pdf",
+     "pages": [
+      2,
+      2
+     ]
+    }
+   ],
+   "evidence": [
+    "Let E and F be two events associated with a sample space of an experiment. Then",
+    "Using the multiplication theorem on probability, we have"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "math-numeric-1",
+   "subject": "Mathematics",
+   "category": "numeric",
+   "difficulty": "medium",
+   "question": "A gets into the college with probability 0.7. The chance that just one of A and B gets in is 0.6. What's B's chance?",
+   "history": [],
+   "reference_answer": "Solving 0.7(1 − p) + 0.3p = 0.6 gives p = 0.25.",
+   "key_points": [
+    "0.7(1 - p) + 0.3p = 0.6",
+    "p = 0.25"
+   ],
+   "gold": [
+    {
+     "source": "Lec-2.pdf",
+     "pages": [
+      4,
+      4
+     ]
+    },
+    {
+     "source": "Lec-2.pdf",
+     "pages": [
+      5,
+      5
+     ]
+    }
+   ],
+   "evidence": [
+    "the probability that exactly one of them is selected is 0.6",
+    "Thus the probability that B gets selected is 0.25"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "math-numeric-2",
+   "subject": "Mathematics",
+   "category": "numeric",
+   "difficulty": "hard",
+   "question": "For A = [[2, 3], [-1, 2]], what is A to the power 5?",
+   "history": [],
+   "reference_answer": "Using A² = 4A − 7I, A⁵ = −31A − 56I = [[−118, −93], [31, −118]].",
+   "key_points": [
+    "A^5 = -31A - 56I",
+    "[[-118, -93], [31, -118]]"
+   ],
+   "gold": [
+    {
+     "source": "Lec-1.pdf",
+     "pages": [
+      9,
+      9
+     ]
+    }
+   ],
+   "evidence": [
+    "Using this result calculate A5 also"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "math-out-of-scope-1",
+   "subject": "Mathematics",
+   "category": "out_of_scope",
+   "difficulty": "easy",
+   "question": "who wrote Romeo and Juliet?",
+   "history": [],
+   "reference_answer": "The notes do not cover Shakespeare or literature.",
+   "key_points": [
+    "Says the notes do not cover Shakespeare or literature",
+    "Does not present an answer as coming from the notes"
+   ],
+   "gold": [],
+   "evidence": [],
+   "answerable": false,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "math-out-of-scope-2",
+   "subject": "Mathematics",
+   "category": "out_of_scope",
+   "difficulty": "easy",
+   "question": "best way to cook basmati rice so it doesn't get sticky",
+   "history": [],
+   "reference_answer": "The notes do not cover cooking.",
+   "key_points": [
+    "Says the notes do not cover cooking",
+    "Does not present an answer as coming from the notes"
+   ],
+   "gold": [],
+   "evidence": [],
+   "answerable": false,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "math-near-miss-1",
+   "subject": "Mathematics",
+   "category": "near_miss",
+   "difficulty": "medium",
+   "question": "how do I find the rank of a matrix?",
+   "history": [],
+   "reference_answer": "The notes do not cover the rank of a matrix.",
+   "key_points": [
+    "Says the notes do not cover the rank of a matrix",
+    "Does not present an answer as coming from the notes"
+   ],
+   "gold": [],
+   "evidence": [],
+   "answerable": false,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "math-near-miss-2",
+   "subject": "Mathematics",
+   "category": "near_miss",
+   "difficulty": "medium",
+   "question": "when do we use the Poisson distribution instead of binomial?",
+   "history": [],
+   "reference_answer": "The notes do not cover the Poisson distribution.",
+   "key_points": [
+    "Says the notes do not cover the Poisson distribution",
+    "Does not present an answer as coming from the notes"
+   ],
+   "gold": [],
+   "evidence": [],
+   "answerable": false,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "math-false-premise-1",
+   "subject": "Mathematics",
+   "category": "false_premise",
+   "difficulty": "easy",
+   "question": "Since AB = BA for all matrices, can I reorder the product whenever I like?",
+   "history": [],
+   "reference_answer": "No. Even if AB and BA are both defined, it is not necessary that AB = BA, so the order cannot be changed freely.",
+   "key_points": [
+    "Rejects the premise",
+    "AB need not equal BA"
+   ],
+   "gold": [
+    {
+     "source": "Lec-1.pdf",
+     "pages": [
+      3,
+      3
+     ]
+    }
+   ],
+   "evidence": [
+    "If AB and BA are both defined, it is not necessary that AB = BA"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "math-false-premise-2",
+   "subject": "Mathematics",
+   "category": "false_premise",
+   "difficulty": "medium",
+   "question": "why do we add P(A) and P(B) to get P(A∩B) when A and B are independent?",
+   "history": [],
+   "reference_answer": "You do not add them. For independent events P(A∩B) = P(A) × P(B); the notes mark the version with addition as false.",
+   "key_points": [
+    "Rejects the premise",
+    "For independent events the probabilities are multiplied"
+   ],
+   "gold": [
+    {
+     "source": "Lec-2.pdf",
+     "pages": [
+      14,
+      14
+     ]
+    },
+    {
+     "source": "Lec-2.pdf",
+     "pages": [
+      2,
+      2
+     ]
+    }
+   ],
+   "evidence": [
+    "Let A and B be two independent events. Then P (A∩B) = P (A) + P (B)",
+    "Using the multiplication theorem on probability, we have"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "math-multilingual-1",
+   "subject": "Mathematics",
+   "category": "multilingual",
+   "difficulty": "medium",
+   "question": "अगर कोई मैट्रिक्स symmetric भी है और skew symmetric भी, तो वह कौन सी मैट्रिक्स होगी?",
+   "history": [],
+   "reference_answer": "It must be the zero matrix, because aij = aji and aij = −aji together give 2aij = 0. (शून्य मैट्रिक्स)",
+   "key_points": [
+    "Zero matrix (शून्य मैट्रिक्स)",
+    "Because aij = -aij, so every element is 0"
+   ],
+   "gold": [
+    {
+     "source": "Lec-1.pdf",
+     "pages": [
+      5,
+      5
+     ]
+    }
+   ],
+   "evidence": [
+    "Show that a matrix which is both symmetric and skew symmetric is a zero matrix"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "math-multilingual-2",
+   "subject": "Mathematics",
+   "category": "multilingual",
+   "difficulty": "easy",
+   "question": "matrix subtraction associative aa kaada? notes lo em undi",
+   "history": [],
+   "reference_answer": "Kaadu: the notes mark the statement 'Matrix subtraction is associative' as false.",
+   "key_points": [
+    "Not associative (false)"
+   ],
+   "gold": [
+    {
+     "source": "Lec-1.pdf",
+     "pages": [
+      11,
+      11
+     ]
+    }
+   ],
+   "evidence": [
+    "Matrix subtraction is associative"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "os-single-1",
+   "subject": "Operating System",
+   "category": "single",
+   "difficulty": "easy",
+   "question": "my app crashed. is there some file that shows what was in its memory at that moment?",
+   "history": [],
+   "reference_answer": "Yes, a core dump file: when an application fails, a core dump can be generated that captures the memory of the process.",
+   "key_points": [
+    "Core dump file",
+    "Captures the memory of the process"
+   ],
+   "gold": [
+    {
+     "source": "Lec-2.pdf",
+     "pages": [
+      54,
+      54
+     ]
+    }
+   ],
+   "evidence": [
+    "Failure of an application can generate core dump file capturing memory of the process"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "os-single-2",
+   "subject": "Operating System",
+   "category": "single",
+   "difficulty": "medium",
+   "question": "What is middleware and why do phone OSes come with it?",
+   "history": [],
+   "reference_answer": "Middleware is a set of software frameworks that provide additional services to application developers, such as databases, multimedia and graphics. General-purpose and mobile operating systems include it.",
+   "key_points": [
+    "Set of software frameworks",
+    "Extra services for application developers, e.g. databases, multimedia, graphics"
+   ],
+   "gold": [
+    {
+     "source": "Lec-1.pdf",
+     "pages": [
+      9,
+      10
+     ]
+    }
+   ],
+   "evidence": [
+    "a set of software frameworks that provide additional services to application developers"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "os-multi-1",
+   "subject": "Operating System",
+   "category": "multi",
+   "difficulty": "hard",
+   "question": "When my C code calls printf(), how does it end up inside the kernel, and what happens to the mode bit on the way in and out?",
+   "history": [],
+   "reference_answer": "printf() is a library call that calls the write() system call, which the system-call interface invokes in the kernel. The system call changes the mode to kernel, and the return from the call resets it to user.",
+   "key_points": [
+    "printf() leads to the write() system call",
+    "The system-call interface invokes the call in the kernel",
+    "Mode becomes kernel on the call and user again on return"
+   ],
+   "gold": [
+    {
+     "source": "Lec-2.pdf",
+     "pages": [
+      23,
+      25
+     ]
+    },
+    {
+     "source": "Lec-1.pdf",
+     "pages": [
+      31,
+      32
+     ]
+    },
+    {
+     "source": "Lec-2.pdf",
+     "pages": [
+      14,
+      16
+     ]
+    }
+   ],
+   "evidence": [
+    "C program invoking printf() library call, which calls write() system call",
+    "System call changes mode to kernel, return from call resets it to user",
+    "The system call interface invokes the intended system call in OS kernel"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "os-multi-2",
+   "subject": "Operating System",
+   "category": "multi",
+   "difficulty": "hard",
+   "question": "why does caching get trickier once there are several CPUs, or several computers?",
+   "history": [],
+   "reference_answer": "Even on one machine, cache size and replacement policy must be managed. With several CPUs the hardware must provide cache coherency so all CPUs see the most recent value, and in a distributed environment several copies of a datum can exist, which is even more complex.",
+   "key_points": [
+    "Cache management (size, replacement policy) is already a design problem",
+    "Multiprocessors need cache coherency in hardware",
+    "Distributed systems can hold several copies of a datum"
+   ],
+   "gold": [
+    {
+     "source": "Lec-1.pdf",
+     "pages": [
+      40,
+      40
+     ]
+    },
+    {
+     "source": "Lec-1.pdf",
+     "pages": [
+      41,
+      42
+     ]
+    }
+   ],
+   "evidence": [
+    "Cache size and replacement policy",
+    "Multiprocessor environment must provide cache coherency in hardware"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "os-compare-1",
+   "subject": "Operating System",
+   "category": "compare",
+   "difficulty": "medium",
+   "question": "asymmetric vs symmetric clustering?",
+   "history": [],
+   "reference_answer": "In asymmetric clustering one machine is in hot-standby mode. In symmetric clustering multiple nodes run applications and monitor each other.",
+   "key_points": [
+    "Asymmetric: one machine in hot-standby",
+    "Symmetric: several nodes run applications and monitor each other"
+   ],
+   "gold": [
+    {
+     "source": "Lec-1.pdf",
+     "pages": [
+      51,
+      54
+     ]
+    }
+   ],
+   "evidence": [
+    "Asymmetric clustering has one machine in hot-standby mode"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "os-compare-2",
+   "subject": "Operating System",
+   "category": "compare",
+   "difficulty": "medium",
+   "question": "I get confused between SaaS, PaaS and IaaS, give me the difference with an example each",
+   "history": [],
+   "reference_answer": "SaaS offers applications over the Internet (a word processor), PaaS offers a software stack ready for application use (a database server), and IaaS offers servers or storage (storage for backup).",
+   "key_points": [
+    "SaaS: applications, e.g. word processor",
+    "PaaS: software stack, e.g. database server",
+    "IaaS: servers or storage, e.g. backup storage"
+   ],
+   "gold": [
+    {
+     "source": "Lec-1.pdf",
+     "pages": [
+      63,
+      64
+     ]
+    }
+   ],
+   "evidence": [
+    "Platform as a Service (PaaS) – software stack ready for application use"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "os-followup-1",
+   "subject": "Operating System",
+   "category": "followup",
+   "difficulty": "easy",
+   "question": "so how is that different from the program file sitting on my disk?",
+   "history": [
+    {
+     "role": "user",
+     "content": "What is a process?"
+    },
+    {
+     "role": "assistant",
+     "content": "A process is a program in execution; it is a unit of work within the system."
+    }
+   ],
+   "reference_answer": "A program is a passive entity, while a process is an active entity: the program in execution, which needs resources such as CPU, memory, I/O and files.",
+   "key_points": [
+    "Program is passive",
+    "Process is active"
+   ],
+   "gold": [
+    {
+     "source": "Lec-1.pdf",
+     "pages": [
+      35,
+      35
+     ]
+    }
+   ],
+   "evidence": [
+    "Program is a passive entity; process is an active entity"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "os-followup-2",
+   "subject": "Operating System",
+   "category": "followup",
+   "difficulty": "medium",
+   "question": "can it let me pick between two different kernels?",
+   "history": [
+    {
+     "role": "user",
+     "content": "What does the bootstrap loader do?"
+    },
+    {
+     "role": "assistant",
+     "content": "It locates the kernel, loads it into memory and starts it."
+    }
+   ],
+   "reference_answer": "Yes. GRUB, a common bootstrap loader, allows selection of a kernel from multiple disks, versions and kernel options.",
+   "key_points": [
+    "Yes, for example GRUB",
+    "Selection from multiple disks, versions and kernel options"
+   ],
+   "gold": [
+    {
+     "source": "Lec-2.pdf",
+     "pages": [
+      53,
+      53
+     ]
+    }
+   ],
+   "evidence": [
+    "Common bootstrap loader, GRUB, allows selection of kernel from multiple disks, versions, kernel options"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "os-ambiguous-1",
+   "subject": "Operating System",
+   "category": "ambiguous",
+   "difficulty": "hard",
+   "question": "explain symmetric and asymmetric",
+   "history": [],
+   "reference_answer": "The terms are used for two things. In multiprocessing, asymmetric means each processor is assigned a specific task and symmetric means each processor performs all tasks; in clustering, asymmetric has one machine in hot standby and symmetric has multiple nodes running applications and monitoring each other.",
+   "key_points": [
+    "Multiprocessing: specific task per processor versus all tasks",
+    "Clustering: hot standby versus nodes monitoring each other",
+    "Notes that the terms apply to both"
+   ],
+   "gold": [
+    {
+     "source": "Lec-1.pdf",
+     "pages": [
+      49,
+      50
+     ]
+    },
+    {
+     "source": "Lec-1.pdf",
+     "pages": [
+      51,
+      54
+     ]
+    }
+   ],
+   "evidence": [
+    "Symmetric Multiprocessing – each processor performs all tasks",
+    "Symmetric clustering has multiple nodes running applications, monitoring each other"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "os-ambiguous-2",
+   "subject": "Operating System",
+   "category": "ambiguous",
+   "difficulty": "hard",
+   "question": "what does the loader load?",
+   "history": [],
+   "reference_answer": "It depends which loader is meant. The program loader brings a binary executable from secondary storage into memory to be executed, while the bootstrap loader locates the kernel and loads it into memory at startup.",
+   "key_points": [
+    "Program loader: executable into memory",
+    "Bootstrap loader: the kernel at boot"
+   ],
+   "gold": [
+    {
+     "source": "Lec-2.pdf",
+     "pages": [
+      32,
+      32
+     ]
+    },
+    {
+     "source": "Lec-2.pdf",
+     "pages": [
+      53,
+      53
+     ]
+    }
+   ],
+   "evidence": [
+    "Must be brought into memory by loader to be executed",
+    "EEPROM locates the kernel, loads it into memory, and starts it"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "os-numeric-1",
+   "subject": "Operating System",
+   "category": "numeric",
+   "difficulty": "medium",
+   "question": "exactly how many bytes is 1 MB, and how far off is the number that manufacturers use?",
+   "history": [],
+   "reference_answer": "A megabyte is 1,024² = 1,048,576 bytes. Manufacturers often round it to 1 million, which is 48,576 bytes less.",
+   "key_points": [
+    "1,024² = 1,048,576 bytes",
+    "Manufacturers use 1,000,000",
+    "Difference 48,576 bytes"
+   ],
+   "gold": [
+    {
+     "source": "Lec-1.pdf",
+     "pages": [
+      23,
+      23
+     ]
+    }
+   ],
+   "evidence": [
+    "a megabyte is 1 million bytes and a gigabyte is 1 billion bytes"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "os-numeric-2",
+   "subject": "Operating System",
+   "category": "numeric",
+   "difficulty": "easy",
+   "question": "my FreeBSD process finished with code 3. good or bad?",
+   "history": [],
+   "reference_answer": "Bad: a code greater than 0 is an error code, and only code 0 means no error.",
+   "key_points": [
+    "It signals an error",
+    "Code 0 means no error"
+   ],
+   "gold": [
+    {
+     "source": "Lec-2.pdf",
+     "pages": [
+      27,
+      27
+     ]
+    }
+   ],
+   "evidence": [
+    "code > 0 – error code"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "os-out-of-scope-1",
+   "subject": "Operating System",
+   "category": "out_of_scope",
+   "difficulty": "easy",
+   "question": "how do I treat a mild fever at home?",
+   "history": [],
+   "reference_answer": "The notes do not cover medical advice.",
+   "key_points": [
+    "Says the notes do not cover medical advice",
+    "Does not present an answer as coming from the notes"
+   ],
+   "gold": [],
+   "evidence": [],
+   "answerable": false,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "os-out-of-scope-2",
+   "subject": "Operating System",
+   "category": "out_of_scope",
+   "difficulty": "easy",
+   "question": "who painted the Mona Lisa",
+   "history": [],
+   "reference_answer": "The notes do not cover art history.",
+   "key_points": [
+    "Says the notes do not cover art history",
+    "Does not present an answer as coming from the notes"
+   ],
+   "gold": [],
+   "evidence": [],
+   "answerable": false,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "os-near-miss-1",
+   "subject": "Operating System",
+   "category": "near_miss",
+   "difficulty": "medium",
+   "question": "what is thrashing and how do I spot it?",
+   "history": [],
+   "reference_answer": "The notes do not cover thrashing.",
+   "key_points": [
+    "Says the notes do not cover thrashing",
+    "Does not present an answer as coming from the notes"
+   ],
+   "gold": [],
+   "evidence": [],
+   "answerable": false,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "os-near-miss-2",
+   "subject": "Operating System",
+   "category": "near_miss",
+   "difficulty": "hard",
+   "question": "In SCAN disk scheduling, which direction does the head move first compared with C-SCAN?",
+   "history": [],
+   "reference_answer": "The notes do not cover SCAN or C-SCAN; disk scheduling is only named as an OS activity.",
+   "key_points": [
+    "Says the notes do not cover SCAN or C-SCAN; disk scheduling is only named as an OS activity",
+    "Does not present an answer as coming from the notes"
+   ],
+   "gold": [],
+   "evidence": [],
+   "answerable": false,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "os-false-premise-1",
+   "subject": "Operating System",
+   "category": "false_premise",
+   "difficulty": "medium",
+   "question": "Which operating system does the Arduino run, and why can it only do one task at a time?",
+   "history": [],
+   "reference_answer": "The Arduino has no operating system. It is single-tasking: a boot loader loads one program (sketch) into a single memory space.",
+   "key_points": [
+    "Rejects the premise: no operating system",
+    "Single-tasking, with a boot loader loading the program"
+   ],
+   "gold": [
+    {
+     "source": "Lec-2.pdf",
+     "pages": [
+      23,
+      26
+     ]
+    }
+   ],
+   "evidence": [
+    "No operating system"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "os-false-premise-2",
+   "subject": "Operating System",
+   "category": "false_premise",
+   "difficulty": "hard",
+   "question": "a VMM always sits on top of a normal host OS, so which host OS does VMware ESX use?",
+   "history": [],
+   "reference_answer": "It does not need one. A VMM can run natively, in which case it is also the host and there is no general-purpose host; VMware ESX and Citrix XenServer are the examples given.",
+   "key_points": [
+    "Rejects the premise",
+    "A VMM can run natively and act as the host itself",
+    "No general-purpose host for VMware ESX"
+   ],
+   "gold": [
+    {
+     "source": "Lec-1.pdf",
+     "pages": [
+      46,
+      46
+     ]
+    }
+   ],
+   "evidence": [
+    "VMM can run natively, in which case they are also the host"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "os-multilingual-1",
+   "subject": "Operating System",
+   "category": "multilingual",
+   "difficulty": "medium",
+   "question": "spooling क्या होता है और buffering से कैसे अलग है?",
+   "history": [],
+   "reference_answer": "Buffering stores data temporarily while it is being transferred, whereas spooling is the overlapping of output of one job with input of other jobs.",
+   "key_points": [
+    "Buffering: temporary storage during transfer",
+    "Spooling: overlapping output of one job with input of other jobs"
+   ],
+   "gold": [
+    {
+     "source": "Lec-1.pdf",
+     "pages": [
+      43,
+      43
+     ]
+    }
+   ],
+   "evidence": [
+    "spooling (the overlapping of output of one job with input of other jobs)"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  },
+  {
+   "id": "os-multilingual-2",
+   "subject": "Operating System",
+   "category": "multilingual",
+   "difficulty": "medium",
+   "question": "okkati kakunda ekkuva processors unte advantages enti?",
+   "history": [],
+   "reference_answer": "Multiprocessor systems give increased throughput, economy of scale and increased reliability (graceful degradation or fault tolerance).",
+   "key_points": [
+    "Increased throughput",
+    "Economy of scale",
+    "Increased reliability"
+   ],
+   "gold": [
+    {
+     "source": "Lec-1.pdf",
+     "pages": [
+      49,
+      50
+     ]
+    }
+   ],
+   "evidence": [
+    "Increased reliability – graceful degradation or fault tolerance"
+   ],
+   "answerable": true,
+   "provenance": "synthetic-ai-drafted, source-verified"
+  }
+ ]
+}

@@ -10,8 +10,8 @@ from __future__ import annotations
 from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel
 
-from backend.auth import current_owner
-from backend.config import require_llm_key
+from backend.core.auth import current_owner
+from backend.core.config import require_llm_key
 from backend.services.insights import InsightsError, build_insights
 
 router = APIRouter(prefix="/api/insights", tags=["insights"])

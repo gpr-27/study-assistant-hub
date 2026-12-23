@@ -93,8 +93,3 @@ def generate_mindmap_ex(*, topic: str | None = None, content: str | None = None,
     if central:                                   # topic mode: keep the user's wording
         root["label"] = central[:_MAX_LABEL_CHARS]
     return root, _gen.public(res)
-
-
-def generate_mindmap(*, topic: str | None = None, content: str | None = None, model: str | None = None) -> dict:
-    """Back-compat: the root {label, children} dict only (see :func:`generate_mindmap_ex`)."""
-    return generate_mindmap_ex(topic=topic, content=content, model=model)[0]

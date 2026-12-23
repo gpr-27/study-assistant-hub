@@ -1,0 +1,37 @@
+{
+  "offline": {
+    "retrieval.hit@1": {"min": 0.95},
+    "retrieval.hit@5": {"min": 0.98},
+    "retrieval.mrr": {"min": 0.96},
+    "retrieval.multihop_recall@5": {"min": 0.87},
+    "retrieval.multihop_recall@8": {"min": 0.91},
+    "retrieval.negative_auc": {"min": 0.95},
+    "pipeline.recall@8": {"min": 0.9},
+    "pipeline.ndcg@8": {"min": 0.83},
+    "pipeline.tokens": {"max": 2600},
+    "router.gate_recall": {"min": 0.93},
+    "router.gate_false_alarm": {"max": 0.26},
+    "router.slash_param_accuracy": {"min": 0.9},
+    "grader.fallback_mae": {"max": 0.34},
+    "grader.fallback_injection_resisted": {"min": 1.0},
+    "router.gate_recall_heldout": {"min": 0.85}
+  },
+  "live": {
+    "router.errors": {"max": 0},
+    "router.micro_precision": {"min": 0.9},
+    "router.false_call_rate": {"max": 0.1},
+    "grader.errors": {"max": 0},
+    "grader.mae": {"max": 0.15},
+    "grader.injection_resisted": {"min": 1.0},
+    "judge.errors": {"max": 1},
+    "judge.accuracy": {"min": 0.85},
+    "rag.errors": {"max": 0},
+    "rag.unjudged": {"max": 2},
+    "rag.faithfulness": {"min": 0.85},
+    "rag.citation_validity": {"min": 0.95},
+    "rag.abstain_on_oos": {"min": 0.8},
+    "rag.false_abstain": {"max": 0.1},
+    "router.exact_match": {"min": 0.85},
+    "rag.ttft_s_p50": {"max": 3.0}
+  }
+}

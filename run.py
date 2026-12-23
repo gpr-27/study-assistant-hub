@@ -2,9 +2,9 @@
 
 Production runs on Vercel (static frontend + the serverless function api/index.py); this script
 is the dev entry point only. For a closer-to-production local run use `vercel dev` (see
-DEPLOYMENT.md). Requires the dev dependencies:  pip install -r requirements-dev.txt
+docs/DEPLOYMENT.md). Requires the dev dependencies:  pip install -r requirements-dev.txt
 
-Host, port, and auto-reload come entirely from configuration (backend.config,
+Host, port, and auto-reload come entirely from configuration (backend.core.config,
 which reads .env) — nothing about the environment is hardcoded here. The server
 refuses to start if required configuration is missing.
 """
@@ -37,7 +37,7 @@ _reexec_in_venv_if_needed()
 
 import uvicorn  # noqa: E402 — imported only after the venv re-exec guard
 
-from backend import config  # noqa: E402 — imported after the venv re-exec guard
+from backend.core import config  # noqa: E402 — imported after the venv re-exec guard
 
 
 def main() -> None:
@@ -46,7 +46,7 @@ def main() -> None:
         config.validate_config()
     except config.ConfigError as exc:
         # Fail fast with a clear, actionable message instead of crashing deep in
-        # uvicorn/Groq later. Nothing is started until configuration is valid.
+        # uvicorn or an LLM call later. Nothing is started until configuration is valid.
         print(str(exc), file=sys.stderr)
         sys.exit(1)
 
@@ -58,7 +58,7 @@ def main() -> None:
     if config.SPLIT_ORIGIN:
         import threading
 
-        from frontend_server import serve as serve_frontend
+        from scripts.frontend_server import serve as serve_frontend
 
         threading.Thread(target=serve_frontend, daemon=True, name="frontend-server").start()
 

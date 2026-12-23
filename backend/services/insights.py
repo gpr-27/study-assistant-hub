@@ -16,17 +16,16 @@ without ever calling the LLM. Every payload carries ``llm`` (the model that wrot
 from __future__ import annotations
 
 import json
-import logging
 import threading
 import time
 from collections import OrderedDict
 from datetime import datetime, timezone
 
-from backend import cache, db, llm_chain
+from backend.core import privacy
+from backend.llm import llm_chain
 from backend.services.llm_json import extract_json_object
 from backend.services.progress import build_summary
-
-log = logging.getLogger(__name__)
+from backend.storage import cache, db
 
 _MAX_OUTPUT_TOKENS = 2048   # reasoning models spend output tokens thinking; a small cap = empty reply
 _RECENT_TITLES = 6          # how many recent item titles per kind feed the digest
@@ -93,6 +92,11 @@ def _activity_digest(owner: str) -> tuple[dict, int]:
     return digest, activity
 
 
+def _rows(value: object) -> list:
+    """A model-supplied list, or [] when it is anything else."""
+    return value if isinstance(value, list) else []
+
+
 def _analyze(digest: dict) -> tuple[dict, dict]:
     """One bounded chain call turning the digest into structured insights. Returns (insights, llm)."""
     instruction = (
@@ -109,23 +113,24 @@ def _analyze(digest: dict) -> tuple[dict, dict]:
     )
     result = llm_chain.chat(_SYSTEM, [{"role": "user", "content": instruction}],
                             max_tokens=_MAX_OUTPUT_TOKENS, temperature=0.4, json_mode=True,
-                            deadline_s=_DEADLINE_S)
+                            deadline_s=_DEADLINE_S,
+                            sensitive=privacy.for_upload())     # titles can be the names of uploaded files
     data = extract_json_object(result.text)
     if not data.get("headline"):
         raise InsightsError("The model returned an unusable analysis; try refreshing.")
     insights = {
         "headline": str(data.get("headline")),
-        "observations": [str(o) for o in (data.get("observations") or []) if o][:4],
+        "observations": [str(o) for o in _rows(data.get("observations")) if o][:4],
         "recommendations": [
             {
                 "action": str(r.get("action") or ""),
                 "reason": str(r.get("reason") or ""),
                 "tool": r.get("tool") if isinstance(r.get("tool"), str) else None,
             }
-            for r in (data.get("recommendations") or [])
+            for r in _rows(data.get("recommendations"))
             if isinstance(r, dict) and r.get("action")
         ][:4],
-        "focus_topics": [str(t) for t in (data.get("focus_topics") or []) if t][:5],
+        "focus_topics": [str(t) for t in _rows(data.get("focus_topics")) if t][:5],
     }
     return insights, result.to_public()
 

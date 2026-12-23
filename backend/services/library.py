@@ -27,8 +27,9 @@ from collections import Counter, OrderedDict
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from backend import db, documents, vector_store
+from backend.rag import documents, vector_store
 from backend.services import progress
+from backend.storage import db
 
 log = logging.getLogger(__name__)
 
@@ -403,7 +404,7 @@ def _build(owner: str) -> dict:
     visible = documents.list_subjects(owner)
     hidden = []
     try:
-        from backend import prefs
+        from backend.services import prefs
         hidden = prefs.hidden_standard(owner)
     except Exception:  # noqa: BLE001
         pass
@@ -535,7 +536,7 @@ def clear_cache() -> None:
 def _token(owner: str) -> tuple:
     hidden: tuple = ()
     try:
-        from backend import prefs
+        from backend.services import prefs
         hidden = tuple(prefs.hidden_standard(owner))
     except Exception:  # noqa: BLE001
         pass
@@ -544,7 +545,7 @@ def _token(owner: str) -> tuple:
 
 def get(owner: str, *, refresh: bool = False) -> dict:
     """The owner's built library (cached ``_TTL_S``). Treat as read-only."""
-    from backend import cache as shared
+    from backend.storage import cache as shared
 
     tok = _token(owner)
     now = time.monotonic()

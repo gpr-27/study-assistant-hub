@@ -16,10 +16,11 @@ import logging
 
 from fastapi import APIRouter, HTTPException, Request, Response
 
-from backend import config, db, timing
-from backend.auth import current_owner
-from backend.documents import list_subjects
+from backend.core import config, timing
+from backend.core.auth import current_owner
+from backend.rag.documents import list_subjects
 from backend.services.progress import build_summary
+from backend.storage import db
 
 log = logging.getLogger("backend.bootstrap")
 router = APIRouter(prefix="/api", tags=["bootstrap"])
@@ -31,7 +32,7 @@ def _subjects(owner: str) -> dict:
     visible = list_subjects(owner)
     bundled = list_subjects(None)
     shipped = {b.casefold() for b in bundled}
-    from backend import prefs
+    from backend.services import prefs
     from backend.services import subjects as subjects_service
 
     return {"subjects": visible, "bundled": bundled, "own": [s for s in visible if s.casefold() not in shipped],

@@ -71,13 +71,3 @@ def make_cheatsheet_from_topic_ex(topic: str, model: str | None = None) -> tuple
     if not topic:
         raise CheatsheetError("No topic was supplied to build a cheat sheet from.")
     return _run(_build_topic_prompt(topic))
-
-
-def make_cheatsheet(content: str, model: str | None = None) -> str:
-    """Back-compat: cheat-sheet markdown only (see :func:`make_cheatsheet_ex` for the ``llm`` info)."""
-    return make_cheatsheet_ex(content, model)[0]
-
-
-def make_cheatsheet_from_topic(topic: str, model: str | None = None) -> str:
-    """Back-compat: markdown only (see :func:`make_cheatsheet_from_topic_ex`)."""
-    return make_cheatsheet_from_topic_ex(topic, model)[0]

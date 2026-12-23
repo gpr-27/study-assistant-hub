@@ -5,14 +5,14 @@ Deployment model
 * **Vercel (production)**: the SPA is static (CDN); every ``/api/*`` request is rewritten to
   ``api/index.py`` which imports ``app`` from here. Serverless rules apply: no long-lived
   background work and no local-disk persistence; the ONLY threads are the one-shot cold-start prewarm
-  daemons (``backend.prewarm``: Mongo connect, JWKS, index mmap) that finish within the first invocation.
+  daemons (``backend.core.prewarm``: Mongo connect, JWKS, index mmap) that finish within the first invocation.
   Periodic work is a Vercel Cron
   hitting ``/api/cron/janitor`` (protected by ``CRON_SECRET``).
 * **Local dev** (``python run.py``): this app also serves ``frontend/`` so one process is enough.
 
-All environment-specific behaviour is read from ``backend.config`` / the environment.
+All environment-specific behaviour is read from ``backend.core.config`` / the environment.
 """
-from backend import prewarm as _prewarm   # stdlib-only module: importing it costs nothing
+from backend.core import prewarm as _prewarm  # stdlib-only module: importing it costs nothing
 
 # Cold start: begin the Mongo connect / JWKS / index preload NOW (before fastapi and the routers are even
 # imported) so it overlaps the import itself and the platform's request dispatch. Non-blocking; no-op under
@@ -36,18 +36,19 @@ from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from starlette.datastructures import MutableHeaders
 
-from backend import config, db, deadline, spend, timing
-from backend.bodylimit import BodyLimitMiddleware
-from backend.config import CORS_ORIGINS, FRONTEND_DIR, ConfigError
-from backend.errors import llm_http_status, llm_unavailable
-from backend.llm_chain import LLMChainError
-from backend.ratelimit import rate_limit
+from backend.core import config, deadline, timing, trace
+from backend.core.bodylimit import BodyLimitMiddleware
+from backend.core.config import CORS_ORIGINS, FRONTEND_DIR, ConfigError
+from backend.core.errors import llm_http_status, llm_unavailable
+from backend.core.ratelimit import rate_limit
+from backend.llm import spend
+from backend.llm.llm_chain import LLMChainError
 from backend.routers import (
     bootstrap,
     chat,
     cheatsheet,
-    exam,
     decks,
+    exam,
     flashcards,
     grading,
     guest,
@@ -63,6 +64,7 @@ from backend.routers import (
     subjects,
     teachback,
 )
+from backend.storage import db
 
 log = logging.getLogger("backend.main")
 
@@ -135,12 +137,18 @@ _SECURITY_HEADERS = {
 }
 
 
+def _log_path(scope) -> str:
+    """The route template: a real path can hold a file name, a subject name or a session token."""
+    path = scope.get("path", "")
+    return getattr(scope.get("route"), "path", None) or ("/api/(no route)" if path.startswith("/api/") else path)
+
+
 class RequestMetaMiddleware:
     """Request id + ``Server-Timing`` + one access-log line + security headers.
 
     * ``X-Request-ID``: reuses a sane inbound id, else a fresh one (also stored on the scope
       so error handlers can echo it).
-    * ``Server-Timing``: ``auth;dur=..`` / ``db;dur=..`` (recorded by backend.timing) and
+    * ``Server-Timing``: ``auth;dur=..`` / ``db;dur=..`` (recorded by backend.core.timing) and
       ``total;dur=..`` (time to first byte). Visible in the browser devtools Network tab.
     * ``Cache-Control: no-store`` default for /api responses so the CDN/browser never caches
       per-user data (routes may set their own).
@@ -162,6 +170,7 @@ class RequestMetaMiddleware:
         raw = Request(scope).headers.get("x-request-id", "")
         rid = raw if _RID_OK.match(raw or "") else uuid.uuid4().hex[:16]
         scope.setdefault("state", {})["request_id"] = rid
+        trace.start(rid)
         path = scope.get("path", "")
         status_holder = {"status": 0}
 
@@ -183,9 +192,10 @@ class RequestMetaMiddleware:
                 if path != "/api/health":  # keep uptime probes out of the logs
                     log.info(
                         "%s %s -> %s %.0fms rid=%s",
-                        scope.get("method"), path, status_holder["status"],
+                        scope.get("method"), _log_path(scope), status_holder["status"],
                         (time.perf_counter() - t0) * 1000.0, rid,
                     )
+                    trace.emit(_log_path(scope), status_holder["status"])
             await send(message)
 
         await self.app(scope, receive, send_wrapper)
@@ -240,7 +250,7 @@ async def _on_no_session_secret(_request, exc) -> JSONResponse:
     return JSONResponse(status_code=503, content={"detail": str(exc)})
 
 
-_DocumentError = _optional("backend.documents", "DocumentError")
+_DocumentError = _optional("backend.rag.documents", "DocumentError")
 if _DocumentError is not None:
     @app.exception_handler(_DocumentError)
     async def _on_document_error(_request, exc) -> JSONResponse:
@@ -254,8 +264,8 @@ if _MissingApiKeyError is not None:
         log.warning("LLM call attempted without a configured provider key: %s", exc)
         return JSONResponse(status_code=503, content={"detail": str(exc), "llm": {"label": NO_LLM_LABEL}})
 
-_GeminiEmbeddingError = _optional("backend.gemini_embeddings", "GeminiEmbeddingError")
-_GeminiQuotaError = _optional("backend.gemini_embeddings", "GeminiQuotaError")
+_GeminiEmbeddingError = _optional("backend.llm.gemini_embeddings", "GeminiEmbeddingError")
+_GeminiQuotaError = _optional("backend.llm.gemini_embeddings", "GeminiQuotaError")
 if _GeminiEmbeddingError is not None:
     @app.exception_handler(_GeminiEmbeddingError)
     async def _on_embedding_error(_request, exc) -> JSONResponse:
@@ -277,12 +287,12 @@ async def _on_unhandled(request: Request, exc: Exception) -> JSONResponse:
     rid = _rid(request)
     headers = {"X-Request-ID": rid} if rid else {}
     if any(c.__module__.split(".")[0] in ("pymongo", "bson") for c in type(exc).__mro__):
-        log.error("MongoDB error on %s rid=%s: %s", request.url.path, rid, str(exc)[:300])
+        log.error("MongoDB error on %s rid=%s: %s", _log_path(request.scope), rid, str(exc)[:300])
         return JSONResponse(
             status_code=503, headers=headers,
             content={"detail": "The database is temporarily unavailable. Please retry in a moment."},
         )
-    log.exception("Unhandled error on %s rid=%s", request.url.path, rid)
+    log.exception("Unhandled error on %s rid=%s", _log_path(request.scope), rid)
     return JSONResponse(
         status_code=500, headers=headers,
         content={"detail": "Internal server error.", "request_id": rid},
@@ -331,7 +341,7 @@ def health_deep() -> JSONResponse:
         ok = False
         checks["session_secret"] = {"ok": False, "warning": "SESSION_SECRET is not set: chat sessions are refused"}
     try:   # informational: a degraded retrieval path (BM25 only) is never an outage -> no 503
-        from backend import vector_store
+        from backend.rag import vector_store
 
         checks["retrieval"] = _booleans_only(vector_store.retrieval_health())
     except Exception as exc:  # noqa: BLE001
@@ -348,7 +358,7 @@ def health_deep() -> JSONResponse:
     except Exception as exc:  # noqa: BLE001
         checks["budgets"] = {"ok": False, "error": type(exc).__name__}
     try:   # informational: which cache backend is live (memory vs shared Redis), breaker state and counters only
-        from backend import cache as _cache
+        from backend.storage import cache as _cache
         cs = _cache.status()
         checks["cache"] = {k: v for k, v in cs.items() if isinstance(v, (bool, int, float)) or k in ("backend", "last_error")}
     except Exception as exc:  # noqa: BLE001
@@ -434,7 +444,7 @@ def cron_janitor(request: Request) -> dict:
 
 
 # Routers (each defines its own /api/<...> prefix).
-# Routers whose endpoints spend LLM tokens get the per-owner limiter (backend/ratelimit.py) as a
+# Routers whose endpoints spend LLM tokens get the per-owner limiter (backend/core/ratelimit.py) as a
 # router-level dependency; the cheap bookkeeping routers (subjects, progress, history, guest) do not.
 _PAID = [Depends(rate_limit)]
 app.include_router(bootstrap.router)
@@ -478,6 +488,10 @@ if not ON_VERCEL and (FRONTEND_DIR / "assets").is_dir():
     @app.get("/")
     def index() -> FileResponse:
         return FileResponse(str(FRONTEND_DIR / "index.html"), headers={"Cache-Control": "no-cache"})
+
+    @app.get("/evals.html")
+    def evals_page() -> FileResponse:
+        return FileResponse(str(FRONTEND_DIR / "evals.html"), headers={"Cache-Control": "no-cache"})
 
 
 _prewarm.mark_ready()      # INIT_MS: process start -> app fully built (reported once in Server-Timing)

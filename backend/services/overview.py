@@ -8,7 +8,7 @@ Request-path rules (this is hit on every session open):
      ``scripts/prebake_overviews.py`` at build time). Reading it is a pure file read — no PDF
      parse, no embedding, NO LLM call. That is the normal case.
   2. Otherwise a bounded in-process TTL cache (per owner + subject/topic + PDF fingerprint).
-  3. Only when both miss is ONE bounded LLM call made through ``backend.llm_chain`` (JSON mode,
+  3. Only when both miss is ONE bounded LLM call made through ``backend.llm.llm_chain`` (JSON mode,
      ≤ ``_GEN_DEADLINE_S``), de-duplicated across concurrent requests for the same key. A failed
      generation is cached briefly (negative cache) so a provider outage doesn't make every
      session-open pay the timeout, and ``refresh`` is rate-limited per key.
@@ -24,9 +24,10 @@ import time
 from collections import OrderedDict
 from pathlib import Path
 
-from backend import deadline, llm_chain, privacy
-from backend.config import ROOT_DIR
-from backend.documents import list_pdf_names, pdf_signature, read_pdf, subject_internal_key
+from backend.core import deadline, privacy
+from backend.core.config import ROOT_DIR
+from backend.llm import llm_chain
+from backend.rag.documents import list_pdf_names, pdf_signature, read_pdf, subject_internal_key
 from backend.services.llm_json import extract_json_object
 
 log = logging.getLogger(__name__)
@@ -36,7 +37,7 @@ _PREBAKE_NAME = "overview.json"
 
 def _bundled_index_dir() -> Path:
     try:
-        from backend import vector_store
+        from backend.rag import vector_store
 
         return Path(vector_store.BUNDLED_INDEX_DIR)
     except Exception:  # noqa: BLE001

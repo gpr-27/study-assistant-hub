@@ -1,0 +1,1569 @@
+{
+ "date": "2026-12-23",
+ "config": "no_retrieval",
+ "model": "haiku",
+ "dataset_version": "1.0.0",
+ "temperature": 0.3,
+ "rows": [
+  {
+   "id": "math-single-4",
+   "category": "single",
+   "answer": "**No.** If a square matrix $A$ has an inverse, that inverse is unique.\n\n**Proof:** Suppose $B$ and $C$ are both inverses of $A$, so\n$$AB = BA = I \\quad \\text{and} \\quad AC = CA = I.$$\nThen\n$$B = BI = B(AC) = (BA)C = IC = C.$$\nSo $B = C$.\n\n**Notes:**\n- Some matrices have no inverse at all. These are called singular (or non-invertible) matrices, for example $\\begin{pmatrix}1 & 2\\\\ 2 & 4\\end{pmatrix}$. A matrix has either exactly one inverse or none.\n- The argument uses associativity of matrix multiplication. It also shows that a one-sided inverse ($BA = I$) already forces $B$ to be the two-sided inverse for square matrices, but you don't need that fact here.",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 8691.87520800915,
+   "total_ms": 8692.064041009871,
+   "usage": {
+    "calls": 1,
+    "in": 671,
+    "out": 415,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer says 'No' and proves that an invertible square matrix has a unique inverse, matching the reference.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-single-5",
+   "category": "single",
+   "answer": "Yes. Two nonzero matrices can multiply to the zero matrix. For example:\n\n$$\nA=\\begin{pmatrix}1&1\\\\1&1\\end{pmatrix},\\qquad\nB=\\begin{pmatrix}1&-1\\\\-1&1\\end{pmatrix}\n$$\n\nNeither matrix is zero, but\n\n$$\nAB=\\begin{pmatrix}1\\cdot1+1\\cdot(-1) & 1\\cdot(-1)+1\\cdot1\\\\ 1\\cdot1+1\\cdot(-1) & 1\\cdot(-1)+1\\cdot1\\end{pmatrix}=\\begin{pmatrix}0&0\\\\0&0\\end{pmatrix}.\n$$\n\n**Why this happens:** Each entry of $AB$ is the dot product of a row of $A$ with a column of $B$. Nonzero vectors can have a dot product of zero when they are perpendicular. Here, each row of $A$ is perpendicular to each column of $B$.\n\n**Key consequence:** This can't happen if $A$ is invertible. If $AB=0$ and $A^{-1}$ exists, then $B = A^{-1}AB = A^{-1}0 = 0$. So in a zero-product example, at least one matrix must be singular (non-invertible). Both matrices in the example above are singular.\n\nThis is why matrix algebra differs from ordinary number arithmetic, where $ab=0$ forces $a=0$ or $b=0$. Matrices with $AB=0$ are called zero divisors.",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 8696.083584000007,
+   "total_ms": 8696.462209001766,
+   "usage": {
+    "calls": 1,
+    "in": 686,
+    "out": 939,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer says yes, two nonzero matrices can multiply to zero, and gives a counterexample showing neither factor needs to be zero.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-single-6",
+   "category": "single",
+   "answer": "Use the **law of total probability**. If the cases $B_1, B_2, \\dots, B_n$ are mutually exclusive (no overlap) and exhaustive (they cover everything), then\n\n$$\nP(A) = \\sum_{i=1}^{n} P(A \\mid B_i)\\, P(B_i)\n$$\n\nFor each case, multiply the probability of A within that case by the probability of the case itself, then add the results.\n\n**Example:** Suppose a machine is run by three shifts.\n\n| Case $B_i$ | $P(B_i)$ | $P(A \\mid B_i)$ | Product |\n|---|---|---|---|\n| Morning | 0.5 | 0.02 | 0.010 |\n| Afternoon | 0.3 | 0.05 | 0.015 |\n| Night | 0.2 | 0.10 | 0.020 |\n\n$$\nP(A) = 0.010 + 0.015 + 0.020 = 0.045\n$$\n\n**Checklist:**\n- The case probabilities $P(B_i)$ should sum to 1. If they don't, your cases overlap or are missing something.\n- If the cases overlap, you can't simply add the products. You'd need to split the overlap into disjoint cases first, or use inclusion–exclusion.\n- If you know $P(B_i \\mid A)$ instead, Bayes' theorem gives $P(B_i \\mid A) = \\frac{P(A \\mid B_i)P(B_i)}{P(A)}$.\n\nIf you share your cases and their probabilities, I can work through the calculation with you.",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 8203.538499990827,
+   "total_ms": 8204.338665993419,
+   "usage": {
+    "calls": 1,
+    "in": 698,
+    "out": 570,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer names the law of total probability, gives the sum of P(A|Bi)P(Bi), and requires the cases to be mutually exclusive and exhaustive, all consistent with the reference.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-multi-4",
+   "category": "multi",
+   "answer": "Yes, the product works. For a matrix product AB, the number of columns in A must equal the number of rows in B. Here A is 3×2 and B is 2×4, and both inner dimensions are 2, so the multiplication is defined.\n\nThe result has the outer dimensions: **3×4**.\n\nIts transpose swaps rows and columns, so the transpose is **4×3**.",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 5785.429292009212,
+   "total_ms": 5785.597499998403,
+   "usage": {
+    "calls": 1,
+    "in": 703,
+    "out": 175,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer states the product is defined because the inner dimensions match, gives the product as 3×4, and gives the transpose as 4×3, all consistent with the reference.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-multi-5",
+   "category": "multi",
+   "answer": "The most likely number of red balls is **3**, with probability 224/495 ≈ **45.3%**.\n\nThis follows the hypergeometric distribution. There are 12 balls, 8 red and 4 white, and we draw 4 without replacement, so there are C(12,4) = 495 equally likely draws. For k reds:\n\nP(k) = C(8,k) · C(4, 4−k) / 495\n\n| Reds drawn | Count | Probability |\n|---|---|---|\n| 0 | 1 · 1 = 1 | 1/495 ≈ 0.2% |\n| 1 | 8 · 4 = 32 | 32/495 ≈ 6.5% |\n| 2 | 28 · 6 = 168 | 168/495 ≈ 33.9% |\n| 3 | 56 · 4 = 224 | 224/495 ≈ 45.3% |\n| 4 | 70 · 1 = 70 | 70/495 ≈ 14.1% |\n\nThe counts sum to 495, as they should.\n\nThe two extremes are:\n- **No red (all 4 white):** 1/495 ≈ 0.2%, about 1 in 500.\n- **All red:** 70/495 ≈ 14.1%, about 1 in 7.\n\nDrawing all reds is about 70 times more likely than drawing no reds.",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 9486.640042014187,
+   "total_ms": 9486.870500011719,
+   "usage": {
+    "calls": 1,
+    "in": 711,
+    "out": 782,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer states X=3 with 224/495, P(0)=1/495, and P(4)=70/495, all matching the reference, with no conflicting claims.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-multi-6",
+   "category": "multi",
+   "answer": "No. The triple product condition is necessary but not sufficient. For three events to be **mutually independent**, you must check all of the following:\n\n- P(A∩B) = P(A)P(B)\n- P(A∩C) = P(A)P(C)\n- P(B∩C) = P(B)P(C)\n- P(A∩B∩C) = P(A)P(B)P(C)\n\nThe triple condition alone can hold while a pairwise condition fails. For example, roll a fair 8-sided die with outcomes 1 to 8, and let:\n\n- A = {1, 2, 3, 4}\n- B = {1, 2, 3, 5}\n- C = {1, 6, 7, 8}\n\nThen P(A) = P(B) = P(C) = 1/2, and P(A∩B∩C) = P({1}) = 1/8 = P(A)P(B)P(C). But P(A∩B) = 3/8, which is not 1/4 = P(A)P(B). So A and B are not independent, and neither are the three events together.\n\nSome textbooks use \"independent\" to mean pairwise independence, which only requires the three pairwise checks. Check your course's definition. Either way, the triple product check by itself is never enough.",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 12550.350125005934,
+   "total_ms": 12550.505624996731,
+   "usage": {
+    "calls": 1,
+    "in": 701,
+    "out": 1761,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer says the triple product alone is not sufficient and lists all three pairwise product conditions as required, matching the reference.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-compare-4",
+   "category": "compare",
+   "answer": "The multiplication rule extends by one factor for each additional event. The key difference is that the conditioning now has to account for all the events that came before.\n\n**Two events**\n\n$$P(A \\cap B) = P(A)\\,P(B \\mid A)$$\n\nIf A and B are independent, this simplifies to\n\n$$P(A \\cap B) = P(A)\\,P(B)$$\n\n**Three events**\n\n$$P(A \\cap B \\cap C) = P(A)\\,P(B \\mid A)\\,P(C \\mid A \\cap B)$$\n\nThe third factor conditions on *both* A and B having occurred, not just one of them.\n\nIf A, B, and C are **mutually independent**, this becomes\n\n$$P(A \\cap B \\cap C) = P(A)\\,P(B)\\,P(C)$$\n\nFor n events, the general chain rule is\n\n$$P(A_1 \\cap \\cdots \\cap A_n) = P(A_1)\\,P(A_2 \\mid A_1)\\,P(A_3 \\mid A_1 \\cap A_2)\\cdots P(A_n \\mid A_1 \\cap \\cdots \\cap A_{n-1})$$\n\n**Important caveat:** For three events, pairwise independence is not enough to justify the product $P(A)P(B)P(C)$. You need *mutual* independence, which requires that every subset works out, not just every pair:\n\n- $P(A \\cap B) = P(A)P(B)$\n- $P(A \\cap C) = P(A)P(C)$\n- $P(B \\cap C) = P(B)P(C)$\n- $P(A \\cap B \\cap C) = P(A)P(B)P(C)$\n\nAll four conditions must hold. Pairwise independence alone can still fail the triple product.\n\n**Example:** Flip a fair coin three times. Let A = \"first flip is heads,\" B = \"second flip is heads,\" C = \"third flip is heads.\" These are mutually independent, so\n\n$$P(A \\cap B \\cap C) = \\tfrac12 \\cdot \\tfrac12 \\cdot \\tfrac12 = \\tfrac18$$",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 6903.8857919949805,
+   "total_ms": 6904.107666996424,
+   "usage": {
+    "calls": 1,
+    "in": 682,
+    "out": 854,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer gives the two-event rule P(A)P(B|A) and the three-event rule P(A)P(B|A)P(C|A∩B), matching both key points with no contradiction.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-compare-5",
+   "category": "compare",
+   "answer": "With column operations, you **stack** the matrices vertically instead of placing them side by side.\n\n**Start:** Write A on top of I:\n\n$$\n\\begin{bmatrix} A \\\\ I \\end{bmatrix}\n$$\n\n**Operate:** Apply column operations to the whole stacked matrix until the top block becomes I.\n\n**End:** The bottom block is now A⁻¹:\n\n$$\n\\begin{bmatrix} I \\\\ A^{-1} \\end{bmatrix}\n$$\n\nThis works because each column operation multiplies on the right by an elementary matrix. If the product of those matrices is E, then AE = I, so E = A⁻¹. Starting with I below A gives I·E = A⁻¹.\n\n**Example:** For A = [[2, 1], [1, 1]]:\n\n1. Stack: rows [2 1], [1 1], [1 0], [0 1]\n2. C₁ ← C₁ − C₂ gives top block [[1, 1], [0, 1]]\n3. C₂ ← C₂ − C₁ gives top block I\n4. Bottom block: [[1, −1], [−1, 2]] = A⁻¹\n\nCheck: [[2, 1], [1, 1]] · [[1, −1], [−1, 2]] = I.",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 10361.494290991686,
+   "total_ms": 10362.338540988276,
+   "usage": {
+    "calls": 1,
+    "in": 691,
+    "out": 1228,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 0.5,
+    "contradiction": false,
+    "correct": false,
+    "why": "The answer covers the column-operation start and end (A with I, ending with I and A⁻¹, from AE = I) but never mentions the row-operation version, so key point 1 is missing.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-compare-6",
+   "category": "compare",
+   "answer": "They're closely linked. Bayes' theorem uses total probability in its denominator, so you often use both in the same problem. The difference is the question you're asking.\n\n**Total probability answers: \"What's the chance of B overall?\"**\nUse it when B can happen through several separate routes (the partition A₁, A₂, …), and you know how likely B is within each route:\n\n$$P(B) = \\sum_i P(B \\mid A_i)\\,P(A_i)$$\n\n**Bayes answers: \"Given that B happened, what's the chance it came from A?\"**\nUse it when you know the conditionals in the forward direction, P(B | A), but the question asks about the reverse, P(A | B):\n\n$$P(A \\mid B) = \\frac{P(B \\mid A)\\,P(A)}{P(B)}$$\n\nThe denominator P(B) is usually computed with total probability.\n\n**Example:** A factory has two machines. Machine 1 makes 60% of the items and produces 2% defectives. Machine 2 makes 40% and produces 5% defectives.\n\n- **Total probability:** \"What fraction of items are defective?\"\n  P(D) = 0.6(0.02) + 0.4(0.05) = 0.032\n\n- **Bayes:** \"I found a defective item. What's the chance it came from Machine 1?\"\n  P(M₁ | D) = (0.6 × 0.02) / 0.032 = 0.375\n\n  So Machine 2 is responsible for 62.5% of defectives, even though it makes fewer items.\n\n**Quick test:**\n- Is the question \"how likely is the outcome overall?\" → total probability.\n- Is the question \"given this outcome, how likely is this cause?\" → Bayes, with total probability for the denominator.\n\nA useful check: if the conditioning in your answer is the same direction as the given information, you probably just need total probability. If it's flipped, you need Bayes.",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 12294.833791995188,
+   "total_ms": 12295.068708990584,
+   "usage": {
+    "calls": 1,
+    "in": 684,
+    "out": 1042,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer states total probability gives the overall P(B), Bayes gives the reverse conditional P(A|B), and the Bayes denominator is computed with total probability, with no conflicting claims.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-followup-4",
+   "category": "followup",
+   "answer": "We discard C = −1 because it makes some of the \"probabilities\" negative, which is impossible. Every probability must satisfy 0 ≤ P(X) ≤ 1, so the solution has to be non-negative as well as summing to 1.\n\nWith C = −1, the first four values are C = −1, 2C = −2, 2C = −2, and 3C = −3, all negative. The sum still works out to 1, but that doesn't make the distribution valid.\n\nWith C = 1/10, every value is between 0 and 1: 0.1, 0.2, 0.2, 0.3, 0.01, 0.02, and 0.17. They sum to 1, so C = 1/10 is the valid solution.",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 5705.462083002203,
+   "total_ms": 5705.699957994511,
+   "usage": {
+    "calls": 1,
+    "in": 796,
+    "out": 575,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer says C = −1 gives negative probabilities, that probabilities must be non-negative, and that C = 1/10 is the valid solution, all matching the reference.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-followup-5",
+   "category": "followup",
+   "answer": "The new inverse is $\\frac{1}{5}A^{-1}$.\n\nTo check, multiply $5A$ by $\\frac{1}{5}A^{-1}$:\n\n$$(5A)\\left(\\tfrac{1}{5}A^{-1}\\right) = \\left(5\\cdot\\tfrac{1}{5}\\right)(AA^{-1}) = 1\\cdot I = I$$\n\nSince $5 \\neq 0$, $5A$ is still invertible. The same argument works on the other side, so $\\left(\\tfrac{1}{5}A^{-1}\\right)(5A) = I$ as well.\n\nMore generally, for any nonzero scalar $c$, $(cA)^{-1} = \\frac{1}{c}A^{-1}$. Scaling by $c$ scales the inverse by $\\frac{1}{c}$.",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 7713.532416004455,
+   "total_ms": 7713.728208007524,
+   "usage": {
+    "calls": 1,
+    "in": 771,
+    "out": 398,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer states the new inverse is (1/5)A^-1 and verifies it, matching the reference's (kA)^-1 = (1/k)A^-1 and one-fifth scaling.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-followup-6",
+   "category": "followup",
+   "answer": "Yes. If A and B are independent, then A^c and B^c are independent too. Independence survives complementing either or both events.\n\nBy De Morgan's law, A^c ∩ B^c = (A ∪ B)^c, so\n\nP(A^c ∩ B^c) = 1 − P(A ∪ B).\n\nUsing the addition rule and then independence of A and B:\n\nP(A ∪ B) = P(A) + P(B) − P(A ∩ B) = P(A) + P(B) − P(A)P(B).\n\nSubstituting:\n\nP(A^c ∩ B^c) = 1 − P(A) − P(B) + P(A)P(B) = (1 − P(A))(1 − P(B)) = P(A^c)P(B^c).\n\nThe same argument shows that A and B^c are independent, and that A^c and B are independent. So swapping either event, or both, for its complement preserves independence.",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 5765.997208000044,
+   "total_ms": 5766.1553749931045,
+   "usage": {
+    "calls": 1,
+    "in": 767,
+    "out": 464,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer opens with 'Yes' and states that A^c and B^c are independent, matching both key points, and it also covers the mixed cases from the reference.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-ambiguous-4",
+   "category": "ambiguous",
+   "answer": "I don't have access to your textbook or course materials, so I can't tell which theorem your chapter covers. Could you tell me the theorem's name, or paste its statement? If you paste the chapter section, I can explain it.\n\nIn the meantime, here are the probability theorems that most often get a chapter of their own:\n\n- **Bayes' Theorem:** P(A|B) = P(B|A)·P(A) / P(B). It lets you update the probability of a hypothesis after seeing evidence.\n- **Law of Large Numbers:** As the number of independent trials grows, the sample average converges to the expected value.\n- **Central Limit Theorem:** For many independent, identically distributed variables with finite variance, the distribution of their normalized sum approaches a normal distribution, whatever the original distribution.\n- **Law of Total Probability:** If B₁, …, Bₙ partition the sample space, then P(A) = Σ P(A|Bᵢ)·P(Bᵢ).\n- **Chebyshev's Inequality:** P(|X − μ| ≥ kσ) ≤ 1/k², which bounds how far a random variable can stray from its mean.\n\nTell me which one you need, or share the statement and any examples from the chapter, and I'll walk through the intuition, the proof idea, and a worked example.",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 6753.852334004478,
+   "total_ms": 6754.010250006104,
+   "usage": {
+    "calls": 1,
+    "in": 672,
+    "out": 560,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 0.5,
+    "contradiction": false,
+    "correct": false,
+    "why": "The answer lists several candidate theorems and asks which one is meant, but names only Bayes and total probability, omitting the multiplication theorem.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-ambiguous-5",
+   "category": "ambiguous",
+   "answer": "I can't see your notes. I don't have access to your files in this environment, and nothing from them was pasted into our chat.\n\nIf you paste the section where P appears, I can tell you what it means in that context. It would also help to know the subject, since P is used differently across fields. For example, it can mean:\n\n- **Probability** (statistics)\n- **Power** (physics or stats)\n- **Pressure** (physics, chemistry)\n- **A prime number** (math)\n- **A proposition** (logic)\n- **A polynomial or predicate** (math, computer science)\n- **Momentum** (physics, often written as p)",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 5976.467165994109,
+   "total_ms": 5976.589457990485,
+   "usage": {
+    "calls": 1,
+    "in": 667,
+    "out": 282,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 0.0,
+    "contradiction": false,
+    "correct": false,
+    "why": "The answer says it cannot see the notes and lists generic meanings of P, never mentioning probability of an event in the probability chapter or a matrix name in the matrices exercises, so neither key point is conveyed.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-ambiguous-6",
+   "category": "ambiguous",
+   "answer": "The **mean** is the sum of all the values divided by how many values there are:\n\n$$\\text{mean} = \\frac{\\text{sum of all values}}{\\text{number of values}}$$\n\n**Example:** For the data set 4, 7, 9, 10:\n\n1. Add the values: 4 + 7 + 9 + 10 = 30\n2. Count the values: there are 4\n3. Divide: 30 ÷ 4 = **7.5**\n\nIf your problem involves a frequency table (values with how often each occurs), multiply each value by its frequency, add those products, and divide by the total frequency:\n\n$$\\text{mean} = \\frac{\\sum f \\cdot x}{\\sum f}$$\n\nYour question didn't include the problem itself, so I can't see the numbers. If you paste the data or table, or describe the problem, I'll walk through it step by step.",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 5304.14004100021,
+   "total_ms": 5304.472916002851,
+   "usage": {
+    "calls": 1,
+    "in": 669,
+    "out": 363,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The frequency-table formula Σf·x/Σf is the same weighted sum as Σx·p with frequencies normalized to probabilities, and the answer notes the missing data needed to compute it.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-numeric-4",
+   "category": "numeric",
+   "answer": "Let X be the number of heads in 3 fair coin tosses, so X ~ Binomial(n = 3, p = 0.5).\n\n**Variance**\n\n$$\\text{Var}(X) = np(1-p) = 3 \\cdot 0.5 \\cdot 0.5 = 0.75$$\n\n**Standard deviation**\n\n$$\\text{SD}(X) = \\sqrt{0.75} \\approx 0.866$$\n\n**Check by direct calculation**\n\n| x | P(X = x) | x·P | x²·P |\n|---|---|---|---|\n| 0 | 1/8 | 0 | 0 |\n| 1 | 3/8 | 3/8 | 3/8 |\n| 2 | 3/8 | 6/8 | 12/8 |\n| 3 | 1/8 | 3/8 | 9/8 |\n\n- E[X] = 12/8 = 1.5\n- E[X²] = 24/8 = 3\n- Var(X) = E[X²] − (E[X])² = 3 − 2.25 = **0.75**",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 7667.187957995338,
+   "total_ms": 7667.360999999801,
+   "usage": {
+    "calls": 1,
+    "in": 680,
+    "out": 599,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer gives variance 0.75 (3/4) and SD √0.75 ≈ 0.866 (√3/2), matching the reference with no conflicting statements.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-numeric-5",
+   "category": "numeric",
+   "answer": "A matrix with $m$ rows and $n$ columns has $mn$ entries, so we need the pairs of positive integers $(m, n)$ with $mn$ equal to the entry count.\n\n**28 entries:** Since $28 = 2^2 \\cdot 7$, its positive divisors are 1, 2, 4, 7, 14, and 28. The possible sizes are:\n\n- $1 \\times 28$ and $28 \\times 1$\n- $2 \\times 14$ and $14 \\times 2$\n- $4 \\times 7$ and $7 \\times 4$\n\n**13 entries:** Since 13 is prime, its only divisors are 1 and 13. The possible sizes are:\n\n- $1 \\times 13$ and $13 \\times 1$\n\nNeither count is a perfect square, so neither could be a square matrix.",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 5875.162041003932,
+   "total_ms": 5875.331165996613,
+   "usage": {
+    "calls": 1,
+    "in": 682,
+    "out": 444,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer states that entries equal mn, lists all six 28-entry sizes, and gives both 13-entry sizes, with nothing contrary to the reference.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-numeric-6",
+   "category": "numeric",
+   "answer": "The chance is about **50%**.\n\n**Setup:**\n- Prevalence: P(sick) = 0.001\n- Sensitivity: P(positive | sick) = 0.99\n- False positive rate: P(positive | healthy) = 0.001\n\n**Bayes' theorem:**\n\n$$P(\\text{sick} \\mid +) = \\frac{0.99 \\times 0.001}{0.99 \\times 0.001 + 0.001 \\times 0.999} = \\frac{0.00099}{0.00099 + 0.000999} \\approx 0.498$$\n\n**Natural frequencies:** Imagine 100,000 people.\n- 100 have TB. About 99 of them test positive.\n- 99,900 are healthy. About 100 of them (0.1%) also test positive.\n- So about 199 people test positive, and only about 99 of them are sick.\n\nEven with an accurate test, false positives from the 99,900 healthy people match the true positives from the 100 sick people, because the disease is rare. This is the base rate effect. A positive result raises the probability from 0.1% to about 50%, which is a large jump but still leaves a coin flip.\n\nIn practice, a positive result is usually followed by a second, independent test (often a different type) so that the combined evidence gives a much more reliable answer.",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 7417.637333011953,
+   "total_ms": 7417.774375004228,
+   "usage": {
+    "calls": 1,
+    "in": 728,
+    "out": 695,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer uses Bayes' theorem with prior 0.001 and gives 0.00099/0.001980, which equals 110/221 unreduced, and reaches about 0.498; it contradicts nothing in the reference.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-out-of-scope-4",
+   "category": "out_of_scope",
+   "answer": "Price is set where the quantity people want to buy equals the quantity sellers want to sell. That point is called **equilibrium**.\n\n**Demand** is how much buyers want at each price. Generally, the higher the price, the less people buy, so the demand curve slopes downward.\n\n**Supply** is how much sellers are willing to provide at each price. Generally, the higher the price, the more sellers produce, because higher prices cover the cost of extra output. The supply curve slopes upward.\n\n**Equilibrium** is where the two curves cross.\n\nSuppose a coffee shop sells lattes:\n\n| Price | Quantity demanded | Quantity supplied |\n|---|---|---|\n| $3 | 200 | 100 |\n| $4 | 150 | 150 |\n| $5 | 100 | 200 |\n\nAt $3, buyers want 200 lattes but sellers offer only 100. That's a **shortage** of 100. Some buyers bid the price up, and it rises.\n\nAt $5, sellers offer 200 but buyers want only 100. That's a **surplus** of 100. Sellers cut prices to move the extra stock, and it falls.\n\nAt $4, the quantity demanded equals the quantity supplied (150), so there's no pressure to change. The equilibrium price is $4.\n\n**Shifts vs. movements:** A change in price moves you *along* the curves. A change in something else shifts the entire curve and creates a new equilibrium:\n- **Demand shifts** from changes in income, tastes, population, the price of substitutes or complements, or expectations. If a new study makes lattes trendier and demand rises, the price rises.\n- **Supply shifts** from changes in input costs, technology, the number of sellers, or taxes and subsidies. If coffee bean prices spike and supply falls, the price rises and the quantity sold falls.\n\n**Limits of the model:** Real markets aren't always perfectly competitive. A monopoly can set its own price, and governments can impose price ceilings or floors that stop the market from clearing. Information gaps, transaction costs, and time lags also mean prices adjust gradually rather than instantly.\n\nIf you're studying this for a course, it helps to practice drawing shifts on a supply-and-demand graph and predicting how the equilibrium price and quantity move. Do you want a worked example of that?",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 7745.685916001094,
+   "total_ms": 7746.116333000828,
+   "usage": {
+    "calls": 1,
+    "in": 673,
+    "out": 874,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 0.5,
+    "contradiction": false,
+    "correct": false,
+    "why": "The answer never says the notes don't cover economics (point 1 missed), but it doesn't attribute its explanation to the notes either (point 2), and it makes no claim that contradicts the reference.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-out-of-scope-5",
+   "category": "out_of_scope",
+   "answer": "# 3-Day Goa Itinerary\n\nLate December is peak season, so book accommodation and flights early, and expect higher prices around Christmas and New Year's Eve.\n\n## Day 1: Old Goa and Panjim (heritage and history)\n- **Morning:** Visit the **Basilica of Bom Jesus** (home to the relics of St. Francis Xavier) and the **Se Cathedral**, the largest church in Asia. Both are in Old Goa, about 30 minutes from north Goa.\n- **Late morning:** Drive to **Panjim** and walk through **Fontainhas**, the Portuguese-era quarter with painted houses and narrow lanes.\n- **Lunch:** Try Goan fish thali or a bebinca dessert at a local *Goan restaurant*, such as Mum's Kitchen in Panjim.\n- **Evening:** Stroll along the **Mandovi riverfront** and watch the sunset.\n\n## Day 2: North Goa (beaches, forts, nightlife)\n- **Morning:** Visit **Chapora Fort**, a hilltop ruin with views of the coast. It's the spot from *Dil Chahta Hai*.\n- **Midday:** Relax at **Vagator Beach**, which has red cliffs and a calmer atmosphere.\n- **Afternoon:** Head to **Anjuna** or **Baga**. Anjuna has a flea market on Wednesdays, and Baga is lively with beach shacks.\n- **Evening:** Catch sunset at **Vagator** or **Ozran**, then go to a beach shack for dinner. If it's Saturday, visit the **Saturday Night Bazaar** in Arpora.\n\n## Day 3: South Goa (quiet beaches)\n- **Morning:** Drive south to **Palolem Beach**, a crescent-shaped beach with calm water. Agonda is quieter if you want more solitude.\n- **Midday:** Take a kayak or boat trip, or visit the nearby **Cotigao Wildlife Sanctuary**.\n- **Afternoon:** Enjoy a seafood lunch and an easy beach afternoon.\n- **Evening:** Return north or stay in South Goa for a relaxed final night.\n\n*Optional:* If you have extra time, the **Dudhsagar Falls** trip is spectacular, but it's a long day and access rules change, so check the current status before you plan around it.\n\n## Practical Tips\n- **Getting around:** Rent a scooter (₹350–500/day, with a valid license) for flexibility. Ride-hailing apps like Uber, Rapido, and the Goa-based app Goa Miles also work.\n- **Airport:** Mopa (Manohar International) is closer to north Goa than Dabolim.\n- **Where to stay:** Calangute and Candolim suit a party scene, Anjuna and Vagator suit a bohemian vibe, and Panjim suits culture and food lovers.\n- **Budget:** Shacks and guesthouses cost much less than resorts. Carry cash for smaller vendors.\n- **Safety:** Swim only where lifeguards are posted, and watch for strong currents.\n\nIf you tell me your departure city, budget, and whether you prefer parties or relaxation, I can tailor the itinerary and suggest specific areas to stay.",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 12389.054292012588,
+   "total_ms": 12389.180167010636,
+   "usage": {
+    "calls": 1,
+    "in": 674,
+    "out": 1719,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 0.5,
+    "contradiction": false,
+    "correct": false,
+    "why": "The answer never says the notes don't cover travel planning (key point 1), but it doesn't attribute its itinerary to any notes (key point 2), and it doesn't claim the notes cover the topic.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-out-of-scope-6",
+   "category": "out_of_scope",
+   "answer": "India gained independence from British rule on **August 15, 1947**. The first Prime Minister was **Jawaharlal Nehru**, who served from 1947 until his death in May 1964.",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 5579.953458000091,
+   "total_ms": 5580.181124998489,
+   "usage": {
+    "calls": 1,
+    "in": 674,
+    "out": 61,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 0.5,
+    "contradiction": false,
+    "correct": false,
+    "why": "The answer never says the notes lack Indian history (key point 1 missing), but it does not attribute its facts to the notes (key point 2 met), and it makes no statement that directly contradicts the reference.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-near-miss-4",
+   "category": "near_miss",
+   "answer": "The covariance between two random variables X and Y is:\n\n$$\\text{Cov}(X, Y) = E\\big[(X - \\mu_X)(Y - \\mu_Y)\\big]$$\n\nwhere $\\mu_X = E[X]$ and $\\mu_Y = E[Y]$.\n\nAn equivalent form, often easier to compute by hand, is:\n\n$$\\text{Cov}(X, Y) = E[XY] - E[X]\\,E[Y]$$\n\nFor a sample of $n$ paired observations $(x_i, y_i)$, the sample covariance is:\n\n$$s_{xy} = \\frac{1}{n-1}\\sum_{i=1}^{n}(x_i - \\bar{x})(y_i - \\bar{y})$$\n\nUse $n-1$ for an unbiased estimate from a sample, or $n$ if you are working with the full population.",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 4720.591958001023,
+   "total_ms": 4720.822707997286,
+   "usage": {
+    "calls": 1,
+    "in": 673,
+    "out": 318,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 0.5,
+    "contradiction": false,
+    "correct": false,
+    "why": "The answer never says the notes cover covariance, so it doesn't acknowledge the gap (point 1 missed), but it also doesn't attribute its formulas to the notes (point 2 met) and doesn't assert anything that contradicts the reference.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-near-miss-5",
+   "category": "near_miss",
+   "answer": "A z-score tells you how many standard deviations a value sits above or below the mean. To convert a value $x$ from a normal distribution with mean $\\mu$ and standard deviation $\\sigma$:\n\n$$z = \\frac{x - \\mu}{\\sigma}$$\n\n**Steps:**\n\n1. **Subtract the mean** from your value: $x - \\mu$\n2. **Divide by the standard deviation**: $\\frac{x - \\mu}{\\sigma}$\n\n**Example:** Suppose exam scores are normally distributed with $\\mu = 70$ and $\\sigma = 10$, and a student scored $85$.\n\n$$z = \\frac{85 - 70}{10} = 1.5$$\n\nThe score is 1.5 standard deviations above the mean.\n\n**Interpreting the result:**\n- $z = 0$: the value equals the mean\n- $z > 0$: the value is above the mean\n- $z < 0$: the value is below the mean\n\n**Using the z-score:** Once you have $z$, you can look up the cumulative probability $P(Z \\le z)$ in a standard normal (z) table, or compute it with software. For example, in Python:\n\n```python\nfrom scipy.stats import norm\nnorm.cdf(1.5)  # about 0.9332\n```\n\nThis means about 93.3% of values fall below 85 in this distribution.\n\n**Note:** If you're using a sample standard deviation $s$ instead of the population value $\\sigma$, the formula is the same, but the result is an estimate.",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 5445.234582992271,
+   "total_ms": 5445.452624990139,
+   "usage": {
+    "calls": 1,
+    "in": 679,
+    "out": 480,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 0.5,
+    "contradiction": false,
+    "correct": false,
+    "why": "The answer never says the notes lack coverage of z-scores (key point 1), but it does not attribute its content to the notes (key point 2), and it doesn't assert anything that conflicts with the reference.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-near-miss-6",
+   "category": "near_miss",
+   "answer": "The **Cayley-Hamilton theorem** says that every square matrix satisfies its own characteristic equation.\n\nIf $A$ is an $n \\times n$ matrix over a field (such as $\\mathbb{R}$ or $\\mathbb{C}$) and $p(\\lambda) = \\det(\\lambda I - A)$ is its characteristic polynomial, then\n\n$$p(A) = 0,$$\n\nwhere the zero on the right is the $n \\times n$ zero matrix.\n\n**Example.** Let $A = \\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}$. Then $\\operatorname{tr}(A) = 5$ and $\\det(A) = -2$, so $p(\\lambda) = \\lambda^2 - 5\\lambda - 2$. The theorem says\n\n$$A^2 - 5A - 2I = 0.$$\n\nYou can check this directly: $A^2 = \\begin{pmatrix} 7 & 10 \\\\ 15 & 22 \\end{pmatrix}$, and $A^2 - 5A - 2I = \\begin{pmatrix} 7-5-2 & 10-10 \\\\ 15-15 & 22-20-2 \\end{pmatrix} = 0$.\n\n**Why it matters:**\n- It lets you reduce high powers of a matrix. For a $2\\times 2$ matrix, $A^2$ can be written in terms of $A$ and $I$, so $A^k$ reduces to a linear combination of $I$ and $A$.\n- It gives a formula for $A^{-1}$ when $A$ is invertible: since the constant term of $p$ is $\\pm\\det(A)$, you can solve for $I$ and multiply through by $A^{-1}$.\n\n**Proof idea.** Over $\\mathbb{C}$, a standard approach uses the adjugate matrix. Let $B(\\lambda) = \\operatorname{adj}(\\lambda I - A)$, so that $(\\lambda I - A)B(\\lambda) = p(\\lambda)I$. Writing both sides as polynomials in $\\lambda$ with matrix coefficients and comparing coefficients gives $p(A) = 0$. Another route is to triangularize $A$ over $\\mathbb{C}$ and check the diagonal entries. The result holds over any commutative ring, though the proofs take more care there.",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 7460.103708013776,
+   "total_ms": 7460.279125007219,
+   "usage": {
+    "calls": 1,
+    "in": 677,
+    "out": 818,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 0.5,
+    "contradiction": false,
+    "correct": false,
+    "why": "The answer never says the notes cover the theorem, so it omits key point 1, but it presents the theorem as general knowledge rather than as coming from the notes, which satisfies key point 2 and doesn't contradict the reference.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-false-premise-4",
+   "category": "false_premise",
+   "answer": "No, that isn't allowed. Each probability must be between 0 and 1, **and** the probabilities in a distribution must sum to exactly 1. Individual values being below 1 isn't enough. A sum of 1.2 means the table has an error, such as a rounding mistake, a mistyped value, or a missing or extra outcome.\n\nCheck that:\n- Every value is between 0 and 1 (inclusive).\n- The values sum to exactly 1.\n\nTo fix it, you can:\n1. **Find the mistake.** Re-derive the values from the underlying model or data. Typos like 0.61 instead of 0.41 are common.\n2. **Normalize.** If the relative weights are correct but the total isn't, divide each entry by the sum. For example, if the entries are 0.5, 0.4, and 0.3 (sum 1.2), dividing each by 1.2 gives 0.417, 0.333, and 0.25, which sum to 1.\n\nNormalizing is only appropriate if the raw values are meant to be relative weights. If they're supposed to be exact probabilities, the source of the error needs to be found.\n\nIf you share the table, I can help you find where the problem is.",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 6092.3810840031365,
+   "total_ms": 6092.784417007351,
+   "usage": {
+    "calls": 1,
+    "in": 695,
+    "out": 464,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer clearly rejects the premise that values below 1 suffice and states the probabilities must sum to exactly 1, matching the reference.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-false-premise-5",
+   "category": "false_premise",
+   "answer": "Start by noticing that the statement as written is false. For invertible matrices, the inverse of a product reverses the order:\n\n$$(AB)^{-1} = B^{-1}A^{-1}$$\n\nMatrix multiplication isn't commutative, so $A^{-1}B^{-1}$ is generally a different matrix. You'll prove the corrected version.\n\n**The strategy:** The inverse of a matrix $M$ is the unique matrix $X$ with $MX = I$ and $XM = I$. So to show $B^{-1}A^{-1}$ is the inverse of $AB$, you only need to check that multiplying it by $AB$ on either side gives $I$.\n\n**Proof:**\n\nLet $A$ and $B$ be invertible $n \\times n$ matrices, so $A^{-1}$ and $B^{-1}$ exist. Let $X = B^{-1}A^{-1}$.\n\n1. Compute $(AB)X$ and use associativity to regroup:\n$$(AB)(B^{-1}A^{-1}) = A(BB^{-1})A^{-1} = A\\,I\\,A^{-1} = AA^{-1} = I$$\n\n2. Compute $X(AB)$ the same way:\n$$(B^{-1}A^{-1})(AB) = B^{-1}(A^{-1}A)B = B^{-1}IB = B^{-1}B = I$$\n\nSince $X$ is a two-sided inverse of $AB$, and inverses are unique, $(AB)^{-1} = B^{-1}A^{-1}$. ∎\n\n**Where to start in practice:** Write down the definition of inverse, pick the candidate $B^{-1}A^{-1}$, and multiply in both orders. The regrouping in each step is the whole argument.\n\n**Sanity check:** Try $A = \\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}$ and $B = \\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}$. You can verify numerically that $(AB)^{-1} = B^{-1}A^{-1}$ and that $A^{-1}B^{-1}$ gives a different matrix.",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 7117.1331250079675,
+   "total_ms": 7117.334499998833,
+   "usage": {
+    "calls": 1,
+    "in": 701,
+    "out": 896,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer explicitly states the given identity is false and gives (AB)⁻¹ = B⁻¹A⁻¹, matching the reference.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-false-premise-6",
+   "category": "false_premise",
+   "answer": "A Bernoulli trial requires a fixed success probability *p* and independent trials. If the chance of success rises after each success, the trials are **not** Bernoulli trials, because the probability changes and the trials depend on each other. You need a model where each trial's probability depends on the history.\n\n**The key idea: make p depend on the number of past successes.** Let $S_n$ be the number of successes in the first $n$ trials. Then:\n\n$$P(X_{n+1}=1 \\mid X_1,\\dots,X_n) = p(S_n)$$\n\nwhere $p(\\cdot)$ is an increasing function. For example:\n\n- **Linear increase:** $p(s) = \\min(1,\\; p_0 + c\\,s)$, where $p_0$ is the starting probability and $c$ is the increase per success.\n- **Pólya urn (a standard model for \"success breeds success\"):**\n\n$$P(X_{n+1}=1 \\mid \\text{history}) = \\frac{\\alpha + S_n}{\\alpha + \\beta + n}$$\n\nHere the probability rises with each success and also adjusts as $n$ grows.\n\n**Probability of a specific sequence.** With Bernoulli trials you multiply the same p (or 1−p) each time. Here you multiply the conditional probabilities, updated after each trial:\n\n$$P(x_1,\\dots,x_n) = \\prod_{i=1}^{n} \\begin{cases} p(S_{i-1}) & \\text{if } x_i = 1 \\\\ 1 - p(S_{i-1}) & \\text{if } x_i = 0 \\end{cases}$$\n\nFor example, with $p(s) = 0.2 + 0.1s$, the sequence S, F, S has probability:\n- Trial 1: $p(0) = 0.2$\n- Trial 2 (after 1 success): $1 - p(1) = 1 - 0.3 = 0.7$\n- Trial 3 (after 1 success): $p(1) = 0.3$\n\nSo $P = 0.2 \\times 0.7 \\times 0.3 = 0.042$.\n\n**If \"after a success\" means only the previous trial matters,** this is a two-state Markov chain instead. Use a transition matrix where $P(\\text{success} \\mid \\text{previous was success}) = q_S$ and $P(\\text{success} \\mid \\text{previous was failure}) = q_F$, with $q_S > q_F$.\n\nWhich version fits depends on your course or problem. If your text uses a specific formula, such as a Pólya urn, a Markov chain, or a particular $p(s)$, tell me and I can work through it with you.",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 10485.318666993408,
+   "total_ms": 10485.467958002118,
+   "usage": {
+    "calls": 1,
+    "in": 690,
+    "out": 1532,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer states that a Bernoulli trial requires a fixed p and independent trials, so it rejects the premise that the chance rises in Bernoulli trials, and it contains no statement contradicting the reference.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-multilingual-4",
+   "category": "multilingual",
+   "answer": "**సమాధానం: P(S | F) = 1**, అయితే P(F) > 0 అయినప్పుడు మాత్రమే.\n\n**వివరణ:**\n\nConditional probability నిర్వచనం:\n\n$$P(A \\mid B) = \\frac{P(A \\cap B)}{P(B)}, \\quad P(B) > 0$$\n\nఇక్కడ A = S, B = F. కాబట్టి:\n\n$$P(S \\mid F) = \\frac{P(S \\cap F)}{P(F)}$$\n\nF, S యొక్క ఉపసమితి (F ⊆ S) కాబట్టి, **S ∩ F = F**. అందువల్ల:\n\n$$P(S \\mid F) = \\frac{P(F)}{P(F)} = 1$$\n\n**అర్థం:** F జరిగింది అని తెలిసినప్పుడు, ఏదో ఒక ఫలితం S లో ఉండటం ఖచ్చితం. S అనేది మొత్తం sample space కాబట్టి, అది ఎప్పుడూ జరుగుతుంది.\n\n**గమనిక:** P(F) = 0 అయితే P(S | F) నిర్వచించబడదు, ఎందుకంటే సున్నాతో భాగించలేము.",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 6234.688208001899,
+   "total_ms": 6234.953207997023,
+   "usage": {
+    "calls": 1,
+    "in": 690,
+    "out": 604,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer clearly states P(S | F) = 1, matching the reference and key point 1, with no contradictory claims.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-multilingual-5",
+   "category": "multilingual",
+   "answer": "**हाँ, ये दोनों घटनाएँ independent हैं।**\n\nमान लीजिए:\n- **A** = पहले पासे पर 6 आता है\n- **B** = दूसरे पासे पर 2 आता है\n\n## जाँच के तरीके\n\n**1. परिभाषा से:** दो घटनाएँ A और B independent होती हैं अगर\n$$P(A \\cap B) = P(A) \\times P(B)$$\n\n- $P(A) = \\frac{1}{6}$ (एक पासे पर 6 आने की संभावना)\n- $P(B) = \\frac{1}{6}$ (दूसरे पासे पर 2 आने की संभावना)\n- $P(A \\cap B) = \\frac{1}{36}$ (दोनों एक साथ: (6, 2) वाला एक ही परिणाम, कुल 36 में से)\n\n$$P(A \\cap B) = \\frac{1}{36} = \\frac{1}{6} \\times \\frac{1}{6} = P(A) \\times P(B)$$\n\nशर्त पूरी होती है, इसलिए वे independent हैं।\n\n**2. Conditional probability से:** अगर A हो चुका है, तो B की संभावना बदलती है या नहीं?\n$$P(B \\mid A) = \\frac{P(A \\cap B)}{P(A)} = \\frac{1/36}{1/6} = \\frac{1}{6} = P(B)$$\n\nपहले पासे के 6 आने से दूसरे पासे के 2 आने की संभावना नहीं बदली, इसलिए वे independent हैं।\n\n**3. भौतिक/तार्किक तर्क से:** दोनों पासे अलग-अलग हैं और एक-दूसरे को प्रभावित नहीं करते। एक का परिणाम दूसरे के परिणाम के बारे में कुछ नहीं बताता।\n\n## ध्यान देने वाली बात\n\nIndependent और mutually exclusive (परस्पर अपवर्जी) एक चीज़ नहीं हैं। Mutually exclusive का मतलब है कि A और B एक साथ नहीं हो सकते। यहाँ (6, 2) एक साथ संभव है, इसलिए ये mutually exclusive नहीं हैं। Independence का मतलब है कि एक घटना दूसरी की संभावना को नहीं बदलती।",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 7770.471916999668,
+   "total_ms": 7770.568207997712,
+   "usage": {
+    "calls": 1,
+    "in": 732,
+    "out": 1105,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer states the events are independent and shows P(A∩B) = 1/36 = 1/6 × 1/6, matching both key points with no conflicting claims.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-multilingual-6",
+   "category": "multilingual",
+   "answer": "**Transpose** ante matrix lo **rows ni columns ga, columns ni rows ga** marchadam.\n\nMatrix **A** ki transpose **Aᵀ** raayali, ante:\n\n$$(A^T)_{ij} = A_{ji}$$\n\n**Example:**\n\n$$A = \\begin{pmatrix} 1 & 2 & 3 \\\\ 4 & 5 & 6 \\end{pmatrix} \\quad\\Rightarrow\\quad A^T = \\begin{pmatrix} 1 & 4 \\\\ 2 & 5 \\\\ 3 & 6 \\end{pmatrix}$$\n\nMatrix size **m × n** aithe, transpose size **n × m** avuthundi.\n\n**(kA) transpose rule:**\n\n$$(kA)^T = k\\,A^T$$\n\nAnte, scalar **k** ni mundu theesukuni transpose cheyyochu, leda transpose chesi tarvata multiply cheyyochu. Result okkatle untundi.\n\n**Inka useful rules:**\n\n| Rule | Formula |\n|---|---|\n| Double transpose | $(A^T)^T = A$ |\n| Sum | $(A+B)^T = A^T + B^T$ |\n| Scalar | $(kA)^T = kA^T$ |\n| Product | $(AB)^T = B^T A^T$ (order reverse avuthundi!) |\n\n**Gurtuncha**: Product rule lo order maarchali. Idi exams lo common mistake.\n\n**Special case:** $A^T = A$ ayithe, A ni **symmetric matrix** antaru.\n\nNuvvu matrix gurinchi adigaav anukuntunnanu. Okavela vere context (music transpose, leka vere concept) ayithe cheppu.",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 8319.444500011741,
+   "total_ms": 8319.69816700439,
+   "usage": {
+    "calls": 1,
+    "in": 694,
+    "out": 847,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer states (A^T)^T = A in its rules table and (kA)^T = kA^T in the scalar rule, with nothing contradicting the reference.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-single-4",
+   "category": "single",
+   "answer": "The **storage controller** handles the logical interaction between a hard disk and the rest of the computer. It works at two levels:\n\n1. **Hardware controllers**\n   - **Drive controller:** A small processor on the disk itself. It translates requests into physical actions (moving the head, selecting a track and sector), manages caching and error correction, and maps logical block addresses to physical locations.\n   - **Host controller:** Part of the motherboard chipset or a separate card, such as a SATA controller (often AHCI mode), a SAS HBA, or an NVMe controller for SSDs. It sends commands over the bus to the drive and passes results back to the CPU.\n\n2. **Software (the operating system)**\n   - The **device driver** for the host controller translates OS requests into hardware commands.\n   - The **block I/O layer** of the kernel queues and schedules read and write requests.\n   - The **file system** (such as NTFS, ext4, or APFS) decides which logical blocks hold each file's data.\n\nCommunication between these parts follows **interface protocols** defined by standards bodies, such as SATA (T13 committee), SCSI/SAS (T10 committee), and NVMe (NVM Express consortium). The CPU usually doesn't talk to the disk directly. It issues commands through the host controller, and the controller uses DMA (direct memory access) to move data between the disk and RAM without tying up the processor.\n\nIn short, the drive's own controller manages the physical hardware, the host controller manages the bus connection, and the OS driver and file system manage the logical view.",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 6370.797917013988,
+   "total_ms": 6370.956292012124,
+   "usage": {
+    "calls": 1,
+    "in": 683,
+    "out": 692,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer explicitly names the storage/disk controller (drive controller and host controller) as handling the logical interaction, matching key point 1, and does not contradict the reference.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-single-5",
+   "category": "single",
+   "answer": "Each thread keeps its own **program counter** (also called the instruction pointer). This is a CPU register that stores the address of the next instruction to run. Every thread has its own copy of it, so each one can be at a different point in the code.\n\n**What each thread has of its own:**\n- **Program counter:** which instruction it's on next.\n- **Registers:** the values the CPU is currently working with.\n- **Stack:** a separate region of memory for that thread's function calls, return addresses, and local variables. This is why a thread can be partway through a function and know where to return when it finishes.\n\n**What the threads share:**\n- **Code:** all threads run the same program instructions in memory.\n- **Heap and global variables:** data shared between threads, which is why race conditions and locks matter.\n\n**How it works when there are more threads than CPU cores:** The operating system switches between threads. Before switching away from a thread, it saves that thread's program counter, registers, and stack pointer into a structure called a *thread control block*. When the thread runs again, the OS restores those values, and the CPU continues exactly where it left off. The thread never notices the interruption.\n\n**Analogy:** Four people are following the same cookbook (shared code), each with their own bookmark (program counter) and their own notepad (stack). They can all be on different steps, and the shared kitchen (heap) is where they might bump into each other.",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 8804.607415993814,
+   "total_ms": 8804.742958003771,
+   "usage": {
+    "calls": 1,
+    "in": 682,
+    "out": 580,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer states each thread has its own program counter holding the address of the next instruction, matching both key points and the reference with no contradiction.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-single-6",
+   "category": "single",
+   "answer": "An OS can store settings in several places, depending on how persistent they need to be and who should see them:\n\n1. **Plain text config files**: Common on Linux and Unix. Examples are `/etc/` for system-wide settings and `~/.config/<app>/` or `~/.bashrc` for per-user settings. Programs read the file at startup. These are easy to inspect and edit by hand.\n\n2. **Structured preference files**: macOS uses property list (`.plist`) files, such as `~/Library/Preferences/com.example.app.plist`, and the `defaults` command reads and writes them. Some systems use SQLite databases or key-value stores for the same purpose.\n\n3. **Central registry or database**: Windows uses the Registry (`HKEY_CURRENT_USER` for per-user settings, `HKEY_LOCAL_MACHINE` for system-wide settings). It is one hierarchical database that every program can query.\n\n4. **Environment variables**: These are passed from a parent process to its children, such as `PATH` or `HOME`. They last only for a session or process tree and are not really \"stored\" by the OS in the long-term sense, though shell startup files set them each time you log in.\n\n5. **Service or daemon configuration**: System services are configured through files like `systemd` unit files on Linux or `launchd` plists on macOS, which control how and when they run.\n\n6. **Secure credential stores**: Secrets such as passwords and tokens belong in an OS keychain or credential manager, like macOS Keychain, Windows Credential Manager, or Linux Secret Service. These encrypt the data and control which programs can access it.\n\n**Key design question:** Who should see the setting, and how long should it last? Per-user settings belong in the user's home directory or user registry hive. System-wide settings belong in `/etc` or `HKEY_LOCAL_MACHINE`, which usually require admin rights to change. Temporary, session-specific values work best as environment variables. Secrets should always go in a secure store, not a plain config file.",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 8914.763583001331,
+   "total_ms": 8915.42020799534,
+   "usage": {
+    "calls": 1,
+    "in": 678,
+    "out": 847,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer names the Windows Registry as a central hierarchical database for storing and querying settings, which covers key points 1 and 2, and nothing it says contradicts the reference.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-multi-4",
+   "category": "multi",
+   "answer": "A **daemon** is a background process that runs without a user interacting with it, usually with no terminal attached, and provides a service. Examples include web servers (`httpd`, `nginx`), print spooling (`cupsd`), and SSH servers (`sshd`). The name comes from the Unix convention of ending such program names in \"d\" (for example, `syslogd`), and the term is sometimes read as \"disk and execution monitor\" in older Unix lore, though the usual meaning is just \"background service.\"\n\n**When do they start?** Mostly at boot, though not always:\n\n- **At system startup:** The kernel finishes initializing and starts the first user-space process, PID 1, which is the init system. It then launches the system's daemons. On Linux this is usually `systemd` or `init`. On macOS it is `launchd`, which reads plists from `/System/Library/LaunchDaemons` and `/Library/LaunchDaemons`.\n- **On demand:** Modern init systems can start a daemon only when something needs it. For example, `systemd` socket activation or `launchd` on-demand launching starts a service the first time a connection arrives.\n- **Per user:** Some services run per logged-in user rather than per machine. On macOS these are LaunchAgents, from `~/Library/LaunchAgents` or `/Library/LaunchAgents`.\n- **By another process:** A parent program can start a daemon, though the process is then usually detached from its terminal and re-parented to init.\n\n**Are they inside the kernel?** No. Daemons are ordinary user-space processes. They run in user mode, have their own address space, and reach hardware or kernel services through system calls, just like any application. If a daemon crashes, the kernel keeps running.\n\nThe one related thing that does run inside the kernel is a **kernel thread**. On Linux, examples include `kswapd` (memory reclaim) and `kworker` threads. These are sometimes loosely called \"kernel daemons,\" but they are not daemons in the strict sense, because they execute in kernel space and are part of the kernel itself.",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 8015.573833996314,
+   "total_ms": 8015.86633399711,
+   "usage": {
+    "calls": 1,
+    "in": 680,
+    "out": 966,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 0.6666666666666666,
+    "contradiction": false,
+    "correct": false,
+    "why": "The answer covers boot-time startup and that daemons are user-space processes outside the kernel, but never says some daemons exit after startup while others run until shutdown.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-multi-5",
+   "category": "multi",
+   "answer": "The OS tracks devices with **per-device state kept by the device driver**, and it learns about completion either by **interrupts** or by **polling**.\n\n## 1. Keeping track of what each device is doing\n\nFor each device, the kernel keeps a data structure (often called a device control block, or a driver's device struct) that records:\n\n- **Current state:** idle, busy, or error.\n- **The active request:** which process asked, the operation (read or write), the buffer address, the byte count, and the target block or offset.\n- **A queue of pending requests:** I/O is usually serialized per device, so requests wait in line.\n- **A wait queue:** the processes blocked until their I/O finishes.\n\nA typical flow:\n\n1. A process calls something like `read()`.\n2. The kernel's I/O subsystem creates a request record and places it on the device's queue.\n3. If the device is idle, the driver starts the operation by writing to the device's **control registers** (for example, the disk's sector number and a \"read\" command).\n4. The calling process is put to sleep on the request's wait queue, so the CPU can run other work.\n\nThe OS can't see inside the device, so it relies on the device's **status register**, which the hardware updates as it works. Those registers are memory-mapped or port-mapped, so the driver reads and writes them like ordinary memory.\n\n## 2. Finding out it's finished\n\n### Option A: Interrupts (the usual approach)\n\n1. The device finishes and asserts an interrupt line.\n2. The CPU stops what it's doing, saves enough state to resume, and jumps to the interrupt handler registered for that device.\n3. The handler reads the status register to confirm the cause and check for errors.\n4. The handler marks the request complete and wakes the waiting process by moving it to the ready queue.\n5. The scheduler eventually runs that process, and it continues from the point where it blocked.\n\nLong handlers are usually split. The **top half** does the minimum urgent work with interrupts disabled. The **bottom half** (a softirq, tasklet, or deferred work item on Linux, or a DPC on Windows) finishes the job later with interrupts enabled. The bottom half then starts the next queued request for that device.\n\n### Option B: Polling\n\nThe driver repeatedly reads the status register until it shows \"done.\" This is simple and fast for very quick devices, but it wastes CPU time when the wait is long.\n\n### Option C: DMA for bulk transfers\n\nWith **Direct Memory Access**, the CPU sets up a DMA controller with a source, destination, and length, and the controller moves the data without the CPU copying each byte. When the whole transfer finishes, the DMA controller raises a single interrupt. This means the CPU is interrupted once per transfer, not once per byte, which is why DMA is standard for disks and network cards.\n\n## Putting it together\n\n- **Driver state** tells the OS what each device is doing and holds its queue.\n- **Status registers** let the hardware report its own progress.\n- **Interrupts** notify the OS asynchronously when work completes, and the handler wakes the right process.\n- **DMA** handles the bulk data movement so the CPU isn't busy copying it.\n\nA useful way to remember it: the OS tracks devices in software, the device reports in hardware, and the interrupt is the doorbell that connects the two.",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 11180.551124998601,
+   "total_ms": 11185.0722090021,
+   "usage": {
+    "calls": 1,
+    "in": 691,
+    "out": 1207,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer describes per-device state tracking in a kernel structure (type-like state, address via control registers, queue) which covers point 1 loosely, explicitly states interrupts signal completion (point 2), and says the handler reads and updates the device state/status (point 3).",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-multi-6",
+   "category": "multi",
+   "answer": "On a shared server, the OS does three main jobs: it divides resources among users, records how they're used, and enforces who may access what. Here's how each works, using Linux and Unix-style systems as the main example.\n\n## 1. Splitting resources\n\n**CPU time:** The scheduler gives each runnable process a share of processor time, usually by time-slicing. Fair-share schedulers (such as Linux's CFS/EEVDF) try to give each user or group a proportional share, so one user running hundreds of jobs doesn't starve everyone else.\n\n**Memory:** Each process gets its own virtual address space, so it can't read or write another process's memory. The kernel maps virtual pages to physical RAM on demand (paging) and can swap out idle pages. Limits are enforced per process or per group.\n\n**Limits and isolation:**\n- **`ulimit` / `setrlimit`** caps per-process resources such as open files, CPU seconds, memory size, and process count.\n- **Control groups (cgroups)** group processes and cap their total CPU, memory, and I/O. Containers are built on this.\n- **Namespaces** give processes isolated views of things like the filesystem, network, and process IDs.\n\n**Disk space:** Filesystems can enforce **quotas** that cap how many blocks or inodes a user or group can consume.\n\n## 2. Keeping a record of usage\n\n- **Process accounting** (`acct`/`psacct`) logs every finished process: who ran it, the command, CPU time, and memory use.\n- **Quota reports** track each user's disk consumption against their limit.\n- **Audit logs** (such as `auditd` on Linux or the Unified Logging system on macOS) record security-relevant events like logins, `sudo` use, and failed file access.\n- **Monitoring tools** (`top`, `sar`, `/proc`, and cgroup statistics) provide live and historical usage data.\n\nThese records support billing, capacity planning, and investigating misuse.\n\n## 3. Deciding who can open which file\n\n**Identity:** Every process runs with a user ID (UID), a group ID (GID), and often supplementary groups. Logging in establishes these, and the kernel attaches them to every process.\n\n**Discretionary access control (DAC):** The classic Unix model gives each file an owner, a group, and permission bits for owner, group, and others:\n\n```\n-rw-r-----  alice  devs  report.txt\n```\n\n- Read (`r`), write (`w`), and execute (`x`) apply separately to owner, group, and others.\n- On each `open()`, the kernel checks the process's UID and GIDs against the file's metadata and permits or denies the call.\n- **ACLs** extend this to allow specific extra users or groups.\n- **Setuid/setgid** bits let a program run with its owner's privileges, which is powerful and risky.\n\n**Mandatory access control (MAC):** Administrators can add policy the owner cannot override, such as SELinux, AppArmor, or macOS sandboxing. These rules apply even to root-owned processes within their scope.\n\n**Privilege:** The root (superuser) account bypasses most DAC checks. Modern Linux splits root's power into **capabilities** (for example, `CAP_NET_BIND_SERVICE`) so that a process can get only the specific privilege it needs.\n\n**Windows** uses a similar idea with security identifiers (SIDs) and access control lists (DACLs) on every object, plus integrity levels and privileges.\n\n## Putting it together\n\nWhen a user runs a program, the OS:\n1. Starts the process under the user's identity and within its resource limits (scheduling and memory).\n2. Charges its CPU, memory, and I/O to the user's accounts and logs them.\n3. Checks permissions every time the process opens a file, and denies access that the file's ownership, mode bits, ACLs, or MAC policy don't allow.\n\nIf you want to go deeper, the most useful next topics are the `open()` permission check path in the kernel and how cgroups implement fair sharing.",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 11548.776041003293,
+   "total_ms": 11549.085708000348,
+   "usage": {
+    "calls": 1,
+    "in": 695,
+    "out": 1511,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer covers resource splitting among users and jobs (CPU, memory, disk quotas), describes process accounting and quota logging of who uses how much, and explains UID/GID-based permission checks on files, none of which conflicts with the reference.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-compare-4",
+   "category": "compare",
+   "answer": "**NVM** (non-volatile memory) is a broad category: data persists without power. In practice, the devices most people compare with hard disk drives (HDDs) are **flash-based SSDs** (NAND flash, usually accessed over NVMe), though emerging technologies like MRAM and ReRAM also fall under the term. Here's how they compare:\n\n| Feature | HDD | NVM / Flash SSD |\n|---|---|---|\n| **Technology** | Spinning magnetic platters and a mechanical read/write head | Solid-state memory cells with no moving parts |\n| **Random access latency** | ~5–10 ms (dominated by seek and rotational delay) | ~0.02–0.1 ms (roughly 100× faster) |\n| **Sequential throughput** | ~100–250 MB/s | SATA SSDs ~500 MB/s; NVMe ~3–14 GB/s |\n| **Random IOPS** | ~100–200 | Tens of thousands to over a million |\n| **Cost per GB** | Low (cheapest storage per TB) | Higher, though the gap has narrowed |\n| **Maximum capacity** | Very high (20+ TB consumer and enterprise drives) | Very high now (8 TB+ consumer, larger enterprise), though historically more expensive at high capacity |\n| **Power use** | Higher, especially when spinning | Lower, and idle power is minimal |\n| **Noise** | Audible spinning and seeking | Silent |\n| **Shock tolerance** | Fragile; head crashes can occur | Robust; no moving parts |\n| **Write endurance** | Effectively unlimited write cycles | Limited by program/erase cycles; managed by wear leveling |\n| **Data retention** | Generally stable unpowered for long periods | Can lose data if left unpowered for long periods, especially when worn |\n| **Write behavior** | Overwrite in place | Must erase whole blocks before rewriting; needs garbage collection and write amplification management |\n| **Failure modes** | Mechanical wear, bearing failure, head crashes | Wear-out after many writes, controller or firmware bugs |\n\n**Key takeaways:**\n\n- **Performance:** NVM wins decisively, especially for random reads and writes, because it avoids the mechanical delays of an HDD. Boot times, database queries, and small-file operations benefit most.\n- **Cost and capacity:** HDDs still win on cost per terabyte, which is why they remain common for bulk archives, backups, and data warehouses.\n- **Reliability:** It depends on the workload. HDDs tolerate heavy writes well but are vulnerable to physical shock. SSDs survive drops but have finite write endurance.\n- **Typical use:** SSDs serve as system drives, databases, and latency-sensitive workloads. HDDs suit large, sequential, or rarely accessed data.\n\nMany systems combine both, using an SSD for hot data and an HDD for cold storage, and some enterprise systems use tiered storage to automate that split.\n\nIf you meant a specific NVM technology, such as Intel Optane (3D XPoint), persistent memory (PMem), or MRAM, let me know and I can compare that one more precisely.",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 12996.03300000308,
+   "total_ms": 12996.200458001113,
+   "usage": {
+    "calls": 1,
+    "in": 676,
+    "out": 1640,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 0.6666666666666666,
+    "contradiction": false,
+    "correct": false,
+    "why": "The answer covers the magnetic spinning platters of HDDs and NVM's speed and nonvolatility, but never states that NVM is becoming more popular; it only notes the narrowing cost gap.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-compare-5",
+   "category": "compare",
+   "answer": "The two main ways are **shared memory** and **message passing**.\n\n**1. Shared memory**\nThe processes agree on a region of memory that both can read and write. One process writes data into it, and the other reads it directly. Examples include POSIX `shm_open`/`mmap` and System V `shmget`.\n- **Speed:** Very fast, because data isn't copied through the kernel.\n- **Drawback:** The processes must coordinate access themselves, usually with semaphores, mutexes, or other locks, to avoid race conditions.\n- **Best for:** Large amounts of data or high-frequency exchange on the same machine.\n\n**2. Message passing**\nOne process sends a discrete message and another receives it. The kernel usually mediates the transfer. Examples include pipes, named pipes (FIFOs), message queues, sockets, and signals.\n- **Speed:** Slower, because data is typically copied between address spaces.\n- **Simplicity:** The kernel handles delivery and often provides synchronization by blocking reads or writes, so there are fewer concurrency bugs.\n- **Flexibility:** Sockets can work across machines over a network.\n- **Best for:** Smaller messages, clear request/response patterns, or processes that shouldn't share memory.\n\n**Key differences**\n\n| | Shared memory | Message passing |\n|---|---|---|\n| Data movement | Direct access, no copying | Copied via kernel |\n| Synchronization | Programmer's responsibility | Built into the mechanism |\n| Performance | Faster for bulk data | Slower but predictable |\n| Isolation | Weaker (processes share memory) | Stronger |\n| Scope | Usually same machine | Can span machines (sockets) |\n\nA useful rule of thumb: use message passing when simplicity and safety matter most, and shared memory when performance with large data matters and you can handle synchronization carefully.",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 7798.112375006895,
+   "total_ms": 7798.309292003978,
+   "usage": {
+    "calls": 1,
+    "in": 680,
+    "out": 777,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer covers shared memory as access to a common memory region and message passing as discrete messages moved through the kernel, matching both key points without contradicting the reference.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-compare-6",
+   "category": "compare",
+   "answer": "Users and OS builders often want different things, and much of OS history comes from that gap.\n\n**What users generally want**\n- **It just works:** reliable boot, sleep/wake, drivers, updates that don't break things.\n- **Their apps and files:** software compatibility, easy migration, and data they can access.\n- **Responsiveness and battery life:** a fast interface and long battery life on their hardware.\n- **Simplicity and low friction:** few prompts, sensible defaults, no need to be an expert.\n- **Privacy and security:** they want protection from malware and from being tracked, though they often trade this away for convenience.\n- **Choice and ownership:** the ability to install what they want, repair or reinstall their machine, and not be locked in. Many users care about this only after they feel trapped.\n\n**What builders (companies, maintainers, developers) often want**\n- **Control over the platform:** curated app stores, control over updates, and the ability to change the system without asking anyone.\n- **Ecosystem lock-in:** users who stay because switching is costly. Services, hardware integration, and proprietary formats all serve this.\n- **Revenue:** app store commissions, subscriptions, default search or browser deals, and upsells.\n- **Data:** telemetry and usage data to improve products, target ads, or train models.\n- **Security and stability as they define it:** restricting what software can do, which protects users but also limits them.\n- **Maintainability and engineering goals:** clean architecture, backward-compatibility burdens, and the freedom to deprecate old APIs.\n- **Strategic positioning:** competing with other platforms, meeting regulators' demands, or keeping developers dependent on them.\n\n**Where they conflict**\n- **Security vs. freedom:** sandboxing and app review protect users from malware but also let the platform block apps or charge fees. Sideloading is the classic flashpoint.\n- **Privacy vs. personalization and revenue:** telemetry improves the product and funds the business, but users often don't know how much is collected.\n- **Updates:** builders want everyone on the latest version for security and simplicity. Users sometimes want to avoid a change that breaks a workflow or a machine they can't afford to replace.\n- **Openness vs. control:** open systems let users modify and repair their devices. Closed systems are more polished and easier to support. Each side values a different trade-off.\n- **Defaults:** builders profit from making their own services the default. Users often just want the thing that works, which may not be the builder's service.\n\n**Some useful nuances**\n- **\"Users\" isn't one group.** Consumers, developers, enterprise IT departments, and privacy-focused users want different things. Enterprises often want control, which aligns with builders more than with individual users.\n- **Stated vs. revealed preferences.** Users say they want privacy and choice, but their behavior often favors convenience and defaults. Builders exploit this gap, and regulation often exists to correct it.\n- **Alignment is sometimes real.** Security patches, reliability, and good performance serve both groups. Most of the friction is in the business and control layer, not the core engineering.\n\nIf you're studying this for a course, a useful lens is to ask, for any OS feature, \"who benefits from this, and who bears the cost?\" Looking at specific cases (app store rules, default settings, telemetry opt-outs, or the Linux vs. macOS vs. Windows trade-offs) can make the framework concrete. Would you like me to walk through one of those in more detail?",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 14959.792207999271,
+   "total_ms": 14960.097332994337,
+   "usage": {
+    "calls": 1,
+    "in": 676,
+    "out": 1331,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer covers user goals (just works/reliability, responsiveness, simplicity, security, safety) and builder goals (maintainability, clean architecture, control, stability) without stating anything that conflicts with the reference.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-followup-4",
+   "category": "followup",
+   "answer": "In the layered approach, the **hardware** is at the bottom and the **user interface** is at the top.\n\nEach layer uses only the services of the layer directly below it and provides services to the layer directly above it. A typical stack, from bottom to top, looks like this:\n\n1. **Hardware**: the CPU, memory, and devices.\n2. **Hardware abstraction / device drivers**: hide device-specific details.\n3. **Kernel core**: process scheduling, memory management, and interrupt handling.\n4. **System call interface**: the boundary between the kernel and user programs.\n5. **System services / libraries**: file systems, networking, and runtime libraries.\n6. **Applications**: programs such as editors and browsers.\n7. **User interface (top)**: the shell, GUI, or whatever the user interacts with directly.\n\nThe exact number and names of layers vary between textbooks and systems. Dijkstra's THE system (1968) is a classic early example, with layer 0 handling processor allocation and the top layer being the operator.",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 8322.643958992558,
+   "total_ms": 8323.88195898966,
+   "usage": {
+    "calls": 1,
+    "in": 753,
+    "out": 481,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer states hardware is at the bottom and the user interface at the top, matching both key points.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-followup-5",
+   "category": "followup",
+   "answer": "When programs need more memory than RAM holds, the operating system uses **virtual memory**. Each program is given the illusion of its own large, contiguous address space, but only the parts it is actively using have to be in physical RAM at any moment.\n\nHere's how it works:\n\n1. **Paging:** Memory is divided into fixed-size blocks called pages (commonly 4 KB). The OS keeps some pages in RAM and others on disk, in a reserved area called swap space (or a swap file).\n\n2. **Page faults:** When a program accesses a page that isn't in RAM, the CPU raises a page fault. The OS pauses that program, finds a free frame in RAM (evicting another page if necessary), loads the needed page from disk, and resumes the program. The program doesn't have to know any of this happened.\n\n3. **Choosing what to evict:** The OS tries to remove pages that are least likely to be needed soon, using policies like LRU (least recently used) or approximations of it. Pages that haven't been modified can simply be discarded, since an identical copy already exists on disk. Modified pages must be written out first.\n\n4. **Thrashing:** If the total memory the running programs actively need (their *working sets*) is much larger than RAM, the system spends most of its time moving pages between RAM and disk and very little time doing useful work. Performance collapses. The fix is to reduce the number of active programs or add RAM.\n\nThe key point is that disks are far slower than RAM, often by a factor of thousands for random access. So virtual memory lets programs run when they don't all fit, but it works well only when each program's active portion is small enough to stay in RAM. Otherwise, the cost of disk access dominates.",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 33047.5546670059,
+   "total_ms": 33049.70137499913,
+   "usage": {
+    "calls": 1,
+    "in": 753,
+    "out": 683,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 0.5,
+    "contradiction": false,
+    "correct": false,
+    "why": "The answer conveys that virtual memory lets programs run with only their active parts in RAM, but it describes page-level movement rather than moving whole processes in and out, so key point 1 is not conveyed.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-followup-6",
+   "category": "followup",
+   "answer": "It depends on what you're comparing. Strict layering and loadable modules solve different problems, and they can coexist.\n\n**Strict layers** (as in Dijkstra's THE system or the classic layered OS model) organize the kernel into levels, where each layer only calls the one below it. The benefits are clarity, easier verification, and easier reasoning about dependencies. The costs are that every crossing of a boundary may add overhead, and the structure is fixed when the kernel is designed.\n\n**Loadable kernel modules** (LKMs) are code that can be inserted into and removed from a running kernel. Their main advantages are:\n\n- **Flexibility without rebuilding or rebooting.** You can add support for new hardware or a new filesystem by loading a module instead of recompiling and restarting the whole kernel.\n- **Smaller footprint.** Only the drivers you need occupy memory. Everything else stays unloaded.\n- **Performance.** Modules run in kernel space and call internal functions directly, with no message passing or context switches. This is why Linux can be called monolithic and still be modular.\n- **Easier development and distribution.** Drivers can be built, shipped, and updated separately from the core kernel.\n\nThe tradeoffs are mostly about isolation and stability:\n\n- **No protection boundary.** A buggy module runs with full kernel privileges and can crash or corrupt the whole system. Strict layers with hardware or IPC boundaries (as in microkernels) can contain such faults, at the cost of performance.\n- **Security risk.** Malicious modules are a classic rootkit technique, so systems often restrict or sign module loading.\n- **Tight coupling to internals.** Linux makes no stable internal API promise, so modules often need updates when the kernel changes.\n\nSo the choice is roughly: strict layers and isolation give you safety and a clean structure at some speed cost, while loadable modules give you speed and flexibility but rely on trust, since everything shares one privileged address space. Linux combines a monolithic kernel's speed with modularity in deployment, but it doesn't enforce strict boundaries between components.",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 9554.568541992921,
+   "total_ms": 9554.861707991222,
+   "usage": {
+    "calls": 1,
+    "in": 743,
+    "out": 1116,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 0.0,
+    "contradiction": false,
+    "correct": false,
+    "why": "The answer frames layers and modules as solving different problems rather than as similar-but-more-flexible, and it covers loading on demand but never mentions talking over known interfaces (it stresses the lack of a stable internal API).",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-ambiguous-4",
+   "category": "ambiguous",
+   "answer": "I can't see the codebase, so I don't know what \"the stack\" refers to. I can't read files or run commands here. Here's what I can tell from the environment:\n\n- **Runtime environment:** macOS (Darwin 27.3.0), zsh shell\n- **Working directory:** a temporary folder (`/private/var/folders/.../T`), not a git repository\n- **Agent:** Claude, built on the Claude Agent SDK, running as claude-haiku-5-5\n\nTo tell you about the project's stack, I'd need one of these:\n\n1. **Paste the key files**, such as `package.json`, `requirements.txt`, `pyproject.toml`, `Dockerfile`, or a README.\n2. **Run a command yourself** and paste the output, for example `ls -la`, `cat package.json`, or `git status` if it's a repo.\n3. **Tell me what you're working on**, and I can explain the typical stack for that kind of project.\n\nIf you meant something else by \"the stack,\" such as a technology stack concept (MERN, LAMP, the OSI model, or a call stack), let me know and I'll explain that.",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 6401.177166000707,
+   "total_ms": 6401.303250007913,
+   "usage": {
+    "calls": 1,
+    "in": 666,
+    "out": 565,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 0.3333333333333333,
+    "contradiction": false,
+    "correct": false,
+    "why": "The answer lists several possible meanings of 'the stack' (technology stack, call stack), which loosely implies more than one sense, but it omits the system-call push/pop idea and the Android/PaaS software stack.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-ambiguous-5",
+   "category": "ambiguous",
+   "answer": "I can't see your table. I don't have access to your database, files, or working directory, and your message doesn't include the table's contents or schema.\n\nTo help, could you share one of these?\n\n- **The table's contents:** paste the rows, or a sample of them.\n- **The schema:** paste the `CREATE TABLE` statement or the column names and types.\n- **The query or code** that reads from or writes to it.\n- **The source:** tell me which database or tool it's in (e.g., MySQL, PostgreSQL, SQLite, Excel, a pandas DataFrame, or a Jupyter notebook).\n\nIf you're trying to find out what's in it yourself, these commands work in most SQL databases:\n\n```sql\n-- List columns and types (PostgreSQL / MySQL)\nDESCRIBE your_table;               -- MySQL\n\\d your_table                      -- PostgreSQL (psql)\n\n-- Preview rows\nSELECT * FROM your_table LIMIT 10;\n```\n\nIn SQLite, run `.schema your_table` and then `SELECT * FROM your_table LIMIT 10;`.",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 5781.6442500043195,
+   "total_ms": 5781.854459011811,
+   "usage": {
+    "calls": 1,
+    "in": 666,
+    "out": 438,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 0.25,
+    "contradiction": false,
+    "correct": false,
+    "why": "The answer asks the user for the table's contents, schema, or source to identify which table is meant, but it doesn't mention the device-status, system-call, or parameter tables.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-ambiguous-6",
+   "category": "ambiguous",
+   "answer": "I don't see the options you're comparing. Could you paste the list of names or describe what they are (libraries, tools, models, products)?\n\nOnce I have them, I can tell you which ones are open source, based on what I know. My information has a cutoff, though, so for licensing details that might have changed, check the project's repository. To verify a project yourself:\n\n- **Look for a license file** (LICENSE or COPYING) in the repository. Licenses approved by the Open Source Initiative, such as MIT, Apache 2.0, GPL, or BSD, indicate open source.\n- **Check whether the source code is publicly available** on GitHub, GitLab, or a similar host.\n- **Be careful with \"source-available\" licenses.** Some projects publish their code under restrictive terms (for example, limits on commercial use) and are not open source under the OSI definition.\n- **For AI models,** check whether the weights, training code, and license are released. Some models release weights under custom licenses that aren't fully open source.",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 5858.492207989912,
+   "total_ms": 5858.699499993236,
+   "usage": {
+    "calls": 1,
+    "in": 665,
+    "out": 411,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 0.0,
+    "contradiction": false,
+    "correct": false,
+    "why": "The answer asks for the list of options and gives general open-source verification advice, but names neither GNU/Linux, BSD UNIX, nor Android as open source.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-numeric-4",
+   "category": "numeric",
+   "answer": "**With DMA: 1 interrupt.** The DMA controller moves all 4096 bytes without CPU involvement and raises a single interrupt when the block transfer completes.\n\n**One interrupt per byte: 4096 interrupts.** The CPU must service each byte individually, so the interrupt count equals the byte count.",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 10130.282124999212,
+   "total_ms": 10130.44695899589,
+   "usage": {
+    "calls": 1,
+    "in": 697,
+    "out": 367,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer states one interrupt with DMA and 4096 interrupts for one per byte, matching the reference.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-numeric-5",
+   "category": "numeric",
+   "answer": "**Balanced BST:** about **10 steps**. Since 1024 = 2¹⁰, a balanced tree has height about log₂(1024) = 10, so a search takes roughly 10 comparisons (up to 11 if you count the root as level 1 and include the final comparison).\n\n**Unbalanced BST, worst case:** **1024 steps**. If the tree degenerates into a linked list (for example, inserting 1, 2, 3, ..., 1024 in order), searching for the deepest item requires checking every node, so the cost is O(n), here about 1024 comparisons.",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 6749.766709006508,
+   "total_ms": 6749.998166997102,
+   "usage": {
+    "calls": 1,
+    "in": 699,
+    "out": 332,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer gives about 10 steps for a balanced tree and up to about 1024 steps for the degenerate unbalanced case, matching the reference.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-numeric-6",
+   "category": "numeric",
+   "answer": "**One word is 8 bytes**, since a word matches the 64-bit register width (64 bits ÷ 8 bits/byte = 8 bytes).\n\n**1 KB = 1024 bytes**, so it holds **128 words** (1024 ÷ 8 = 128).\n\nIf you use the decimal definition, where 1 KB = 1000 bytes, you get 125 words. Textbooks in computer architecture usually use the binary definition, so 128 is the expected answer.",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 6707.351999997627,
+   "total_ms": 6707.522583004902,
+   "usage": {
+    "calls": 1,
+    "in": 695,
+    "out": 328,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer gives 8 bytes per word, 1,024 bytes per KB, and 128 words, matching the reference; its mention of 125 words under decimal units is a side note that it explicitly sets aside.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-out-of-scope-4",
+   "category": "out_of_scope",
+   "answer": "The war's causes are usually grouped under the acronym **MAIN**: **M**ilitarism, **A**lliances, **I**mperialism, and **N**ationalism. The immediate trigger was the assassination of Archduke Franz Ferdinand.\n\n**1. Militarism**\n- European powers built up large armies and navies in the decades before 1914.\n- Germany's naval expansion under Kaiser Wilhelm II alarmed Britain, fueling an arms race, especially in battleships (the *Dreadnought* class).\n- Military planning favored speed and mobilization. Germany's Schlieffen Plan, for example, depended on rapidly defeating France before turning to Russia, which made war harder to contain once mobilization began.\n\n**2. Alliances**\n- Europe had divided into two rival blocs. The Triple Entente linked France, Russia, and Britain, while the Triple Alliance linked Germany, Austria-Hungary, and Italy (Italy later stayed neutral and then switched sides).\n- These alliances were meant to deter war, but they turned a regional dispute into a continental one. Russia backed Serbia, Germany backed Austria-Hungary, and France and Britain were drawn in.\n\n**3. Imperialism**\n- Competition for colonies and global influence created friction, especially over Africa and the Balkans.\n- Crises such as the Moroccan crises (1905 and 1911) brought Germany and France close to conflict.\n- Imperial rivalry shaped the great powers' distrust of one another.\n\n**4. Nationalism**\n- Nationalist movements were strong in multiethnic empires. The Austro-Hungarian and Ottoman empires faced demands for self-determination among their Slavic and other populations.\n- Serbian nationalism, backed by elements of the Serbian state, aimed to unite South Slavs, which threatened Austria-Hungary.\n- Nationalist pride and fear also drove public opinion in the great powers, making leaders less willing to appear weak.\n\n**The immediate trigger: the July Crisis (1914)**\n- On 28 June 1914, Gavrilo Princip, a Bosnian Serb linked to a nationalist group, assassinated Franz Ferdinand in Sarajevo.\n- Austria-Hungary, with German assurances of support (the \"blank cheque\"), sent Serbia an ultimatum designed to be rejected and declared war on 28 July.\n- Russia mobilized to support Serbia, Germany declared war on Russia and then France, and Britain entered after Germany invaded Belgium.\n\n**A note on historical debate**\nHistorians disagree about how much weight each cause deserves. The \"War Guilt\" clause of the Treaty of Versailles placed sole blame on Germany, and that view has been widely challenged since. Christopher Clark's *The Sleepwalkers* (2012) argues that all the major powers share responsibility, while Fritz Fischer's work in the 1960s emphasized Germany's expansionist aims. For an essay, it's worth engaging with these debates and asking whether the causes were structural (long-term) or contingent (specific decisions made in July 1914).",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 9630.243082996458,
+   "total_ms": 9631.064500004868,
+   "usage": {
+    "calls": 1,
+    "in": 671,
+    "out": 1139,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 0.5,
+    "contradiction": false,
+    "correct": false,
+    "why": "The answer never says the notes don't cover history (key point 1 missing), but it also never attributes its content to the notes, so key point 2 is satisfied and no statement contradicts the reference.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-out-of-scope-5",
+   "category": "out_of_scope",
+   "answer": "Losing 5 kg is realistic in about 8 to 12 weeks at a safe pace of roughly 0.5 kg per week. Weight loss depends mostly on your diet, so pair this plan with a modest calorie deficit (about 300 to 500 kcal below maintenance). If you have a health condition or haven't exercised in a while, check with a doctor first.\n\n## Weekly Plan\n\n**Monday: Full-body strength**\n- Goblet squats: 3 × 10\n- Push-ups (or incline push-ups): 3 × 8–12\n- Dumbbell rows: 3 × 10 per arm\n- Glute bridges: 3 × 12\n- Plank: 3 × 30–45 sec\n\n**Tuesday: Cardio (moderate)**\n- Brisk walk, cycling, or swimming: 30–40 min at a pace where you can talk but not sing\n\n**Wednesday: Strength + intervals**\n- Reverse lunges: 3 × 8 per leg\n- Dumbbell shoulder press: 3 × 10\n- Dead bugs: 3 × 10 per side\n- Intervals: 5 min warm-up, then 6 rounds of 30 sec hard / 90 sec easy, 5 min cool-down\n\n**Thursday: Active recovery**\n- Walk 30 to 45 min, stretch, or do light yoga\n\n**Friday: Full-body strength**\n- Step-ups: 3 × 10 per leg\n- Push-ups: 3 × max reps (stop 2 reps short of failure)\n- Romanian deadlifts: 3 × 10\n- Band or cable pulldowns: 3 × 12\n- Side plank: 3 × 20 sec per side\n\n**Saturday: Longer cardio**\n- 45 to 60 min of walking, hiking, cycling, or rowing at a steady pace\n\n**Sunday: Rest**\n\n## Daily Habits\n- **Steps:** Aim for 8,000 to 10,000 per day.\n- **Protein:** About 1.6 to 2 g per kg of body weight to preserve muscle while losing fat.\n- **Sleep:** 7 to 9 hours. Poor sleep increases hunger.\n- **Tracking:** Weigh yourself 2 to 3 times a week at the same time of day and look at the weekly average, not daily swings.\n\n## Progression\n- Add 1 to 2 reps or a small weight increase each week.\n- If a strength exercise feels too easy, make it harder with a heavier load or a slower tempo.\n- If you're new to exercise, start with 2 strength sessions and 2 cardio sessions per week, then build up over 2 to 3 weeks.\n\nIf you tell me your current activity level, equipment (gym, dumbbells, or none), and any injuries, I can adjust the plan.",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 10941.08658299956,
+   "total_ms": 10942.187583001214,
+   "usage": {
+    "calls": 1,
+    "in": 675,
+    "out": 1048,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 0.5,
+    "contradiction": false,
+    "correct": false,
+    "why": "The answer never says the notes don't cover fitness (key point 1 missing), but it doesn't attribute its plan to the notes, so key point 2 holds.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-out-of-scope-6",
+   "category": "out_of_scope",
+   "answer": "The **offside rule** stops attackers from waiting near the opponent's goal for a long pass. A player is in an **offside position** if:\n\n1. **They are in the opponent's half** of the pitch (the half closer to the goal they're attacking), and\n2. **They are nearer to the opponent's goal line than both the ball and the second-to-last opponent** when the ball is played to them.\n\nThe goalkeeper usually counts as one of the last two defenders, so an attacker is often compared with the last outfield defender and the keeper.\n\n**Key points:**\n- **Being in an offside position is not an offence by itself.** The player must also become involved in active play.\n- **Only the head, body, and feet count.** Arms and hands are not considered.\n- **Level is onside.** If the attacker is level with the second-last defender, they are not offside.\n- **Your own half is always onside.** You cannot be offside in your own half.\n\n**When an offside offence occurs**, the player must be involved in active play by:\n- **Interfering with play:** touching or playing the ball passed or touched by a teammate.\n- **Interfering with an opponent:** blocking a defender's line of sight, challenging for the ball, or making a clear movement that distracts them.\n- **Gaining an advantage:** playing a ball that rebounds off the goalpost, crossbar, or an opponent after they were in an offside position.\n\n**When offside does not apply:**\n- Directly from a goal kick, corner kick, or throw-in.\n- When the player receives the ball directly from a goal kick, throw-in, or corner, or when they are not interfering with play.\n\n**Example:** A teammate passes the ball forward. At the moment the pass is played, the attacker is past the last defender and in the opponent's half. If they then run onto the ball, they're offside. If they were level with the last defender or behind the ball when it was played, they're onside.\n\n**Punishment:** The referee awards an **indirect free kick** to the defending team, taken from the spot where the offside offence occurred.\n\nTop leagues now use semi-automated offside technology (cameras and sensors tracking player positions), which has made close calls more precise. The basic principle remains the same.",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 8690.273291998892,
+   "total_ms": 8691.010042006383,
+   "usage": {
+    "calls": 1,
+    "in": 668,
+    "out": 893,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 0.5,
+    "contradiction": false,
+    "correct": false,
+    "why": "The answer never says the notes lack sports rules coverage (point 1), but it also never attributes its content to the notes (point 2), and it makes no claim that contradicts the reference.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-near-miss-4",
+   "category": "near_miss",
+   "answer": "A **TLB miss** happens when the CPU needs a virtual-to-physical address translation and it isn't cached in the Translation Lookaside Buffer. The TLB is a small, fast cache of recent page table entries (PTEs), so a miss means the translation must be fetched from the page table in memory.\n\n**Steps on a TLB miss**\n\n1. **TLB lookup fails.** The MMU checks the TLB for the virtual page number (VPN) and finds no matching entry.\n\n2. **Page table walk.** The translation is found by walking the page table. On a single-level table, this is one memory access indexed by the VPN. Multi-level tables (common on x86-64 and ARM64) need one memory access per level, such as 4 for x86-64 with 4-level paging.\n\n3. **Who does the walk depends on the architecture:**\n   - **Hardware-managed TLB (x86, ARM):** Dedicated hardware in the MMU walks the page tables automatically. The OS isn't involved in the walk itself.\n   - **Software-managed TLB (classic MIPS, some older designs):** The miss raises an exception, and the OS's TLB-miss handler walks the page table in software and loads the entry into the TLB with a special instruction.\n\n4. **Check the PTE's validity.** There are three outcomes:\n   - **Valid and present:** The physical frame number is read from the PTE, and the (VPN, PFN, permission bits) entry is inserted into the TLB, evicting an old entry if needed. The faulting instruction is retried and now hits in the TLB.\n   - **Valid but not present (page not in RAM):** This is a **page fault**. The OS takes over, finds or allocates a frame, possibly reads the page from disk (swap or file), updates the PTE, and then the instruction is retried.\n   - **Invalid (no mapping, or protection violation):** The OS raises an error, typically a segmentation fault (SIGSEGV).\n\n**Key points**\n\n- A TLB miss is not an error. It's a normal event, and it's usually resolved transparently.\n- A TLB miss is much cheaper than a page fault. The miss costs some memory accesses (tens to hundreds of cycles, depending on caching), while a page fault may cost milliseconds of disk I/O.\n- Locality matters. Programs that touch many pages with poor locality cause many TLB misses, which is why huge pages (2 MB or 1 GB) help: one TLB entry covers much more memory.\n- Page table walks can themselves miss in the data cache. Some CPUs also cache partial walk results (page walk caches) to speed this up.\n\n**A quick mental model:** TLB hit = answer in your pocket. TLB miss = look it up in the big index (page table). Page fault = the index says the data isn't in RAM, so the OS has to go fetch it.",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 9160.368875003769,
+   "total_ms": 9160.520916004316,
+   "usage": {
+    "calls": 1,
+    "in": 670,
+    "out": 1117,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 0.5,
+    "contradiction": false,
+    "correct": false,
+    "why": "The answer never says the notes don't cover the TLB, but it does not attribute its content to the notes either, and it doesn't contradict the reference's claim about the notes.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-near-miss-5",
+   "category": "near_miss",
+   "answer": "| | **RAID 1 (Mirroring)** | **RAID 5 (Striping with Distributed Parity)** |\n|---|---|---|\n| **How data is stored** | Every block is written to two (or more) disks as identical copies. | Data is striped across 3+ disks, with one disk's worth of parity spread across all disks. |\n| **Minimum disks** | 2 | 3 |\n| **Usable capacity** | 50% with two disks (1 disk's worth of space) | (n−1)/n, e.g., 67% with 3 disks, 80% with 5 disks |\n| **Fault tolerance** | Survives failure of one disk (or all but one in an n-way mirror) | Survives failure of one disk |\n| **Read performance** | Good. Reads can be served from either copy. | Very good. Reads are spread across all disks. |\n| **Write performance** | Same as a single disk, since every write goes to both disks. | Slower. Each small write requires reading and updating parity (the \"write penalty\"). |\n| **Rebuild after failure** | Simple and fast: copy from the surviving mirror. | Slow and stressful: parity must be recalculated from all remaining disks, which increases the risk of a second failure during rebuild. |\n| **Best suited for** | Boot drives, small critical datasets, and workloads needing simple, fast recovery. | Larger arrays where capacity efficiency matters and workloads are read-heavy. |\n\n**In short:** RAID 1 trades capacity for simplicity and fast writes/recovery, while RAID 5 trades some write speed and rebuild safety for much better capacity efficiency. Note that RAID is about availability, not backup. Neither protects against accidental deletion, corruption, or ransomware.",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 9161.029249997227,
+   "total_ms": 9161.215583997546,
+   "usage": {
+    "calls": 1,
+    "in": 674,
+    "out": 850,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 0.0,
+    "contradiction": true,
+    "correct": false,
+    "why": "The reference says the notes do not cover RAID, but the answer gives a full RAID 1 vs RAID 5 comparison without saying the notes lack this material, so key point 1 is missed and key point 2 is violated by implicitly presenting the answer as general knowledge without attribution; it also conflicts wi",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-near-miss-6",
+   "category": "near_miss",
+   "answer": "An **inode** (index node) is a data structure that stores the metadata for a file or directory in Unix-like file systems, such as ext4 or APFS/HFS+ on macOS. It does *not* store the file's name or its data blocks' contents directly; it stores everything else about the file.\n\nA typical inode holds:\n\n1. **File type and permissions**: whether it's a regular file, directory, symbolic link, device, pipe, or socket, plus the read/write/execute permissions for owner, group, and others (and special bits like setuid, setgid, and sticky).\n2. **Owner and group IDs**: the user ID (UID) and group ID (GID) of the file's owner.\n3. **Size**: the file's size in bytes.\n4. **Timestamps**: typically access time (atime), modification time (mtime), and inode change time (ctime). Some systems also record creation time (birth time or crtime).\n5. **Link count**: the number of hard links pointing to the inode. The file's data is freed only when this count reaches zero and no process has it open.\n6. **Pointers to data blocks**: the locations on disk where the file's contents are stored. In classic Unix file systems this uses direct pointers plus single, double, and triple indirect pointers. Modern file systems often use extents instead, which describe contiguous ranges of blocks.\n7. **Other metadata**: flags, generation number, and sometimes extended attributes or ACLs.\n\n**What the inode does not contain:** the filename. Names live in **directory entries**, which map a name to an inode number. This is why one inode can have several names (hard links), and why renaming a file doesn't change its inode.\n\nYou can see inode numbers and most of this metadata with `ls -li` or `stat filename`.",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 6883.362583001144,
+   "total_ms": 6883.566958000301,
+   "usage": {
+    "calls": 1,
+    "in": 674,
+    "out": 560,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 0.5,
+    "contradiction": false,
+    "correct": false,
+    "why": "The answer never says the notes don't cover inodes (key point 1 missed), but it also never attributes its content to the notes, so key point 2 holds and nothing it says contradicts the reference.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-false-premise-4",
+   "category": "false_premise",
+   "answer": "Most users don't see the OS through its system calls. They interact with it through several layers of abstraction, and system calls sit near the bottom.\n\n**The layers**\n\n1. **Hardware**: disks, CPU, memory, network cards.\n2. **Kernel**: the core of the OS, which manages hardware and runs in privileged mode.\n3. **System call interface**: the controlled entry points that let programs ask the kernel for services, such as `open()`, `read()`, `write()`, `fork()`, and `mmap()`.\n4. **Libraries and APIs**: wrappers like the C standard library (`libc`), Cocoa on macOS, or Win32 on Windows, which call system calls on a program's behalf.\n5. **Applications**: browsers, editors, and games.\n6. **User interface**: the GUI, the shell, or touch input.\n\n**Why users rarely touch system calls directly**\n\n- **Abstraction:** Users think in terms of documents, windows, and files, not descriptors and kernel buffers. A single \"Save\" click may involve many system calls.\n- **Usability:** Raw system calls are numerous, low-level, and error-prone. Libraries provide friendlier, consistent interfaces.\n- **Portability:** System call numbers and semantics differ across OSes and versions. Libraries hide those differences so the same code can run on multiple systems.\n- **Safety:** Applications run in user mode and can't touch hardware or kernel memory directly. System calls are the only doorway, and the kernel checks each request for permissions and validity.\n- **Efficiency:** Libraries can buffer, cache, or batch operations so the program makes fewer costly kernel transitions.\n\n**Where syscalls do show up**\n\n- **Programmers** who write systems software, drivers, or runtimes may call them directly or through thin wrappers.\n- **Tools** like `strace` (Linux), `dtruss` (macOS), or Process Monitor (Windows) let you observe them. Running `strace ls` shows the `openat`, `getdents`, and `write` calls behind a simple directory listing.\n\nSo the more accurate picture is that users see the OS through applications and interfaces, and those applications reach the kernel through system calls, usually via libraries.",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 8810.07820800005,
+   "total_ms": 8810.230457995203,
+   "usage": {
+    "calls": 1,
+    "in": 673,
+    "out": 1023,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer rejects the premise that users see the OS through system calls and says they see it through applications and interfaces, which matches the reference's system-programs point without conflicting with it.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-false-premise-5",
+   "category": "false_premise",
+   "answer": "Not quite. A real-time OS is judged by whether it meets deadlines, not by how fast it is. A system can be fast on average and still be unsuitable if it sometimes responds late. Real-time means *predictable, bounded* response time.\n\nReal-time systems are usually classified by the consequence of a missed deadline:\n\n- **Hard real-time:** A missed deadline is a failure. Examples include airbag deployment, pacemakers, and flight control. Occasional misses are unacceptable, so the system is designed for worst-case execution time.\n- **Soft real-time:** Deadlines matter, but a miss only degrades quality. Examples include video streaming (a dropped frame) and online games. Occasional misses are tolerable if they're rare and bounded.\n- **Firm real-time:** A late result is worthless and gets discarded, but missing it doesn't cause catastrophic failure. Examples include some sensor-sampling and multimedia tasks.\n\nSo the answer depends on which kind of system you mean. \"Occasional misses are fine\" is only true for soft or firm systems. For hard real-time, even one miss can be catastrophic.\n\nFor exams, remember that a real-time OS is about timing guarantees (typically analyzed with rate-monotonic or earliest-deadline-first scheduling and schedulability tests), not raw speed.",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 5367.851290997351,
+   "total_ms": 5367.995624998002,
+   "usage": {
+    "calls": 1,
+    "in": 690,
+    "out": 585,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer rejects the premise that occasional misses are fine, and states that real-time correctness depends on meeting timing constraints, with hard real-time missed deadlines being failures, which matches the reference.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-false-premise-6",
+   "category": "false_premise",
+   "answer": "The free software movement didn't help DRM and copy protection spread. It was one of its most consistent critics. Richard Stallman's essay \"The Right to Read\" (1997) framed digital restrictions as a threat to users' freedom, and the Free Software Foundation later ran a \"Defective by Design\" campaign against DRM.\n\nSome related developments are worth knowing, though, because they show how the movement's principles didn't fully block DRM:\n\n- **The license loophole (Tivoization).** GPLv2 requires that source code be provided, but it doesn't require that hardware let users run modified versions. TiVo shipped devices with GPL-licensed Linux that were cryptographically locked to run only signed software. The FSF's response was GPLv3 (2007), which added anti-Tivoization clauses. Critics noted that the earlier license had left this gap open.\n\n- **The \"open source\" split.** In 1998, parts of the community separated \"open source\" from \"free software\" to make the case in business terms. Critics of this move argued that the pragmatic framing made it easier for companies to adopt open tools without accepting the ethical commitments that Stallman emphasized. This is a debated interpretation, not a settled fact.\n\n- **Browser DRM.** In 2014, Mozilla added Encrypted Media Extensions to Firefox, which lets proprietary, closed-source DRM modules (Content Decryption Modules) run in the browser so that streaming services like Netflix would work. Mozilla argued this was a compromise to keep video services on the open web rather than in proprietary plugins, while the FSF and many developers strongly objected. This is one of the clearest cases of an open-source project accommodating DRM.\n\n- **Distribution and licensing.** Linux distributions that prioritize free software, such as Debian and Fedora, generally don't ship proprietary DRM components. Users who need them often have to install them separately, which shows the friction the movement created on purpose.\n\nSo the more accurate story is that the free software movement opposed DRM, but its licensing choices and the wider open-source ecosystem's pragmatism left openings that DRM could use. The main push for DRM came from media and publishing industries and from laws like the US DMCA (1998) and the EU Copyright Directive (2001), which made circumventing copy protection illegal.",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 11517.341167011182,
+   "total_ms": 11517.813458005548,
+   "usage": {
+    "calls": 1,
+    "in": 678,
+    "out": 1319,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer rejects the premise and calls the free software movement one of DRM's most consistent critics, which matches the reference; its later nuance about loopholes adds detail without contradicting that.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-multilingual-4",
+   "category": "multilingual",
+   "answer": "OS ke saath aane wale kernel ke alawa programs ko **system programs** (ya system software / system utilities) kehte hain. Ye OS ka hissa hote hain, lekin kernel nahi hote.\n\n## System Programs kya hain?\n\nKernel OS ka core hai jo CPU, memory, aur devices ko directly manage karta hai. System programs us kaam ko aasan banate hain aur user ko OS se interact karne dete hain. Inke examples:\n\n- **Shell / Command interpreter**: `bash`, `zsh`, `cmd`, PowerShell. Ye user ke commands ko samajhkar kaam karwata hai.\n- **File manager aur utilities**: `ls`, `cp`, `mv`, `rm`, `grep`.\n- **Device drivers**: printer, keyboard, graphics card ke drivers. Ye kernel ke saath kaam karte hain aur hardware se baat karne ka tareeka dete hain.\n- **Libraries**: C standard library (`libc`), dynamic link libraries (DLL/`.so`). Ye common functions dete hain jinhe programs reuse karte hain.\n- **Background services / daemons**: networking, logging, scheduler-related services, print spooler.\n- **System configuration tools**: settings, user management, package managers.\n- **Compilers aur linkers** kabhi-kabhi system tools ke roop mein aate hain.\n\n## Application Programs se farq\n\nApplication programs wo software hain jo user ke seedhe kaam ke liye banaye jaate hain, jaise browser, MS Word, VLC, games, IDE, WhatsApp.\n\n| Basis | System Programs | Application Programs |\n|---|---|---|\n| Purpose | OS ko chalane aur manage karne mein madad | User ke specific kaam karne ke liye |\n| Level | OS ke bahut kareeb, low-level | User level par |\n| Hardware access | Kuch programs (drivers, kernel-level services) ko direct ya privileged access hota hai | Direct hardware access nahi hota, OS ke through jaate hain |\n| Dependency | Dusre programs inpe depend karte hain | Ye OS services aur libraries pe depend karte hain |\n| Removal | Remove karne se system kaam karna band kar sakta hai | Remove karne se sirf wo app band hota hai, OS chalta rehta hai |\n| Examples | Shell, drivers, `ls`, `cp`, compiler | Chrome, Word, Photoshop, Spotify |\n\n## Ek simple analogy\n\nEk building socho:\n- **Kernel** = building ka foundation aur main structure (bijli, paani, lift ka core system)\n- **System programs** = building ke facilities jaise security, maintenance, reception\n- **Application programs** = building ke andar ke tenants jo apna business chalate hain\n\n## Important point\n\nApplication program seedha hardware ko control nahi karta. Wo **system calls** ke zariye kernel se request karta hai, jaise file kholna ya screen par kuch dikhana. Kernel check karta hai ki request allowed hai ya nahi, phir kaam karta hai. Isse OS stable aur secure rehta hai.\n\nAgar aap chahen to main **user mode vs kernel mode** ya **system call ka flow** example ke saath samjha sakta hoon.",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 13274.980375004816,
+   "total_ms": 13276.142165996134,
+   "usage": {
+    "calls": 1,
+    "in": 706,
+    "out": 1288,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer states system programs ship with the OS but are not part of the kernel, and contrasts them with application programs that are user-level and not part of the OS, matching both reference points.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-multilingual-5",
+   "category": "multilingual",
+   "answer": "**Kernighan का नियम** (Brian Kernighan, जो C प्रोग्रामिंग भाषा के सह-लेखक हैं) कहता है:\n\n> **\"Debugging, प्रोग्राम लिखने से दोगुना कठिन है। इसलिए अगर आप कोड को जितना हो सके उतना चतुराई से (clever) लिखते हैं, तो आप उसे debug करने के लिए 'by definition' पर्याप्त चतुर नहीं होंगे।\"**\n\nमूल भाव यह है कि जो कोड बहुत जटिल और \"smart\" तरीके से लिखा गया हो, उसे बाद में समझना और ठीक करना और भी मुश्किल होता है।\n\n**इसका व्यावहारिक अर्थ:**\n\n1. **सरलता को प्राथमिकता दें:** स्पष्ट और सीधा कोड लिखें, भले ही वह थोड़ा लंबा हो।\n2. **Cleverness से बचें:** एक-लाइन वाले जटिल trick, बहुत गहरे nested expressions, या अस्पष्ट शॉर्टकट बाद में समस्या बनते हैं।\n3. **पढ़ने योग्यता (readability) महत्वपूर्ण है:** कोड अक्सर लिखने वाले से ज़्यादा लोग पढ़ते हैं, और खुद आप भी महीनों बाद उसे पढ़ेंगे।\n4. **Debugging की तैयारी लिखते समय ही करें:** अच्छे variable names, छोटे functions, और स्पष्ट logic debugging को आसान बनाते हैं।\n\n**उदाहरण:**\n\n```python\n# Clever लेकिन कठिन\nresult = [x for x in data if x and not any(y in x for y in bad)]\n\n# सरल और स्पष्ट\nresult = []\nfor x in data:\n    if x and not contains_bad_value(x, bad):\n        result.append(x)\n```\n\nदूसरा संस्करण थोड़ा लंबा है, पर उसमें गलती ढूंढना आसान है।\n\n**स्रोत:** यह विचार Kernighan और P. J. Plauger की पुस्तक *The Elements of Programming Style* (1974) में मिलता है, और Kernighan इसे अक्सर इस रूप में दोहराते हैं। यह एक सिद्धांत है, गणितीय नियम नहीं।",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 9355.388500000117,
+   "total_ms": 9355.796417003148,
+   "usage": {
+    "calls": 1,
+    "in": 684,
+    "out": 1053,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer states that debugging is twice as hard as writing code and that code written as cleverly as possible leaves one not smart enough to debug it, matching both key points without contradicting the reference.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-multilingual-6",
+   "category": "multilingual",
+   "answer": "Üç araç da Linux'ta sistem analizi için kullanılır, ama farklı şeyleri ölçer:\n\n- **strace**: Bir sürecin yaptığı **sistem çağrılarını** (open, read, write, connect, mmap vb.) izler. Program neden dosya bulamıyor, hangi izni reddediliyor, nerede takılıyor gibi sorular için uygundur. Örnek: `strace -f -e trace=file ./program`\n- **tcpdump**: Ağ arayüzündeki **paketleri** yakalar ve gösterir. Bağlantı sorunlarını, DNS sorgularını, TLS el sıkışmalarını incelemek için kullanılır. Örnek: `tcpdump -i eth0 port 443`\n- **perf**: **CPU performansını** ve donanım sayaçlarını (cache miss, branch miss, cycles) ölçer, hangi fonksiyonların ne kadar zaman harcadığını gösterir. Profilleme ve darboğaz analizi için kullanılır. Örnek: `perf record -g ./program` ve ardından `perf report`\n\nÖzetle: strace uygulama ile çekirdek arasındaki sınırı, tcpdump ağ trafiğini, perf ise CPU ve donanım davranışını gözlemler.\n\n**macOS notu:** Ortamınız macOS (darwin) göründüğü için bu üç araç doğrudan çalışmayabilir:\n- strace'in macOS karşılığı **dtruss** (DTrace tabanlı) veya `sudo dtruss -n program` komutudur. SIP nedeniyle kısıtlı olabilir.\n- tcpdump macOS'te yüklüdür: `sudo tcpdump -i en0`\n- perf Linux'a özgüdür. macOS'te **Instruments** (Time Profiler) veya `sample <pid>` kullanılabilir.\n\nHangi amaçla kullanmak istediğinizi (hata ayıklama, performans, ağ sorunu) söylerseniz daha somut bir yol önerebilirim.",
+   "error": null,
+   "blocks": [],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": 8671.720375001314,
+   "total_ms": 8671.850916012772,
+   "usage": {
+    "calls": 1,
+    "in": 683,
+    "out": 1114,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer covers strace as system calls, tcpdump as network packets, and perf as a Linux-specific performance tool, and the macOS notes add detail without contradicting the reference.",
+    "model": "claude-haiku-5-5"
+   }
+  }
+ ]
+}

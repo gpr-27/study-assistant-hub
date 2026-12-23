@@ -69,7 +69,7 @@
       throw err;
     }
     const ct = res.headers.get("content-type") || "";
-    return ct.includes("application/json") ? res.json() : res.text();
+    return (ct.includes("application/json") ? res.json() : res.text()).catch(netFail);
   }
   // localStorage key for the anonymous guest id (written by auth.js). Read directly here
   // so the API layer never depends on auth.js's async load order.
@@ -103,10 +103,12 @@
   // was still working — e.g. a long LLM/rate-limit wait outliving the phone's
   // ~60s fetch limit. Surface something the user can act on instead.
   function netFail(e) {
-    if (e instanceof TypeError) {
+    const slow = !!e && e.name === "TimeoutError";
+    if (slow || e instanceof TypeError) {
       const offline = navigator.onLine === false;
       const err = new Error(offline
         ? "You appear to be offline. Check your connection and try again."
+        : slow ? "This is taking too long. Please try again."
         : "Connection dropped — the server is busy or slow. Wait a moment and try again."
       );
       err.status = 0;
@@ -115,6 +117,15 @@
       throw err;
     }
     throw e;
+  }
+
+  // No request may hang for ever (a hung GET would also block every later GET that shares it).
+  // Writes can wait for a model: the server gives up at 60 s, so the browser waits a little longer.
+  // File uploads have no limit here, a slow phone may need minutes.
+  const READ_LIMIT_MS = 30_000, WRITE_LIMIT_MS = 75_000;
+  function limit(ms, signal) {
+    if (!AbortSignal.timeout || (signal && !AbortSignal.any)) return signal;      // old browser: as before
+    return signal ? AbortSignal.any([signal, AbortSignal.timeout(ms)]) : AbortSignal.timeout(ms);
   }
 
   // ---- per-view lifetime: GETs issued by a view are dropped when the user navigates away ----
@@ -159,7 +170,7 @@
   function rawGet(p) {
     const key = identityTag() + " " + p;
     if (inflight.has(key)) return inflight.get(key);
-    const pr = authHeaders().then((h) => fetch(apiUrl(p), { headers: h }).catch(netFail)).then(handle);
+    const pr = authHeaders().then((h) => fetch(apiUrl(p), { headers: h, signal: limit(READ_LIMIT_MS) }).catch(netFail)).then(handle);
     inflight.set(key, pr);
     const done = () => { if (inflight.get(key) === pr) inflight.delete(key); };
     pr.then(done, done);
@@ -235,7 +246,7 @@
   window.api = {
     get,
     post: touches((p, body, opts) => authHeaders({ "Content-Type": "application/json" }).then((h) =>
-      fetch(apiUrl(p), { method: "POST", headers: h, body: JSON.stringify(body || {}), signal: opts && opts.signal }).catch(netFail)
+      fetch(apiUrl(p), { method: "POST", headers: h, body: JSON.stringify(body || {}), signal: limit(WRITE_LIMIT_MS, opts && opts.signal) }).catch(netFail)
     ).then(handle)),
     postForm: mutating((p, formData) => authHeaders().then((h) =>
       fetch(apiUrl(p), { method: "POST", headers: h, body: formData }).catch(netFail)
@@ -244,14 +255,13 @@
     putBlob: (p, blob, opts) => authHeaders({ "Content-Type": "application/octet-stream" }).then((h) =>
       fetch(apiUrl(p), { method: "PUT", headers: h, body: blob, signal: opts && opts.signal }).catch(netFail)
     ).then(handle),
-    del: mutating((p) => authHeaders().then((h) => fetch(apiUrl(p), { method: "DELETE", headers: h }).catch(netFail)).then(handle)),
+    del: mutating((p) => authHeaders().then((h) => fetch(apiUrl(p), { method: "DELETE", headers: h, signal: limit(WRITE_LIMIT_MS) }).catch(netFail)).then(handle)),
     patch: touches((p, body) => authHeaders({ "Content-Type": "application/json" }).then((h) =>
-      fetch(apiUrl(p), { method: "PATCH", headers: h, body: JSON.stringify(body || {}) }).catch(netFail)
+      fetch(apiUrl(p), { method: "PATCH", headers: h, body: JSON.stringify(body || {}), signal: limit(WRITE_LIMIT_MS) }).catch(netFail)
     ).then(handle)),
     invalidate,
     bootstrap,
     clearCache: () => { cache.clear(); clearBootSession(); },
-    assetUrl,
   };
 
   /* ---------------- ui helpers ---------------- */
@@ -344,15 +354,6 @@
     noteActiveModel(llm, text);
     return node;
   }
-  // Append (or replace) the label inside `container`. Safe to call with a missing llm.
-  function attachModelLabel(container, resp, opts) {
-    if (!container) return null;
-    container.querySelectorAll(":scope > .model-label").forEach((n) => n.remove());
-    const node = renderModelLabel(resp && resp.llm ? resp.llm : resp && resp.label ? resp : null, opts);
-    if (node) container.append(node);
-    return node;
-  }
-
   // ---- global "AI model" badge (header chip + footer line + chain popover) ------------------
   // Shows the model behind the MOST RECENT AI response of this session; before any answer it says
   // "Auto · best available model (5-key chain)". No network of its own: the chain order and which
@@ -525,10 +526,12 @@
     const css = document.createElement("link");
     css.rel = "stylesheet";
     css.href = "https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css";
+    css.integrity = "sha384-wH75j6z1lH97ZOpMOInqhgKzFkAInZPPSPlZpYKYTOqsaizPvhQZmAtLcPKXpLyH"; css.crossOrigin = "anonymous";
     document.head.appendChild(css);
     hljsP = new Promise((resolve, reject) => {
       const sc = document.createElement("script");
       sc.src = "https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js";
+      sc.integrity = "sha384-F/bZzf7p3Joyp5psL90p/p89AZJsndkSoGwRpXcZhleCWhd8SnRuoYo4d0yirjJp"; sc.crossOrigin = "anonymous";
       sc.async = true;
       sc.onload = () => resolve(window.hljs);
       sc.onerror = () => { hljsP = null; reject(new Error("hljs")); };
@@ -769,7 +772,7 @@
   // Reusable across every tool. Reads from /api/history/<kind> (scoped to the signed-in
   // user server-side). Returns a .panel element with a .refresh() method so a view can
   // refresh the list after generating a new item.
-  //   ui.historyPanel("quizzes", { title: "Saved quizzes", onOpen: (fullDoc) => {...} })
+  //   historyPanel("quizzes", { title: "Saved quizzes", onOpen: (fullDoc) => {...} })
   function historyPanel(kind, opts) {
     opts = opts || {};
     const heading = opts.title || "History";
@@ -1218,13 +1221,9 @@ ${contentHtml}
   window.ui = {
     icon, iconBtn, setIconBtn, iconHtml: (n) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-${n}"/></svg>`,
     el, clear, esc, spinner, empty, toast, md: renderMarkdown, copy: copyToClipboard,
-    modelSelect, selectedModel, historyPanel, openHistoryDrawer, printDoc,
+    modelSelect, selectedModel, openHistoryDrawer, printDoc,
     openArtifact, takeArtifact,
-    renderModelLabel, attachModelLabel, updateModelLabel, errorBlock, loadScript,
-    // AbortSignal tied to the current view (aborted on navigation) for views' own fetches.
-    viewSignal: () => viewCtl.signal,
-    // run `fn` on the next frame, coalescing repeated calls (streaming / resize work)
-    rafBatch: (fn) => { let id = 0, last; return (...a) => { last = a; if (!id) id = requestAnimationFrame(() => { id = 0; fn(...last); }); }; },
+    renderModelLabel, updateModelLabel, errorBlock, loadScript,
     debounce: (fn, ms = 250) => { let t; const d = (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; d.cancel = () => clearTimeout(t); return d; },
   };
 
@@ -1452,13 +1451,7 @@ ${contentHtml}
   // App-level requests (not tied to any view) use their own never-aborted signal.
   const appSignal = new AbortController().signal;
   // /config is already in flight (started in <head>); no extra /health round trip is needed.
-  // New backend: `chain` = {step: bool}; old backend: `groqKey` boolean. Only warn when the
-  // server positively says NO provider key is available.
-  function anyTrue(o) {
-    if (o === true) return true;
-    if (!o || typeof o !== "object") return false;
-    return Object.values(o).some((v) => v === true || (v && typeof v === "object" && (v.configured === true || v.available === true || v.enabled === true || anyTrue(v))));
-  }
+  // Only warn when the server positively says NO provider key is available (config.js decides).
   function showAiBanner(cfg) {
     const host = document.getElementById("keywarn");
     if (!host || host.querySelector(".ai-banner")) return;

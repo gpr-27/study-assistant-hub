@@ -12,9 +12,7 @@
      chain            object   — `llmChain` booleans {anthropic, groq1, groq2, gemini1, gemini2}; never keys
      modelPolicy      string   — e.g. "auto: best available via chain"
      aiAvailable      boolean  — true unless the server positively reports NO provider key
-     llmProvider / defaultModel — legacy; may be null (models are now "Auto")
      availableModels  [{id,label}] — optional override list; usually empty ("Auto")
-     groqKey          boolean  — legacy flag (old backend); NOT used to show key errors
      guestEnabled     boolean  — whether "Continue as guest" is offered (needs persistence)
      loaded           boolean  — true once /config has resolved
      ready            Promise<AppConfig> — resolves after /config loads
@@ -38,16 +36,12 @@
   const cfg = {
     apiBase: BOOTSTRAP_API_BASE,
     appEnv: null,
-    llmProvider: null,
-    defaultModel: null,
     availableModels: [],
     chain: null,
     chainOrder: [],
     aiAvailable: true,
     modelPolicy: null,
-    groqKey: false,
     clerkPublishableKey: null,
-    authEnabled: false,
     persistenceEnabled: false,
     guestEnabled: false,
     loaded: false,
@@ -63,15 +57,12 @@
     if (!d || typeof d !== "object") return;
     cfg.apiBase = (typeof d.apiBase === "string" && d.apiBase) || BOOTSTRAP_API_BASE;
     cfg.appEnv = d.appEnv || null;
-    cfg.llmProvider = d.llmProvider || null;
-    cfg.defaultModel = d.defaultModel || null;
     cfg.availableModels = Array.isArray(d.availableModels) ? d.availableModels : [];
     // New shape: chain status booleans. Accept a few spellings; never expect key material.
     const chain = d.llmChain || d.chain || d.chainStatus || d.llm_chain || d.providers || null;
     cfg.chain = chain && typeof chain === "object" ? chain : null;
     cfg.chainOrder = Array.isArray(d.llmChainOrder) ? d.llmChainOrder : [];
     cfg.premiumBudget = d.premiumBudget && typeof d.premiumBudget === "object" ? d.premiumBudget : null;   // booleans only
-    cfg.groqKey = !!d.groqKey;
     // Only report "unavailable" when the server positively says so: a known chain with no
     // true entry. Old servers (groqKey only) are never nagged about a "missing Groq key".
     // Backend contract: `llmAvailable` (bool) is authoritative; fall back to the chain flags.
@@ -79,7 +70,6 @@
       : cfg.chain ? anyTrue(cfg.chain) : (d.aiAvailable !== false);
     cfg.modelPolicy = d.modelPolicy || null;
     cfg.clerkPublishableKey = d.clerkPublishableKey || null;
-    cfg.authEnabled = !!d.authEnabled;
     cfg.persistenceEnabled = !!d.persistenceEnabled;
     cfg.guestEnabled = !!d.guestEnabled;
     cfg.loaded = true;

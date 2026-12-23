@@ -3,7 +3,7 @@
 Seed the configuration the app validates at startup BEFORE any backend module is
 imported, so the test suite is hermetic (it does not depend on a developer's local
 .env). ``setdefault`` is used so a real .env / real environment still wins, and
-``load_dotenv`` (called in backend.config) does not override already-set values.
+``load_dotenv`` (called in backend.core.config) does not override already-set values.
 This runs first because importing any ``tests.test_*`` module imports this package.
 """
 import os

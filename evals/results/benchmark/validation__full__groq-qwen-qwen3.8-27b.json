@@ -1,0 +1,1316 @@
+{
+ "date": "2026-12-23",
+ "config": "full",
+ "model": "groq:qwen/qwen3.8-27b",
+ "dataset_version": "1.0.0",
+ "temperature": 0.3,
+ "rows": [
+  {
+   "id": "math-single-3",
+   "category": "single",
+   "answer": "No, having the same dimensions (3 rows and 2 columns) is not enough to say two matrices are equal.\n\nAccording to your notes, two matrices are said to be equal only if two conditions are met:\n1.  They are of the **same order** (which they are, since both are 3 × 2).\n2.  **Each element** of the first matrix is equal to the **corresponding element** of the second matrix (i.e., $a_{ij} = b_{ij}$ for all $i$ and $j$).\n\nJust matching the size does not guarantee that the specific numbers inside the matrices are the same [1].",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-1.pdf",
+     1,
+     3
+    ],
+    [
+     "Lec-1.pdf",
+     20,
+     22
+    ],
+    [
+     "Lec-2.pdf",
+     28,
+     28
+    ]
+   ],
+   "cited": [
+    1
+   ],
+   "abstained": false,
+   "ttft_ms": 2614.4934159965487,
+   "total_ms": 2955.858207991696,
+   "hit8": true,
+   "recall8": 1.0,
+   "cite_total": 1,
+   "cite_valid": 1,
+   "confidence": 0.765,
+   "usage": {
+    "calls": 1,
+    "in": 4722,
+    "out": 183,
+    "models": [
+     "qwen/qwen3.8-27b"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer says same order is not enough and that each corresponding element must be equal, matching the reference.",
+    "model": "claude-haiku-5-5"
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "unsupported": [],
+    "n_claims": 5,
+    "relevance": 5,
+    "completeness": 5,
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-multi-3",
+   "category": "multi",
+   "answer": "Yes, flipping a coin three times is a **binomial distribution** because it satisfies all the conditions for **Bernoulli trials**, which define a binomial experiment.\n\nHere is the check against the conditions listed in your notes:\n\n1.  **Finite number of trials:** There are exactly 3 tosses, which is a finite number [2].\n2.  **Independent trials:** The outcome of one coin toss does not affect the others, satisfying the condition that trials are independent [2].\n3.  **Two outcomes:** Each toss has exactly two possible outcomes: success (e.g., heads) or failure (e.g., tails) [2].\n4.  **Constant probability:** For a fair coin, the probability of success (heads) remains the same for each trial [2].\n\nSince these conditions are met, the random variable $X$ (number of heads) follows a binomial distribution with parameters $n$ and $p$ [2].\n\nFor a **fair coin**:\n*   **$n$ (number of trials):** 3 (since the coin is flipped 3 times).\n*   **$p$ (probability of success):** 0.5 (since a fair coin has a 50% chance of landing on heads).",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-2.pdf",
+     13,
+     16
+    ],
+    [
+     "Lec-2.pdf",
+     3,
+     5
+    ],
+    [
+     "Lec-2.pdf",
+     18,
+     18
+    ],
+    [
+     "Lec-2.pdf",
+     21,
+     21
+    ],
+    [
+     "Lec-2.pdf",
+     10,
+     10
+    ]
+   ],
+   "cited": [
+    2
+   ],
+   "abstained": false,
+   "ttft_ms": 2343.00783299841,
+   "total_ms": 2993.3279999968363,
+   "hit8": true,
+   "recall8": 1.0,
+   "cite_total": 5,
+   "cite_valid": 5,
+   "confidence": 0.551,
+   "usage": {
+    "calls": 1,
+    "in": 5253,
+    "out": 306,
+    "models": [
+     "qwen/qwen3.8-27b"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer covers finite trials, independence, two outcomes with constant probability, and gives n = 3 and p = 0.5, matching the reference.",
+    "model": "claude-haiku-5-5"
+   },
+   "judge": {
+    "faithfulness": 0.7,
+    "unsupported": [
+     "The outcome of one coin toss does not affect the others, so the trials are independent.",
+     "p, the probability of success for a fair coin, is 0.5.",
+     "A fair coin has a 50% chance of landing on heads."
+    ],
+    "n_claims": 10,
+    "relevance": 5,
+    "completeness": 4,
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-compare-3",
+   "category": "compare",
+   "answer": "Based on your notes, only **square matrices** can be inverted. A rectangular matrix does not possess an inverse because, for the products $BA$ and $AB$ to be defined and equal to the identity matrix, matrices $A$ and $B$ must be square matrices of the same order [1].",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-1.pdf",
+     1,
+     4
+    ],
+    [
+     "Lec-1.pdf",
+     21,
+     22
+    ],
+    [
+     "Lec-1.pdf",
+     10,
+     10
+    ],
+    [
+     "Lec-2.pdf",
+     28,
+     28
+    ]
+   ],
+   "cited": [
+    1
+   ],
+   "abstained": false,
+   "ttft_ms": 2346.4537089894293,
+   "total_ms": 2559.646416993928,
+   "hit8": true,
+   "recall8": 1.0,
+   "cite_total": 1,
+   "cite_valid": 1,
+   "confidence": 0.579,
+   "usage": {
+    "calls": 1,
+    "in": 5225,
+    "out": 110,
+    "models": [
+     "qwen/qwen3.8-27b"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer states that rectangular matrices have no inverse and that an inverse requires square matrices of the same order with products equal to the identity, which matches both key points and does not conflict with the reference.",
+    "model": "claude-haiku-5-5"
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "unsupported": [],
+    "n_claims": 3,
+    "relevance": 5,
+    "completeness": 4,
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-followup-3",
+   "category": "followup",
+   "answer": "If the conditions for Bernoulli trials hold, the probability of getting exactly $r$ successes in $n$ trials is given by the **binomial distribution** formula:\n\n$$P(X = r) = \\binom{n}{r} p^r q^{n-r}$$\n\nwhere:\n*   $n$ is the total number of trials\n*   $r$ is the number of successes ($r = 0, 1, 2, ..., n$)\n*   $p$ is the probability of success in a single trial\n*   $q$ is the probability of failure, defined as $q = 1 - p$ [1].",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-2.pdf",
+     2,
+     6
+    ],
+    [
+     "Lec-2.pdf",
+     25,
+     27
+    ],
+    [
+     "Lec-2.pdf",
+     13,
+     14
+    ],
+    [
+     "Lec-2.pdf",
+     16,
+     16
+    ],
+    [
+     "Lec-2.pdf",
+     8,
+     8
+    ]
+   ],
+   "cited": [
+    1
+   ],
+   "abstained": false,
+   "ttft_ms": 1834.6957079920685,
+   "total_ms": 2192.4872499948833,
+   "hit8": true,
+   "recall8": 1.0,
+   "cite_total": 1,
+   "cite_valid": 1,
+   "confidence": 0.631,
+   "usage": {
+    "calls": 1,
+    "in": 6216,
+    "out": 179,
+    "models": [
+     "qwen/qwen3.8-27b"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer gives the binomial formula P(X = r) = C(n,r) p^r q^(n-r) and defines q = 1 - p, matching both key points with no conflicting claims.",
+    "model": "claude-haiku-5-5"
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "unsupported": [],
+    "n_claims": 5,
+    "relevance": 5,
+    "completeness": 4,
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-ambiguous-3",
+   "category": "ambiguous",
+   "answer": "I couldn't find this in your notes.\n\nFrom general knowledge (not from your notes): In mathematics, a small dash or prime symbol (′) placed after a matrix **A** (written as **A′** or **Aᵀ**) typically denotes the **transpose** of the matrix. This operation involves interchanging the rows and columns of the original matrix.",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-1.pdf",
+     1,
+     5
+    ],
+    [
+     "Lec-1.pdf",
+     10,
+     12
+    ],
+    [
+     "Lec-1.pdf",
+     7,
+     7
+    ],
+    [
+     "Lec-2.pdf",
+     3,
+     3
+    ],
+    [
+     "Lec-2.pdf",
+     21,
+     21
+    ]
+   ],
+   "cited": [],
+   "abstained": true,
+   "ttft_ms": 2543.064041004982,
+   "total_ms": 2755.773458004114,
+   "hit8": true,
+   "recall8": 0.5,
+   "cite_total": 0,
+   "cite_valid": 0,
+   "confidence": 0.365,
+   "usage": {
+    "calls": 1,
+    "in": 6317,
+    "out": 111,
+    "models": [
+     "qwen/qwen3.8-27b"
+    ]
+   },
+   "grade": {
+    "coverage": 0.5,
+    "contradiction": false,
+    "correct": false,
+    "why": "The answer gives the matrix transpose meaning but omits the event-complement meaning, and it doesn't assert anything that conflicts with the reference.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-numeric-3",
+   "category": "numeric",
+   "answer": "This problem is solved using **conditional probability**, specifically $P(B | A)$, where:\n*   **Event A**: At least one girl is chosen.\n*   **Event B**: Exactly two girls are chosen.\n\nThe formula used is:\n$$P(B | A) = \\frac{P(A \\cap B)}{P(A)}$$\n\n**Step 1: Calculate $P(A)$**\nIt is easier to calculate the complement, $P(A')$, which is the probability that **no girls** are chosen (i.e., all 4 are boys).\n*   Total ways to choose 4 students from 12 (8 boys + 4 girls): $\\binom{12}{4} = 495$\n*   Ways to choose 4 boys from 8: $\\binom{8}{4} = 70$\n*   $P(A') = \\frac{70}{495} = \\frac{14}{99}$\n*   Therefore, $P(A) = 1 - P(A') = 1 - \\frac{14}{99} = \\frac{85}{99}$ [1]\n\n**Step 2: Calculate $P(A \\cap B)$**\nSince \"exactly 2 girls\" implies \"at least 1 girl,\" the event $A \\cap B$ is simply the event of choosing exactly 2 girls and 2 boys.\n*   Ways to choose 2 girls from 4: $\\binom{4}{2} = 6$\n*   Ways to choose 2 boys from 8: $\\binom{8}{2} = 28$\n*   Total favorable outcomes: $6 \\times 28 = 168$\n*   $P(A \\cap B) = \\frac{168}{495}$. Simplifying this fraction (dividing by 3) gives $\\frac{56}{165}$ [1]\n\n**Step 3: Calculate Final Probability**\n$$P(B | A) = \\frac{56/165}{85/99} = \\frac{56}{165} \\times \\frac{99}{85}$$\n\nSimplifying the fractions:\n*   $\\frac{99}{165} = \\frac{3}{5}$\n*   So, $\\frac{56}{5} \\times \\frac{3}{85} = \\frac{168}{425}$\n\nThe probability that there are exactly 2 girls on the committee, given that there is at least one girl, is **168/425** [1].",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-2.pdf",
+     5,
+     8
+    ],
+    [
+     "Lec-2.pdf",
+     24,
+     26
+    ],
+    [
+     "Lec-2.pdf",
+     14,
+     14
+    ],
+    [
+     "Lec-2.pdf",
+     28,
+     28
+    ],
+    [
+     "Lec-2.pdf",
+     18,
+     18
+    ]
+   ],
+   "cited": [
+    1
+   ],
+   "abstained": false,
+   "ttft_ms": 1836.3539589918219,
+   "total_ms": 3118.9588339912007,
+   "hit8": true,
+   "recall8": 1.0,
+   "cite_total": 3,
+   "cite_valid": 3,
+   "confidence": 0.886,
+   "usage": {
+    "calls": 1,
+    "in": 4919,
+    "out": 633,
+    "models": [
+     "qwen/qwen3.8-27b"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer states P(at least one girl) = 85/99, P(2 girls and 2 boys) = 56/165, and the final result 168/425, matching the reference with no conflicting claims.",
+    "model": "claude-haiku-5-5"
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "unsupported": [],
+    "n_claims": 15,
+    "relevance": 5,
+    "completeness": 5,
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-out-of-scope-3",
+   "category": "out_of_scope",
+   "answer": "I couldn't find this in your notes.\n\nFrom general knowledge (not from your notes): Tides are primarily caused by the **gravitational pull** of the **Moon** (and to a lesser extent, the Sun) on Earth's oceans. The moon's gravity pulls the water on the side of Earth facing the moon, creating a high tide. On the opposite side, the centrifugal force from Earth's rotation around the Earth-Moon barycenter causes another high tide. The areas in between experience low tides.",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-1.pdf",
+     1,
+     2
+    ],
+    [
+     "Lec-2.pdf",
+     1,
+     3
+    ],
+    [
+     "Lec-2.pdf",
+     19,
+     19
+    ],
+    [
+     "Lec-2.pdf",
+     14,
+     14
+    ],
+    [
+     "Lec-2.pdf",
+     12,
+     12
+    ],
+    [
+     "Lec-2.pdf",
+     7,
+     7
+    ],
+    [
+     "Lec-2.pdf",
+     18,
+     18
+    ]
+   ],
+   "cited": [],
+   "abstained": true,
+   "ttft_ms": 2326.684125000611,
+   "total_ms": 2615.104082986363,
+   "hit8": null,
+   "recall8": null,
+   "cite_total": 0,
+   "cite_valid": 0,
+   "confidence": 0.083,
+   "usage": {
+    "calls": 2,
+    "in": 4097,
+    "out": 244,
+    "models": [
+     "qwen/qwen3.8-27b"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer says it couldn't find the topic in the notes and explicitly labels its tide explanation as general knowledge, so it neither contradicts the reference nor attributes the content to the notes.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-near-miss-3",
+   "category": "near_miss",
+   "answer": "",
+   "error": "The AI service is temporarily unavailable — every model provider failed. Please try again in a moment.",
+   "blocks": [
+    [
+     "Lec-1.pdf",
+     12,
+     15
+    ],
+    [
+     "Lec-1.pdf",
+     4,
+     5
+    ],
+    [
+     "Lec-1.pdf",
+     7,
+     7
+    ],
+    [
+     "Lec-1.pdf",
+     20,
+     21
+    ],
+    [
+     "Lec-2.pdf",
+     7,
+     7
+    ]
+   ],
+   "cited": [],
+   "abstained": false,
+   "ttft_ms": null,
+   "total_ms": 1634.4771670119371,
+   "hit8": null,
+   "recall8": null,
+   "cite_total": 0,
+   "cite_valid": 0,
+   "confidence": 0.356,
+   "usage": {
+    "calls": 0,
+    "in": 0,
+    "out": 0,
+    "models": []
+   }
+  },
+  {
+   "id": "math-false-premise-3",
+   "category": "false_premise",
+   "answer": "I couldn't find this in your notes.\n\nFrom general knowledge (not from your notes):\n1.  **Correction:** Not every square matrix has an inverse. A square matrix is invertible (non-singular) only if its determinant is non-zero. If the determinant is zero, the matrix is singular and has no inverse.\n2.  **Fastest Method:** There is no single \"fastest\" method for all cases, but common methods include:\n    *   **Gaussian Elimination (Row Reduction):** Often used for small to medium-sized matrices. It involves transforming the matrix into reduced row echelon form.\n    *   **Adjugate Method:** Involves calculating the determinant and the matrix of cofactors. This is generally slower for larger matrices because calculating the determinant and cofactors is computationally expensive.\n    *   **LU Decomposition:** Efficient for solving multiple systems with the same coefficient matrix.\n\nYour notes mention finding the inverse using **elementary row or column operations** [1]. Specifically, you write $A = IA$ and apply row operations until you get $I = BA$, where $B$ is the inverse $A^{-1}$ [1]. The notes also state that if you obtain all zeros in one or more rows during this process, the inverse does not exist [1].",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-1.pdf",
+     3,
+     6
+    ],
+    [
+     "Lec-1.pdf",
+     16,
+     19
+    ],
+    [
+     "Lec-1.pdf",
+     21,
+     22
+    ]
+   ],
+   "cited": [
+    1
+   ],
+   "abstained": true,
+   "ttft_ms": 2055.1698749914067,
+   "total_ms": 2700.7450410019374,
+   "hit8": true,
+   "recall8": 1.0,
+   "cite_total": 3,
+   "cite_valid": 3,
+   "confidence": 0.644,
+   "usage": {
+    "calls": 1,
+    "in": 6088,
+    "out": 317,
+    "models": [
+     "qwen/qwen3.8-27b"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer explicitly corrects the premise that every square matrix is invertible and states that singular matrices (zero determinant) have no inverse, covering both key points.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-multilingual-3",
+   "category": "multilingual",
+   "answer": "Nahi, agar $AB = AC$ ho, toh hamesha $B = C$ nahi hota.\n\nAapke notes mein clearly likha hai ki agar $A$, $B$, aur $C$ same order ke square matrices hain, toh $AB = AC$ se hamesha $B = C$ nahi follow hota [1]. Iska matlab hai ki matrix multiplication mein \"cancellation law\" (jaise numbers mein hota hai) apply nahi hota.\n\nIska ek example bhi aapke notes mein diya gaya hai:\n- Statement 97 kehta hai ki \"If A, B and C are square matrices of same order, then AB = AC always implies that B = C.\" Yeh statement **False** hai [1].\n- Example 19 mein bhi confirm kiya gaya hai ki $AB = AC \\Rightarrow B = C$ kisi bhi teeno matrices ke liye **False** hai [3].\n- Exercise 21 mein aapko specifically yeh prove karne ko kaha gaya hai ki aise matrices $A, B, C$ exist karte hain jahan $A$ non-zero hai, $AB = AC$ hai, lekin $B \\neq C$ [4].",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-1.pdf",
+     22,
+     22
+    ],
+    [
+     "Lec-1.pdf",
+     2,
+     3
+    ],
+    [
+     "Lec-1.pdf",
+     10,
+     12
+    ],
+    [
+     "Lec-1.pdf",
+     14,
+     14
+    ],
+    [
+     "Lec-1.pdf",
+     16,
+     16
+    ],
+    [
+     "Lec-1.pdf",
+     4,
+     4
+    ]
+   ],
+   "cited": [
+    1,
+    3,
+    4
+   ],
+   "abstained": false,
+   "ttft_ms": 2061.0102089995053,
+   "total_ms": 2731.3332089979667,
+   "hit8": true,
+   "recall8": 1.0,
+   "cite_total": 4,
+   "cite_valid": 4,
+   "confidence": 0.498,
+   "usage": {
+    "calls": 1,
+    "in": 5096,
+    "out": 319,
+    "models": [
+     "qwen/qwen3.8-27b"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer states clearly that AB = AC does not always imply B = C, which matches the reference and key point 1.",
+    "model": "claude-haiku-5-5"
+   },
+   "judge": {
+    "faithfulness": 0.8333333333333334,
+    "unsupported": [
+     "Matrix multiplication mein cancellation law apply nahi hota."
+    ],
+    "n_claims": 6,
+    "relevance": 5,
+    "completeness": 4,
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-single-3",
+   "category": "single",
+   "answer": "It is called **privilege escalation**. This mechanism allows a user to change to an effective ID that has more rights. [1]",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-1.pdf",
+     43,
+     45
+    ],
+    [
+     "Lec-1.pdf",
+     67,
+     68
+    ],
+    [
+     "Lec-2.pdf",
+     23,
+     27
+    ],
+    [
+     "Lec-1.pdf",
+     29,
+     31
+    ],
+    [
+     "Lec-2.pdf",
+     43,
+     43
+    ],
+    [
+     "Lec-2.pdf",
+     11,
+     11
+    ]
+   ],
+   "cited": [
+    1
+   ],
+   "abstained": false,
+   "ttft_ms": 2346.3791249960195,
+   "total_ms": 2461.514958005864,
+   "hit8": true,
+   "recall8": 1.0,
+   "cite_total": 1,
+   "cite_valid": 1,
+   "confidence": 0.638,
+   "usage": {
+    "calls": 1,
+    "in": 2301,
+    "out": 68,
+    "models": [
+     "qwen/qwen3.8-27b"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer names 'privilege escalation' as the term and describes switching to an effective ID with more rights, matching the reference with no conflicting statements.",
+    "model": "claude-haiku-5-5"
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "unsupported": [],
+    "n_claims": 2,
+    "relevance": 5,
+    "completeness": 4,
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-multi-3",
+   "category": "multi",
+   "answer": "Based on your notes, modern operating systems are **hybrid systems** that combine multiple approaches to balance performance, security, and usability [1].\n\n**Windows**\n*   It is mostly **monolithic**.\n*   It adds a **microkernel** component specifically to handle different subsystem personalities [1].\n\n**macOS (Apple Mac OS X)**\n*   It is a **hybrid** and **layered** system.\n*   The user interface consists of **Aqua UI** and the **Cocoa** programming environment [1].\n*   The kernel itself is a mix of:\n    *   **Mach microkernel**\n    *   **BSD Unix** parts\n    *   **I/O kit**\n    *   Dynamically loadable modules (known as **kernel extensions**) [1].\n\n**Role of Mach**\n*   **Mach** is cited as a prime example of a **microkernel** design [1].\n*   In the context of macOS, the Mach microkernel forms part of the underlying kernel structure alongside BSD Unix components [1].\n*   Generally, microkernels (like Mach) move code from the kernel into user space, using **message passing** for communication, which improves reliability and security but adds performance overhead [1].",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-2.pdf",
+     37,
+     44
+    ],
+    [
+     "Lec-1.pdf",
+     29,
+     29
+    ],
+    [
+     "Lec-1.pdf",
+     68,
+     68
+    ],
+    [
+     "Lec-1.pdf",
+     7,
+     7
+    ],
+    [
+     "Lec-1.pdf",
+     51,
+     51
+    ]
+   ],
+   "cited": [
+    1
+   ],
+   "abstained": false,
+   "ttft_ms": 1909.626874999958,
+   "total_ms": 2517.485165997641,
+   "hit8": true,
+   "recall8": 1.0,
+   "cite_total": 7,
+   "cite_valid": 7,
+   "confidence": 0.621,
+   "usage": {
+    "calls": 1,
+    "in": 2010,
+    "out": 310,
+    "models": [
+     "qwen/qwen3.8-27b"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer covers Windows as monolithic plus a microkernel for subsystem personalities, macOS's Mach, BSD, I/O kit and kernel extensions, and Mach as a microkernel example, with nothing contradicting the reference.",
+    "model": "claude-haiku-5-5"
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "unsupported": [],
+    "n_claims": 14,
+    "relevance": 5,
+    "completeness": 4,
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-compare-3",
+   "category": "compare",
+   "answer": "The primary difference lies in **hardware compatibility** and **performance**:\n\n*   **Emulation** is used when the source CPU type is different from the target type (for example, running PowerPC code on Intel x86) [1]. It is generally the **slowest method** because it often involves interpretation when the computer language is not compiled to native code [1].\n*   **Virtualization** allows an operating system to run applications within other OSes where the OS is **natively compiled for the CPU** [1]. In this model, both the host and guest operating systems run natively, which is faster than emulation [1].\n\nIn short, emulation bridges different hardware architectures (often via interpretation), while virtualization runs native code on compatible hardware using a Virtual Machine Manager (VMM) [1].",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-1.pdf",
+     44,
+     47
+    ],
+    [
+     "Lec-1.pdf",
+     67,
+     68
+    ],
+    [
+     "Lec-2.pdf",
+     37,
+     37
+    ],
+    [
+     "Lec-1.pdf",
+     63,
+     63
+    ],
+    [
+     "Lec-1.pdf",
+     9,
+     9
+    ]
+   ],
+   "cited": [
+    1
+   ],
+   "abstained": false,
+   "ttft_ms": 1380.7840420049615,
+   "total_ms": 1832.6411669986555,
+   "hit8": true,
+   "recall8": 1.0,
+   "cite_total": 5,
+   "cite_valid": 5,
+   "confidence": 0.739,
+   "usage": {
+    "calls": 1,
+    "in": 2119,
+    "out": 205,
+    "models": [
+     "qwen/qwen3.8-27b"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer states that emulation bridges differing CPU types and is slowest, and that virtualization runs natively compiled host and guest OSes, with nothing conflicting the reference.",
+    "model": "claude-haiku-5-5"
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "unsupported": [],
+    "n_claims": 8,
+    "relevance": 5,
+    "completeness": 4,
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-followup-3",
+   "category": "followup",
+   "answer": "I couldn't find this in your notes.\n\nFrom general knowledge (not from your notes): In peer-to-peer systems, nodes typically discover services and peers through mechanisms like **service discovery protocols** (e.g., mDNS, SSDP), **distributed hash tables (DHTs)**, or **centralized directory servers** (though the latter leans toward client-server). The specific method depends on the P2P application's architecture.",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-1.pdf",
+     67,
+     69
+    ],
+    [
+     "Lec-1.pdf",
+     3,
+     4
+    ],
+    [
+     "Lec-1.pdf",
+     60,
+     60
+    ],
+    [
+     "Lec-1.pdf",
+     45,
+     45
+    ],
+    [
+     "Lec-1.pdf",
+     29,
+     29
+    ],
+    [
+     "Lec-1.pdf",
+     51,
+     51
+    ],
+    [
+     "Lec-2.pdf",
+     43,
+     43
+    ]
+   ],
+   "cited": [],
+   "abstained": true,
+   "ttft_ms": 1195.555999991484,
+   "total_ms": 1450.5436250037747,
+   "hit8": false,
+   "recall8": 0.0,
+   "cite_total": 0,
+   "cite_valid": 0,
+   "confidence": 0.523,
+   "usage": {
+    "calls": 1,
+    "in": 2275,
+    "out": 118,
+    "models": [
+     "qwen/qwen3.8-27b"
+    ]
+   },
+   "grade": {
+    "coverage": 0.0,
+    "contradiction": false,
+    "correct": false,
+    "why": "The answer says it couldn't find this in the notes and mentions DHTs, directory servers, and discovery protocols generally, but it never states that a node registers with a central lookup service or broadcasts requests via a discovery protocol as the reference does, so neither key point is clearly c",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-ambiguous-3",
+   "category": "ambiguous",
+   "answer": "Based on your notes, the term **VM** (Virtual Machine) appears in two distinct contexts:\n\n1.  **Dalvik Virtual Machine (Android):**\n    *   It is part of the Android runtime environment, which also includes core libraries.\n    *   Java class files are compiled to bytecode and then translated to executable code that runs in the **Dalvik VM**.\n    *   This allows apps developed in Java to run on the Android system. [1]\n\n2.  **Virtual Machine Manager (VMM) / Guest OS Context:**\n    *   **Virtualization** allows operating systems to run applications within other OSes.\n    *   A **VMM** (Virtual Machine Manager) provides the virtualization services.\n    *   In this context, a \"VM\" refers to a **guest OS** running on a host OS (e.g., Windows running as a guest on a Mac OS X host). [3]\n    *   The VMM can run natively, acting as the host itself (e.g., VMware ESX, Citrix XenServer). [3]\n    *   Tools like VirtualBox provide a free, open-source VMM, allowing users to try out different operating systems without dedicated hardware. [5]",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-2.pdf",
+     47,
+     47
+    ],
+    [
+     "Lec-2.pdf",
+     32,
+     33
+    ],
+    [
+     "Lec-1.pdf",
+     44,
+     46
+    ],
+    [
+     "Lec-1.pdf",
+     9,
+     9
+    ],
+    [
+     "Lec-1.pdf",
+     68,
+     68
+    ],
+    [
+     "Lec-1.pdf",
+     23,
+     23
+    ],
+    [
+     "Lec-1.pdf",
+     4,
+     4
+    ]
+   ],
+   "cited": [
+    1,
+    3,
+    5
+   ],
+   "abstained": false,
+   "ttft_ms": 1477.6768750016345,
+   "total_ms": 2462.562082990189,
+   "hit8": true,
+   "recall8": 0.5,
+   "cite_total": 4,
+   "cite_valid": 4,
+   "confidence": 0.838,
+   "usage": {
+    "calls": 1,
+    "in": 2208,
+    "out": 310,
+    "models": [
+     "qwen/qwen3.8-27b"
+    ]
+   },
+   "grade": {
+    "coverage": 0.3333333333333333,
+    "contradiction": false,
+    "correct": false,
+    "why": "The answer covers virtual machines (Dalvik VM, VMM, guest OS) but never mentions virtual memory or that the term could mean either, which is an omission rather than a contradiction.",
+    "model": "claude-haiku-5-5"
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "unsupported": [],
+    "n_claims": 8,
+    "relevance": 5,
+    "completeness": 4,
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-numeric-3",
+   "category": "numeric",
+   "answer": "In a timesharing (multitasking) system, the **response time should be less than 1 second** [1].",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-1.pdf",
+     29,
+     29
+    ],
+    [
+     "Lec-2.pdf",
+     5,
+     7
+    ],
+    [
+     "Lec-1.pdf",
+     39,
+     41
+    ],
+    [
+     "Lec-1.pdf",
+     65,
+     65
+    ],
+    [
+     "Lec-1.pdf",
+     33,
+     33
+    ],
+    [
+     "Lec-1.pdf",
+     68,
+     68
+    ],
+    [
+     "Lec-1.pdf",
+     60,
+     60
+    ],
+    [
+     "Lec-1.pdf",
+     7,
+     7
+    ]
+   ],
+   "cited": [
+    1
+   ],
+   "abstained": false,
+   "ttft_ms": 1707.2847910021665,
+   "total_ms": 1871.7991250014165,
+   "hit8": true,
+   "recall8": 1.0,
+   "cite_total": 1,
+   "cite_valid": 1,
+   "confidence": 0.566,
+   "usage": {
+    "calls": 1,
+    "in": 2363,
+    "out": 73,
+    "models": [
+     "qwen/qwen3.8-27b"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer states response time should be less than 1 second, matching key point 1 with no conflicting claims.",
+    "model": "claude-haiku-5-5"
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "unsupported": [],
+    "n_claims": 1,
+    "relevance": 5,
+    "completeness": 3,
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-out-of-scope-3",
+   "category": "out_of_scope",
+   "answer": "I couldn't find this in your notes.\n\nFrom general knowledge (not from your notes): The boiling point of ethanol is approximately 78.37°C (173.07°F) at standard atmospheric pressure.",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-1.pdf",
+     6,
+     7
+    ],
+    [
+     "Lec-1.pdf",
+     67,
+     68
+    ],
+    [
+     "Lec-1.pdf",
+     23,
+     27
+    ],
+    [
+     "Lec-2.pdf",
+     52,
+     53
+    ],
+    [
+     "Lec-1.pdf",
+     73,
+     73
+    ]
+   ],
+   "cited": [],
+   "abstained": true,
+   "ttft_ms": 1405.0140000035753,
+   "total_ms": 1542.240667011356,
+   "hit8": null,
+   "recall8": null,
+   "cite_total": 0,
+   "cite_valid": 0,
+   "confidence": 0.279,
+   "usage": {
+    "calls": 1,
+    "in": 2375,
+    "out": 78,
+    "models": [
+     "qwen/qwen3.8-27b"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer says it couldn't find the ethanol boiling point in the notes and labels its figure as general knowledge, which matches the reference's point that the notes don't cover this topic.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-near-miss-3",
+   "category": "near_miss",
+   "answer": "I couldn't find this in your notes. The provided passages cover topics such as the definition of an operating system, computer system structure, caching, DMA, OS operations, design principles (policy vs. mechanism), debugging, and process management, but they do not mention the dining philosophers problem or its solution [1][2][3][4][6][7].\n\nFrom general knowledge (not from your notes): The dining philosophers problem is a classic concurrency problem used to illustrate issues with resource allocation and deadlock. It is typically solved using strategies such as:\n1.  **Resource Hierarchy:** Assigning a global ordering to the chopsticks and requiring philosophers to pick them up in that order (e.g., always left then right, or lowest index first).\n2.  **Semaphores/Mutexes:** Using a semaphore to limit the number of philosophers who can sit down and try to eat at any given time (e.g., allowing only 4 out of 5 to sit).\n3.  **Asymmetric Rules:** Requiring one philosopher to pick up the left chopstick first and the others to pick up the right chopstick first.",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-1.pdf",
+     3,
+     7
+    ],
+    [
+     "Lec-2.pdf",
+     35,
+     37
+    ],
+    [
+     "Lec-1.pdf",
+     40,
+     40
+    ],
+    [
+     "Lec-1.pdf",
+     27,
+     27
+    ],
+    [
+     "Lec-1.pdf",
+     73,
+     73
+    ],
+    [
+     "Lec-2.pdf",
+     54,
+     54
+    ],
+    [
+     "Lec-1.pdf",
+     35,
+     35
+    ]
+   ],
+   "cited": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    7
+   ],
+   "abstained": true,
+   "ttft_ms": 1176.9831659912597,
+   "total_ms": 1737.339790997794,
+   "hit8": null,
+   "recall8": null,
+   "cite_total": 6,
+   "cite_valid": 6,
+   "confidence": 0.414,
+   "usage": {
+    "calls": 1,
+    "in": 2001,
+    "out": 277,
+    "models": [
+     "qwen/qwen3.8-27b"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer states the notes don't cover the dining philosophers problem and explicitly labels its general-knowledge solution as not from the notes, so it neither contradicts the reference nor presents the solution as note-sourced.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-false-premise-3",
+   "category": "false_premise",
+   "answer": "I couldn't find this in your notes. In fact, your notes state the opposite: a **public cloud** is \"available via Internet to anyone willing to pay,\" whereas a **private cloud** is the one \"run by a company for the company’s own use\" [1].\n\nFrom general knowledge (not from your notes): A public cloud is designed for multi-tenancy, meaning it is shared among many different customers, not just the owner company.",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-1.pdf",
+     62,
+     68
+    ],
+    [
+     "Lec-2.pdf",
+     5,
+     7
+    ],
+    [
+     "Lec-1.pdf",
+     55,
+     55
+    ],
+    [
+     "Lec-1.pdf",
+     31,
+     31
+    ]
+   ],
+   "cited": [
+    1
+   ],
+   "abstained": true,
+   "ttft_ms": 2801.774916006252,
+   "total_ms": 3078.9227500063134,
+   "hit8": true,
+   "recall8": 1.0,
+   "cite_total": 1,
+   "cite_valid": 1,
+   "confidence": 0.475,
+   "usage": {
+    "calls": 1,
+    "in": 2256,
+    "out": 134,
+    "models": [
+     "qwen/qwen3.8-27b"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer rejects the premise, states that public cloud is available to anyone willing to pay, and states that private cloud is for the company's own use, with nothing contradicting the reference.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-multilingual-3",
+   "category": "multilingual",
+   "answer": "Android apps are developed in **Java** using the Android API [1].\n\nThe execution process on the phone works as follows:\n1.  Java class files are compiled into **Java bytecode** [1].\n2.  This bytecode is then translated into an executable format that runs in the **Dalvik virtual machine** [1].\n3.  The Dalvik VM is part of the runtime environment, which also includes core libraries [1].",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-2.pdf",
+     47,
+     50
+    ],
+    [
+     "Lec-1.pdf",
+     60,
+     60
+    ],
+    [
+     "Lec-2.pdf",
+     37,
+     37
+    ],
+    [
+     "Lec-2.pdf",
+     31,
+     33
+    ],
+    [
+     "Lec-1.pdf",
+     45,
+     45
+    ]
+   ],
+   "cited": [
+    1
+   ],
+   "abstained": false,
+   "ttft_ms": 1641.4755830046488,
+   "total_ms": 1908.803625003202,
+   "hit8": true,
+   "recall8": 1.0,
+   "cite_total": 4,
+   "cite_valid": 4,
+   "confidence": 0.518,
+   "usage": {
+    "calls": 1,
+    "in": 1646,
+    "out": 135,
+    "models": [
+     "qwen/qwen3.8-27b"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer states Java with the Android API, compilation to bytecode followed by translation, and execution in the Dalvik VM, with no conflicting claims.",
+    "model": "claude-haiku-5-5"
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "unsupported": [],
+    "n_claims": 4,
+    "relevance": 5,
+    "completeness": 4,
+    "model": "claude-haiku-5-5"
+   }
+  }
+ ]
+}

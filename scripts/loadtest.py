@@ -23,7 +23,7 @@ Usage:
   python scripts/loadtest.py --scenarios a,b --users 200 --json out.json
   python scripts/loadtest.py --cleanup-only
 
-Only needs httpx (+ pymongo via backend.db for the guest provisioning/cleanup). Never prints env values.
+Only needs httpx (+ pymongo via backend.storage.db for the guest provisioning/cleanup). Never prints env values.
 """
 from __future__ import annotations
 
@@ -34,7 +34,6 @@ import os
 import random
 import re
 import signal
-import statistics
 import subprocess
 import sys
 import time
@@ -310,7 +309,7 @@ class Sampler:
 # Mongo: guests and cleanup (ONLY documents whose owner / guestId starts with the loadtest prefix)
 # ------------------------------------------------------------------------------------------------
 def _mongo():
-    from backend import db
+    from backend.storage import db
 
     d = db.get_db()
     if d is None:
@@ -351,7 +350,7 @@ def cleanup() -> dict:
             d[bucket + ".files"].delete_many({"_id": {"$in": ids}})
             removed[bucket] = len(ids)
     # local on-disk copies of uploaded subjects (documents/user__<owner>__<subject>)
-    from backend.config import DOCUMENTS_DIR
+    from backend.core.config import DOCUMENTS_DIR
 
     n_dirs = 0
     for p in DOCUMENTS_DIR.glob(f"user__{PREFIX}*"):
@@ -361,7 +360,7 @@ def cleanup() -> dict:
         removed["local_dirs"] = n_dirs
     # on-disk retrieval-index cache (vector_store._cache_root): a stale copy here is REUSED by the next
     # upload with the same chunk text, so it must go too (otherwise uploads skip embedding entirely)
-    from backend import vector_store
+    from backend.rag import vector_store
 
     n_idx = 0
     for p in vector_store._cache_root().glob(f"user__{PREFIX}*"):
@@ -555,7 +554,7 @@ async def scenario_f(base: str, guests: list[str], users: int, rounds: int, inte
         async def one(i: int):
             await asyncio.sleep(ramp * i / max(1, users))
             H = {"X-Guest-Id": guests[i]}
-            for r in range(rounds):
+            for _ in range(rounds):
                 await timed(c, m, "GET /api/progress/summary", "GET", "/api/progress/summary", headers=H)
                 await timed(c, m, "GET /api/history/chats", "GET", "/api/history/chats", headers=H)
                 await timed(c, m, "GET /api/history/quizzes", "GET", "/api/history/quizzes", headers=H)
@@ -696,9 +695,8 @@ async def scenario_g(base: str, guests: list[str], n: int, recover_s: float = 0.
 
 
 async def main_async(a) -> int:
-    import tempfile
-
     import socket
+    import tempfile
 
     for port in (API_PORT, FAKE_PORT):              # never measure someone else's server on our ports
         with socket.socket() as sk:

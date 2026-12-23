@@ -1,6 +1,6 @@
 """Scan Handwritten Notes service — vision OCR through the provider chain.
 
-Each photo is sent (as image input) to ``backend.llm_chain.achat`` and transcribed faithfully into
+Each photo is sent (as image input) to ``backend.llm.llm_chain.achat`` and transcribed faithfully into
 clean Markdown. Only vision-capable models can serve this (Claude, ``qwen/qwen3.8-27b`` on Groq and
 the Gemini models); the chain is responsible for restricting the candidate list when ``images`` is
 given. Pages are transcribed with bounded concurrency so a 6-photo scan costs ~2 calls of latency,
@@ -16,8 +16,9 @@ import inspect
 import logging
 from dataclasses import dataclass, field
 
-from backend import config, deadline, llm_chain
-from backend.llm_chain import LLMChainError
+from backend.core import config, deadline
+from backend.llm import llm_chain
+from backend.llm.llm_chain import LLMChainError
 
 log = logging.getLogger("backend.services.scannotes")
 
@@ -45,9 +46,6 @@ class ScanUnavailableError(ScanNotesError):
     """No vision-capable provider is configured / image input isn't enabled (→ 503)."""
 
 
-MissingGeminiKeyError = ScanUnavailableError      # back-compat name
-
-
 def supports_images() -> bool:
     try:
         return "images" in inspect.signature(llm_chain.achat).parameters
@@ -62,10 +60,6 @@ def require_vision() -> None:
             "No AI provider key is configured. Set at least one of the provider API keys to scan notes.")
     if not supports_images():
         raise ScanUnavailableError("Image input is not enabled in the model chain yet; scanning is unavailable.")
-
-
-# Back-compat alias used by the router/tests.
-require_gemini_key = require_vision
 
 
 async def transcribe_image(image_bytes: bytes, mime_type: str) -> tuple[str, dict | None]:
@@ -149,13 +143,3 @@ async def transcribe_pages(images: list[tuple[bytes, str]]) -> ScanOutcome:
             llm = llm or page_llm
             sections.append(f"## Page {n}\n\n{text}")
     return ScanOutcome(markdown="\n\n".join(sections), llm=llm, pages=len(images), failed_pages=failed)
-
-
-async def transcribe_images(images: list[tuple[bytes, str]]) -> tuple[str, dict | None]:
-    """Transcribe every (bytes, mime_type) photo; join with "## Page N" headers in the caller's order.
-
-    Returns ``(markdown, llm_public)`` where ``llm_public`` is the model of the first page that
-    succeeded. Partial failures are marked in the text (see :func:`transcribe_pages`).
-    """
-    out = await transcribe_pages(images)
-    return out.markdown, out.llm

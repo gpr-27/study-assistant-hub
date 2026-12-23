@@ -17,7 +17,7 @@ from fastapi import APIRouter, Depends, HTTPException, Path, Query, Response
 from pydantic import BaseModel, Field
 from starlette.concurrency import run_in_threadpool
 
-from backend.auth import current_owner
+from backend.core.auth import current_owner
 from backend.services import library as library_service
 
 router = APIRouter(prefix="/api/library", tags=["library"])

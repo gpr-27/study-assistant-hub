@@ -11,9 +11,9 @@ persistence is disabled (no MONGODB_URI) the list is simply empty.
 """
 from fastapi import APIRouter, Depends, HTTPException, Path, Query
 
-from backend import db
-from backend.auth import current_owner
-from backend.schemas import RenameRequest
+from backend.core.auth import current_owner
+from backend.core.schemas import RenameRequest
+from backend.storage import db
 
 router = APIRouter(prefix="/api/history", tags=["history"])
 

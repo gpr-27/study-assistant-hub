@@ -9,7 +9,31 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: read
+
 jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Lint
+        run: uvx ruff@0.17.8 check .
+      - name: Known vulnerabilities in the pinned dependencies
+        run: uvx pip-audit -r requirements.txt --no-deps --disable-pip
+
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the image and check that it answers
+        run: |
+          docker build -t app .
+          docker run -d --name app -e GEMINI_API_KEY=placeholder -p 8000:8000 app   # it will not start without a key
+          for i in $(seq 20); do curl -fs localhost:8000/api/health && exit 0; sleep 1; done
+          docker logs app; exit 1
+
   test:
     runs-on: ubuntu-latest
     steps:
@@ -36,3 +60,8 @@ jobs:
         # The suite is hermetic — env is seeded in tests/__init__.py (no secrets,
         # no network, no real model, the LLM is mocked).
         run: python -m pytest -q
+
+      - name: Evaluation gate (offline)
+        # Retrieval quality, tool-gate recall and fallback grading against evals/thresholds.json.
+        # No secrets, no network; the live suites (LLM judge) are run by hand, see docs/EVALUATION.md.
+        run: python -m evals.run --check

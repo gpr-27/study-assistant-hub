@@ -52,7 +52,7 @@ def _dump() -> None:
     path = os.environ.get("LT_OPCOUNT_FILE")
     if path:
         with _lock:
-            from backend import llm_chain
+            from backend.llm import llm_chain
 
             Path(path).write_text(json.dumps({
                 "total": sum(_counts.values()), "by_command": dict(_counts),
@@ -117,7 +117,7 @@ def _start_sampler(path: str, hz: float = 100.0) -> None:
     atexit.register(dump)
     globals()["_sampler_dump"] = dump
 
-from backend import db  # noqa: E402
+from backend.storage import db  # noqa: E402
 
 if os.environ.get("LT_SAMPLE_FILE"):
     _start_sampler(os.environ["LT_SAMPLE_FILE"])
@@ -125,12 +125,12 @@ if os.environ.get("LT_SAMPLE_FILE"):
 db._POOL_KWARGS["event_listeners"] = [_Counter()]
 
 if __name__ == "__main__":
+    # uvicorn re-raises SIGTERM after shutting down (atexit never runs), so flush on app shutdown.
+    from contextlib import asynccontextmanager
+
     import uvicorn
 
     from api.index import app
-
-    # uvicorn re-raises SIGTERM after shutting down (atexit never runs), so flush on app shutdown.
-    from contextlib import asynccontextmanager
 
     _orig = app.router.lifespan_context
 

@@ -5,7 +5,7 @@ Collections: ``attempts`` for quiz / practice / flashcards / teach-back results 
 there, with the unified fields added next to the legacy report fields).
 
 One document per attempt, written ONCE (one Mongo write per submission; the per-owner TTL caches in
-:mod:`backend.services.progress` / :mod:`backend.db` are invalidated by ``db.save``'s epoch bump):
+:mod:`backend.services.progress` / :mod:`backend.storage.db` are invalidated by ``db.save``'s epoch bump):
 
     {owner, attempt_id, kind, subject, topic, title, tool,
      correct, total, percent, grade_band,        # aggregate fields the dashboard reads
@@ -30,7 +30,7 @@ import threading
 from collections import OrderedDict
 from typing import Callable
 
-from backend import db
+from backend.storage import db
 
 log = logging.getLogger(__name__)
 

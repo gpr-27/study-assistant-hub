@@ -15,12 +15,8 @@ __pycache__
 .screens
 node_modules
 dist
-interview
-GPR
+notes
 tests
 .github
 # Per-user private data never ships
 documents/user__*
-faiss_index/user__*
-# Retired Render/Docker deployment (kept for reference only)
-legacy

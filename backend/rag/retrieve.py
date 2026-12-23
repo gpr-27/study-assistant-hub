@@ -28,7 +28,7 @@ from dataclasses import dataclass, field
 log = logging.getLogger(__name__)
 
 RRF_K = 60
-DENSE_LO, DENSE_HI = 0.50, 0.80          # cosine range mapped to 0..1 (Gemini embeddings; tuned by scripts/eval_rag.py)
+DENSE_LO, DENSE_HI = 0.50, 0.80          # cosine range mapped to 0..1 (Gemini embeddings; tuned by evals/rag.py)
 MMR_LAMBDA = 0.75
 MMR_DUP_SIM = 0.80                         # token-set Jaccard above which two chunks are near-duplicates
 RELEVANCE_FLOOR = 0.30                     # keep candidates scoring >= 30 % of the best one (min 3 kept)
@@ -52,13 +52,13 @@ def final_k() -> int:
 
 
 def _tok(text: str) -> list[str]:
-    from backend import vector_store
+    from backend.rag import vector_store
 
     return vector_store.tokenize(text)
 
 
 def _document(text: str, meta: dict):
-    from backend import vector_store
+    from backend.rag import vector_store
 
     return vector_store.Document(text, meta)
 
@@ -163,8 +163,8 @@ class RList:
 def gather_lists(searchers: list[Searcher], queries: list[str], lexical_query: str = "", *,
                  pool: int | None = None, lexical_only: bool = False, timeout_s: float | None = None,
                  lexical_extra: bool = True) -> list[RList]:
-    """Run every query against every searcher. Hybrid queries run in parallel threads (each may
-    wait on one embedding call); the keyword BM25 pass is free so it runs inline."""
+    """Run every query against every searcher. Hybrid queries run in parallel threads (each may wait on one
+    embedding call); the keyword-only pass follows when no query got an embedding."""
     pool = pool or pool_size()
     jobs: list[tuple[Searcher, str, bool, float]] = []
     for s in searchers:
@@ -184,9 +184,15 @@ def gather_lists(searchers: list[Searcher], queries: list[str], lexical_query: s
     heavy = [j for j in jobs if not j[2]]
     if len(heavy) > 1:
         with ThreadPoolExecutor(max_workers=len(heavy)) as ex:
-            futs = {id(j): ex.submit(run, j) for j in heavy}
-            return [futs[id(j)].result() if id(j) in futs else run(j) for j in jobs]
-    return [run(j) for j in jobs]
+            lists = list(ex.map(run, heavy))
+    else:
+        lists = [run(j) for j in heavy]
+    # Hybrid search already contains BM25. A second keyword list on top of it counts keywords twice, and in a
+    # follow-up it is mostly words of the PREVIOUS question (docs/EVALUATION.md), so it only runs when the
+    # embeddings gave nothing.
+    if any((d.metadata or {}).get("retrieval") in ("hybrid", "dense") for lst in lists for d in lst.docs):
+        return lists
+    return lists + [run(j) for j in jobs if j[2]]
 
 
 @dataclass

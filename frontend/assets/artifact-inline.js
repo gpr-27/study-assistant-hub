@@ -280,64 +280,8 @@
       }
     }
 
-    function renderReport(report) {
-      if (!isObj(report)) return;
-      wrap.classList.add("is-graded");
-      submit.remove();
-
-      // Mark each question's options correct/wrong; disable inputs.
-      const byId = {};
-      (Array.isArray(report.per_question) ? report.per_question : []).forEach((r) => {
-        if (isObj(r) && r.id != null) byId[String(r.id)] = r;
-      });
-      questions.forEach((q) => {
-        const qEl = body.querySelector(`.cl-exam-q[data-qid="${cssId(q.id)}"]`);
-        if (!qEl) return;
-        const r = byId[String(q.id)] || {};
-        const optBtns = qEl.querySelectorAll(".cl-exam-opt");
-        optBtns.forEach((b, oi) => {
-          b.disabled = true;
-          if (typeof r.answer_index === "number" && oi === r.answer_index) b.classList.add("is-correct");
-          else if (typeof r.user_answer === "number" && oi === r.user_answer) b.classList.add("is-wrong");
-        });
-        const ta = qEl.querySelector(".cl-exam-short");
-        if (ta) ta.disabled = true;
-        const fb = str(r.feedback);
-        if (fb) {
-          const d = el(`<div class="cl-exam-fb"></div>`);
-          d.append(md(fb));
-          qEl.append(d);
-        }
-      });
-
-      const total = Number(report.total_score) || 0;
-      const max = Number(report.max_score) || 0;
-      const pct = max ? Math.round((total / max) * 100) : 0;
-      const rep = el(`<div class="cl-exam-report"></div>`);
-      rep.append(el(`<div class="cl-exam-score">You scored ${total} of ${max} (${pct}%).</div>`));
-
-      const breakdown = Array.isArray(report.topic_breakdown) ? report.topic_breakdown : [];
-      if (breakdown.length) {
-        const tb = el(`<div class="cl-exam-topics"></div>`);
-        tb.append(el(`<strong>By topic</strong>`));
-        breakdown.forEach((t) => {
-          if (!isObj(t)) return;
-          const tn = str(t.topic) || "General";
-          const e = Number(t.earned) || 0;
-          const p = Number(t.possible) || 0;
-          tb.append(el(`<div class="cl-exam-topic-row"><span>${esc(tn)}</span><span>${e} / ${p}</span></div>`));
-        });
-        rep.append(tb);
-      }
-      { const l = ui.renderModelLabel && ui.renderModelLabel(report.llm, { caption: "Marking" }); if (l) rep.append(l); }   // "Model: …" (grader)
-      wrap.append(rep);
-    }
-
     return true;
   }
-
-  // Escape an id for use inside a CSS attribute selector value.
-  function cssId(id) { return String(id).replace(/["\\]/g, "\\$&"); }
 
   /* ---------------- flashcards: flip deck ---------------- */
   function renderFlashcards(container, data, artifact) {

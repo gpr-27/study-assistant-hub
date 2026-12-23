@@ -1,0 +1,145 @@
+{
+ "n": 12,
+ "errors": 0,
+ "our_judge": 0.8939636752136751,
+ "ragas": 0.8205243343401238,
+ "mean_abs_difference": 0.08832029325450379,
+ "same_verdict_any_unsupported": 0.9166666666666666,
+ "model": "claude-haiku-5-5",
+ "source": "validation__full__groq-openai-gpt-oss-120b.json",
+ "rows": [
+  {
+   "id": "math-single-3",
+   "ours": 1.0,
+   "ragas": {
+    "faithfulness": 1.0,
+    "unsupported": []
+   }
+  },
+  {
+   "id": "math-multi-3",
+   "ours": 0.625,
+   "ragas": {
+    "faithfulness": 0.7142857142857143,
+    "unsupported": [
+     "Each toss of a fair coin results in either a success, defined as a head, or a failure, defined as a tail.",
+     "For a fair coin, the probability of a head on any toss is 0.5.",
+     "The binomial experiment of tossing a fair coin three times has the parameter p equal to 0.5.",
+     "The parameter p equal to 0.5 represents the probability of a head on each trial of tossing a fair coin three times."
+    ]
+   }
+  },
+  {
+   "id": "math-compare-3",
+   "ours": 1.0,
+   "ragas": {
+    "faithfulness": 1.0,
+    "unsupported": []
+   }
+  },
+  {
+   "id": "math-followup-3",
+   "ours": 0.8888888888888888,
+   "ragas": {
+    "faithfulness": 0.8888888888888888,
+    "unsupported": [
+     "In a Bernoulli trial, the total number of repetitions is a fixed number n.",
+     "When the four conditions of a Bernoulli trial are satisfied, the number of successes X in the n trials follows a binomial distribution."
+    ]
+   }
+  },
+  {
+   "id": "math-numeric-3",
+   "ours": 1.0,
+   "ragas": {
+    "faithfulness": 1.0,
+    "unsupported": []
+   }
+  },
+  {
+   "id": "math-multilingual-3",
+   "ours": 1.0,
+   "ragas": {
+    "faithfulness": 1.0,
+    "unsupported": []
+   }
+  },
+  {
+   "id": "os-single-3",
+   "ours": 1.0,
+   "ragas": {
+    "faithfulness": 1.0,
+    "unsupported": []
+   }
+  },
+  {
+   "id": "os-multi-3",
+   "ours": 0.7692307692307693,
+   "ragas": {
+    "faithfulness": 0.631578947368421,
+    "unsupported": [
+     "In the Windows monolithic kernel, the core kernel runs in a single address space.",
+     "An example of a subsystem personality in Windows is the Win32 subsystem.",
+     "The macOS kernel is built on top of Mach.",
+     "The Mach layer of the macOS kernel handles low-level tasks such as message passing.",
+     "The Mach layer of the macOS kernel handles basic resource management.",
+     "Higher-level services in macOS include BSD, the I/O Kit, and similar services.",
+     "Higher-level services in macOS run in kernel space above Mach."
+    ]
+   }
+  },
+  {
+   "id": "os-compare-3",
+   "ours": 0.6666666666666666,
+   "ragas": {
+    "faithfulness": 0.4,
+    "unsupported": [
+     "The host must translate the guest instructions into host instructions during emulation.",
+     "Emulation is often needed when a program is not compiled to native code.",
+     "A program that is not compiled to native code is interpreted or emulated.",
+     "In virtualization, the guest system can run natively on the hardware.",
+     "A Virtual Machine Manager (VMM) provides isolation and resource-sharing services in virtualization.",
+     "In virtualization, the instruction execution itself is not translated.",
+     "Virtualization provides much higher performance compared with emulation.",
+     "Emulation translates instructions between different instruction sets.",
+     "Virtualization relies on the Virtual Machine Manager (VMM) for isolation rather than instruction translation."
+    ]
+   }
+  },
+  {
+   "id": "os-ambiguous-3",
+   "ours": 0.7777777777777778,
+   "ragas": {
+    "faithfulness": 0.46153846153846156,
+    "unsupported": [
+     "VM (Virtual Machine) in the notes refers to two related concepts.",
+     "The Dalvik virtual machine is the runtime environment on Android.",
+     "The virtualization VM allows one operating system to run other guest operating systems as if the guest operating systems were separate computers.",
+     "The Dalvik virtual machine describes a software-based abstraction of hardware.",
+     "The virtualization VM describes a software-based abstraction of hardware.",
+     "The Dalvik virtual machine allows programs to run in an isolated, controlled environment.",
+     "The virtualization VM allows entire operating systems to run in an isolated, controlled environment."
+    ]
+   }
+  },
+  {
+   "id": "os-numeric-3",
+   "ours": 1.0,
+   "ragas": {
+    "faithfulness": 1.0,
+    "unsupported": []
+   }
+  },
+  {
+   "id": "os-multilingual-3",
+   "ours": 1.0,
+   "ragas": {
+    "faithfulness": 0.75,
+    "unsupported": [
+     "The Dalvik virtual machine is the Android runtime.",
+     "The Dalvik virtual machine runs on the phone."
+    ]
+   }
+  }
+ ]
+}

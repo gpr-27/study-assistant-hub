@@ -12,10 +12,9 @@ from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
 from pydantic import BaseModel, Field
 from starlette.concurrency import run_in_threadpool
 
-from backend import db
-from backend import privacy
-from backend.auth import current_owner
-from backend.documents import read_pdf
+from backend.core import privacy
+from backend.core.auth import current_owner
+from backend.rag.documents import read_pdf
 from backend.routers._common import read_pdf_upload, require_topic
 from backend.routers.grading import GradeRequest, run_grade
 from backend.services import _gen, grading
@@ -25,7 +24,6 @@ from backend.services.exam import (
     DEFAULT_SHORT,
     MAX_MCQ,
     MAX_SHORT,
-    SHORT_MAX_SCORE,
     ExamError,
 )
 

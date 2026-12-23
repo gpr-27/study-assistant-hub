@@ -1,0 +1,3993 @@
+{
+ "date": "2026-12-23",
+ "config": "naive",
+ "model": "haiku",
+ "dataset_version": "1.0.0",
+ "temperature": 0.3,
+ "rows": [
+  {
+   "id": "math-single-4",
+   "category": "single",
+   "answer": "I couldn't find this in your notes.\n\nFrom general knowledge (not from your notes): No. If a matrix A has an inverse, that inverse is unique. Suppose B and C are both inverses of A. Then B = BI = B(AC) = (BA)C = IC = C. So any two inverses must be equal.",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-1.pdf",
+     22,
+     22
+    ],
+    [
+     "Lec-1.pdf",
+     1,
+     3
+    ],
+    [
+     "Lec-1.pdf",
+     4,
+     4
+    ],
+    [
+     "Lec-2.pdf",
+     18,
+     18
+    ]
+   ],
+   "cited": [],
+   "abstained": true,
+   "ttft_ms": 9335.290125003667,
+   "total_ms": 9343.843624999863,
+   "hit8": true,
+   "recall8": 1.0,
+   "cite_total": 0,
+   "cite_valid": 0,
+   "confidence": 0.8,
+   "usage": {
+    "calls": 1,
+    "in": 4785,
+    "out": 587,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer says 'No' and explicitly states that an invertible matrix's inverse is unique, matching both key points and the reference.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-single-5",
+   "category": "single",
+   "answer": "Yes. Your notes state that **if the product of two matrices is a zero matrix, it is not necessary that one of the matrices is a zero matrix** [6]. So two nonzero matrices can multiply to give a zero matrix.\n\nThe notes don't include a specific example of this, so I can't show you one from them. Working through a small example with 2×2 matrices is a good way to check the idea yourself.",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-1.pdf",
+     9,
+     10
+    ],
+    [
+     "Lec-1.pdf",
+     14,
+     14
+    ],
+    [
+     "Lec-1.pdf",
+     5,
+     5
+    ],
+    [
+     "Lec-1.pdf",
+     22,
+     22
+    ],
+    [
+     "Lec-1.pdf",
+     21,
+     21
+    ],
+    [
+     "Lec-1.pdf",
+     2,
+     3
+    ]
+   ],
+   "cited": [
+    6
+   ],
+   "abstained": true,
+   "ttft_ms": 8633.119667007122,
+   "total_ms": 8638.271917006932,
+   "hit8": true,
+   "recall8": 1.0,
+   "cite_total": 1,
+   "cite_valid": 1,
+   "confidence": 0.49,
+   "usage": {
+    "calls": 1,
+    "in": 5414,
+    "out": 505,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer says yes, two nonzero matrices can multiply to zero, and that a zero product does not require either factor to be zero, matching the reference.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-single-6",
+   "category": "single",
+   "answer": "To get the overall probability of A, use the **Theorem of Total Probability**. If the cases E₁, E₂, ..., Eₙ form a partition of the sample space S, then:\n\n**P(A) = Σ P(Eⱼ) · P(A | Eⱼ)** [2]\n\nIn words, multiply the chance of each case by the chance of A within that case, then add the results. [2]\n\nYour cases must form a partition. That means they do not overlap, they cover everything that can happen, and each has positive probability. [2]\n\nFor example, with three machines producing tubes, the chance of a defective tube is P(D) = P(A₁)P(D | A₁) + P(A₂)P(D | A₂) + P(A₃)P(D | A₃). [3]",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-2.pdf",
+     19,
+     20
+    ],
+    [
+     "Lec-2.pdf",
+     1,
+     2
+    ],
+    [
+     "Lec-2.pdf",
+     5,
+     7
+    ],
+    [
+     "Lec-2.pdf",
+     12,
+     12
+    ]
+   ],
+   "cited": [
+    2,
+    3
+   ],
+   "abstained": false,
+   "ttft_ms": 9242.761041998165,
+   "total_ms": 9258.574584004236,
+   "hit8": true,
+   "recall8": 1.0,
+   "cite_total": 4,
+   "cite_valid": 4,
+   "confidence": 0.404,
+   "usage": {
+    "calls": 1,
+    "in": 5213,
+    "out": 530,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer names the Theorem of Total Probability, gives the formula P(A) = Σ P(Eⱼ)P(A|Eⱼ), and states that the cases must form a partition of the sample space.",
+    "model": "claude-haiku-5-5"
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "unsupported": [],
+    "n_claims": 5,
+    "relevance": 5,
+    "completeness": 5,
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-multi-4",
+   "category": "multi",
+   "answer": "**Yes, the product works.** A 3×2 matrix times a 2×4 matrix is defined because the number of columns of the first matrix (2) equals the number of rows of the second (2) [1].\n\n**The answer is a 3×4 matrix.** If A is m×n and B is n×p, the product C has order m×p [1]. Here m = 3, n = 2, p = 4.\n\n**The transpose is 4×3.** Transposing swaps rows and columns, so if A = [aij]m×n then Aᵀ = [aji]n×m [1]. A 3×4 matrix becomes 4×3.\n\nYou can also check this with the rule (AB)ᵀ = BᵀAᵀ [1]. Bᵀ is 4×2 and Aᵀ is 2×3, so BᵀAᵀ is 4×3, which matches.",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-1.pdf",
+     2,
+     3
+    ],
+    [
+     "Lec-1.pdf",
+     5,
+     6
+    ],
+    [
+     "Lec-1.pdf",
+     11,
+     12
+    ],
+    [
+     "Lec-1.pdf",
+     22,
+     22
+    ]
+   ],
+   "cited": [
+    1
+   ],
+   "abstained": false,
+   "ttft_ms": 10492.360958000063,
+   "total_ms": 10496.139999988372,
+   "hit8": true,
+   "recall8": 1.0,
+   "cite_total": 4,
+   "cite_valid": 4,
+   "confidence": 0.449,
+   "usage": {
+    "calls": 1,
+    "in": 4695,
+    "out": 649,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer states the product is defined because the inner dimensions match, gives the product as 3×4, and gives the transpose as 4×3, all consistent with the reference.",
+    "model": "claude-haiku-5-5"
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "unsupported": [],
+    "n_claims": 9,
+    "relevance": 5,
+    "completeness": 5,
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-multi-5",
+   "category": "multi",
+   "answer": "Based on Example 9 in your notes, **3 red balls** is the most likely outcome. [1]\n\nHere is the full distribution of X (the number of red balls drawn), with each probability as a fraction and a decimal:\n\n| X (reds) | P(X) | Approx. |\n|---|---|---|\n| 0 | 1/495 | 0.2% |\n| 1 | 32/495 | 6.5% |\n| 2 | 168/495 | 33.9% |\n| 3 | 224/495 | 45.3% |\n| 4 | 70/495 | 14.1% |\n\nThe probabilities sum to 495/495. [1]\n\n**The two extremes:**\n- **No red (X = 0):** 1/495, about 0.2%. This is very rare. It requires drawing all 4 white balls. [1]\n- **All red (X = 4):** 70/495, about 14%. This is much less rare, though still less likely than 2 or 3 reds. [1]\n\nYour notes don't explicitly say how to interpret \"rare,\" so the percentages above are simply the probabilities from the table.",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-2.pdf",
+     9,
+     10
+    ],
+    [
+     "Lec-2.pdf",
+     25,
+     27
+    ],
+    [
+     "Lec-2.pdf",
+     14,
+     14
+    ],
+    [
+     "Lec-2.pdf",
+     19,
+     19
+    ],
+    [
+     "Lec-2.pdf",
+     16,
+     16
+    ]
+   ],
+   "cited": [
+    1
+   ],
+   "abstained": false,
+   "ttft_ms": 9647.206624998944,
+   "total_ms": 9654.90387500904,
+   "hit8": true,
+   "recall8": 1.0,
+   "cite_total": 4,
+   "cite_valid": 4,
+   "confidence": 0.639,
+   "usage": {
+    "calls": 1,
+    "in": 5031,
+    "out": 970,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer gives X=3 as most likely with 224/495, P(X=0)=1/495, and P(X=4)=70/495, all of which match the reference.",
+    "model": "claude-haiku-5-5"
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "unsupported": [],
+    "n_claims": 11,
+    "relevance": 5,
+    "completeness": 5,
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-multi-6",
+   "category": "multi",
+   "answer": "No, the triple product condition alone isn't enough. For three events A, B, and C to be **mutually independent**, all four of these must hold:\n\n- P(A ∩ B) = P(A) P(B)\n- P(A ∩ C) = P(A) P(C)\n- P(B ∩ C) = P(B) P(C)\n- P(A ∩ B ∩ C) = P(A) P(B) P(C) [1]\n\nYour notes make the same point: A, B, C are independent only if they are **pairwise independent** and P(A ∩ B ∩ C) = P(A) P(B) P(C) [2]. So you need to check all three pairs, then the triple product.",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-2.pdf",
+     2,
+     2
+    ],
+    [
+     "Lec-2.pdf",
+     14,
+     14
+    ],
+    [
+     "Lec-2.pdf",
+     29,
+     29
+    ],
+    [
+     "Lec-2.pdf",
+     5,
+     6
+    ],
+    [
+     "Lec-2.pdf",
+     24,
+     24
+    ],
+    [
+     "Lec-2.pdf",
+     15,
+     15
+    ],
+    [
+     "Lec-1.pdf",
+     8,
+     8
+    ]
+   ],
+   "cited": [
+    1,
+    2
+   ],
+   "abstained": false,
+   "ttft_ms": 9307.589832998929,
+   "total_ms": 9315.551583000342,
+   "hit8": true,
+   "recall8": 1.0,
+   "cite_total": 2,
+   "cite_valid": 2,
+   "confidence": 0.704,
+   "usage": {
+    "calls": 1,
+    "in": 5823,
+    "out": 460,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer states that the triple product alone is insufficient and that all three pairwise product conditions must also hold, matching the reference.",
+    "model": "claude-haiku-5-5"
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "unsupported": [],
+    "n_claims": 8,
+    "relevance": 5,
+    "completeness": 5,
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-compare-4",
+   "category": "compare",
+   "answer": "The multiplication rule extends by conditioning each new event on all the events before it.\n\n- **Two events:** P(E ∩ F) = P(E) · P(F | E), provided P(E) ≠ 0 [1]. (The rule can also be written starting from F: P(F) · P(E | F), provided P(F) ≠ 0 [1].)\n- **Three events:** P(E ∩ F ∩ G) = P(E) · P(F | E) · P(G | E ∩ F) [1]. The third factor is conditioned on both E and F occurring.\n\nSo you add one more conditional factor for each extra event. The notes show only this one ordering for three events.\n\n**Independence:** If the events are independent, each conditional probability reduces to an unconditional one. For two events, P(E ∩ F) = P(E) P(F) [1]. For three mutually independent events A, B, and C, the notes require all pairwise products to hold, plus P(A ∩ B ∩ C) = P(A) P(B) P(C) [1]. Pairwise independence alone is not enough for three events [2].",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-2.pdf",
+     1,
+     2
+    ],
+    [
+     "Lec-2.pdf",
+     14,
+     14
+    ],
+    [
+     "Lec-2.pdf",
+     29,
+     29
+    ],
+    [
+     "Lec-2.pdf",
+     5,
+     5
+    ],
+    [
+     "Lec-2.pdf",
+     19,
+     19
+    ],
+    [
+     "Lec-2.pdf",
+     25,
+     25
+    ]
+   ],
+   "cited": [
+    1,
+    2
+   ],
+   "abstained": false,
+   "ttft_ms": 9863.13945800066,
+   "total_ms": 9873.149666003883,
+   "hit8": true,
+   "recall8": 1.0,
+   "cite_total": 6,
+   "cite_valid": 6,
+   "confidence": 0.647,
+   "usage": {
+    "calls": 1,
+    "in": 4690,
+    "out": 706,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer states P(E∩F)=P(E)P(F|E) and P(E∩F∩G)=P(E)P(F|E)P(G|E∩F), matching both key points, and adds only correct extra detail on independence with no conflict with the reference.",
+    "model": "claude-haiku-5-5"
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "unsupported": [],
+    "n_claims": 10,
+    "relevance": 5,
+    "completeness": 4,
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-compare-5",
+   "category": "compare",
+   "answer": "With column operations, you change the **starting** and **ending** equations:\n\n- **Start:** write **A = AI** instead of A = IA. [1]\n- **End:** apply column operations to A = AI until you get **I = AB**, instead of I = BA. [1]\n\nThe matrix B is then the inverse of A. [1] If you get all zeros in one or more rows of the L.H.S. matrix during the process, A⁻¹ does not exist. [1]",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-1.pdf",
+     4,
+     4
+    ],
+    [
+     "Lec-1.pdf",
+     16,
+     16
+    ],
+    [
+     "Lec-1.pdf",
+     18,
+     18
+    ],
+    [
+     "Lec-1.pdf",
+     2,
+     3
+    ],
+    [
+     "Lec-1.pdf",
+     21,
+     21
+    ]
+   ],
+   "cited": [
+    1
+   ],
+   "abstained": false,
+   "ttft_ms": 9530.22233300726,
+   "total_ms": 9544.532083004015,
+   "hit8": true,
+   "recall8": 1.0,
+   "cite_total": 4,
+   "cite_valid": 4,
+   "confidence": 0.75,
+   "usage": {
+    "calls": 1,
+    "in": 5055,
+    "out": 435,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer states A = AI at the start and I = AB at the end for column operations, matching key points 1 and 2 without contradicting the reference.",
+    "model": "claude-haiku-5-5"
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "unsupported": [],
+    "n_claims": 4,
+    "relevance": 5,
+    "completeness": 5,
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-compare-6",
+   "category": "compare",
+   "answer": "The notes don't give an explicit rule for choosing between them, but the formulas show how they differ. Both use the same partition $E_1, \\dots, E_n$ and the same values $P(E_j)$ and $P(A \\mid E_j)$.\n\n- **Total probability** finds the overall probability of an event $A$: $P(A) = \\sum_j P(E_j)\\,P(A \\mid E_j)$ [1]. In Example 6, the question asks for the probability that a tube is defective, so the solution adds the contribution from each machine [4].\n\n- **Bayes' theorem** reverses the condition. It applies when $A$ has already happened and you want the probability that a particular $E_i$ caused it: $P(E_i \\mid A) = \\dfrac{P(E_i)\\,P(A \\mid E_i)}{\\sum_j P(E_j)\\,P(A \\mid E_j)}$ [1]. The denominator is the total probability formula [1][2].\n\nA practical check: if the question asks for $P(A)$ with no \"given\" on $A$, use total probability. If it says \"$A$ occurred\" and asks for $P(E_i \\mid A)$, use Bayes. Practice question 48 is a Bayes problem: an item is found defective, and you're asked the probability it came from machine A [3].",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-2.pdf",
+     2,
+     3
+    ],
+    [
+     "Lec-2.pdf",
+     12,
+     12
+    ],
+    [
+     "Lec-2.pdf",
+     20,
+     20
+    ],
+    [
+     "Lec-2.pdf",
+     5,
+     7
+    ],
+    [
+     "Lec-2.pdf",
+     22,
+     22
+    ]
+   ],
+   "cited": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "abstained": false,
+   "ttft_ms": 14038.59445899434,
+   "total_ms": 14053.126625003642,
+   "hit8": true,
+   "recall8": 1.0,
+   "cite_total": 6,
+   "cite_valid": 6,
+   "confidence": 0.429,
+   "usage": {
+    "calls": 1,
+    "in": 5346,
+    "out": 1488,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer states total probability gives P(A), Bayes gives P(E_i | A), and the Bayes denominator is the total probability sum, with no conflict against the reference.",
+    "model": "claude-haiku-5-5"
+   },
+   "judge": {
+    "faithfulness": 0.7777777777777778,
+    "unsupported": [
+     "A practical check: if the question asks for P(A) with no 'given' on A, use total probability.",
+     "If the question says A occurred and asks for P(Ei | A), use Bayes."
+    ],
+    "n_claims": 9,
+    "relevance": 5,
+    "completeness": 4,
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-followup-4",
+   "category": "followup",
+   "answer": "I couldn't find this in your notes. The passages don't discuss rejecting roots of a quadratic for a probability distribution.\n\nFrom general knowledge (not from your notes): each probability must lie between 0 and 1, and the probabilities must sum to 1. The root C = −1 gives a negative value, for example P(X = 0) = C = −1, which is impossible, so it is discarded. The root C = 1/10 gives valid values: 0.1, 0.2, 0.2, 0.3, 0.01, 0.02, and 0.17, which sum to 1.",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-2.pdf",
+     18,
+     18
+    ],
+    [
+     "Lec-2.pdf",
+     6,
+     7
+    ],
+    [
+     "Lec-2.pdf",
+     12,
+     12
+    ],
+    [
+     "Lec-2.pdf",
+     14,
+     14
+    ],
+    [
+     "Lec-2.pdf",
+     19,
+     19
+    ],
+    [
+     "Lec-2.pdf",
+     16,
+     16
+    ],
+    [
+     "Lec-1.pdf",
+     9,
+     9
+    ]
+   ],
+   "cited": [],
+   "abstained": true,
+   "ttft_ms": 8707.875583000714,
+   "total_ms": 8713.407040995662,
+   "hit8": false,
+   "recall8": 0.0,
+   "cite_total": 0,
+   "cite_valid": 0,
+   "confidence": 0.531,
+   "usage": {
+    "calls": 1,
+    "in": 4118,
+    "out": 909,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer says C = -1 gives an impossible negative probability, that probabilities must lie between 0 and 1, and that C = 1/10 gives valid values, matching all three key points without contradicting the reference.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-followup-5",
+   "category": "followup",
+   "answer": "Multiplying an invertible matrix by a nonzero scalar gives the inverse scaled by the reciprocal. For k = 5, **(5A)⁻¹ = (1/5)A⁻¹** [3].\n\nThe notes prove this by checking the product: (kA)((1/k)A⁻¹) = (1/k)·k·(A·A⁻¹) = I [3]. Since the product is I, (1/k)A⁻¹ is the inverse of kA [3]. This requires k ≠ 0 [3].",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-1.pdf",
+     4,
+     4
+    ],
+    [
+     "Lec-1.pdf",
+     9,
+     9
+    ],
+    [
+     "Lec-1.pdf",
+     6,
+     6
+    ],
+    [
+     "Lec-1.pdf",
+     2,
+     2
+    ],
+    [
+     "Lec-1.pdf",
+     18,
+     18
+    ],
+    [
+     "Lec-1.pdf",
+     13,
+     13
+    ],
+    [
+     "Lec-1.pdf",
+     16,
+     16
+    ]
+   ],
+   "cited": [
+    3
+   ],
+   "abstained": false,
+   "ttft_ms": 7974.308500008192,
+   "total_ms": 7978.89149999537,
+   "hit8": true,
+   "recall8": 1.0,
+   "cite_total": 4,
+   "cite_valid": 4,
+   "confidence": 0.525,
+   "usage": {
+    "calls": 1,
+    "in": 4810,
+    "out": 508,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer states (5A)⁻¹ = (1/5)A⁻¹, which is the same as one fifth of the old inverse, matching both key points with no contradiction.",
+    "model": "claude-haiku-5-5"
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "unsupported": [],
+    "n_claims": 5,
+    "relevance": 5,
+    "completeness": 4,
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-followup-6",
+   "category": "followup",
+   "answer": "The notes pose this question but don't answer it. Exercise 95 asks whether A′ and B′ are independent when A and B are independent, and it is marked as a True/False question without a solution [2].\n\nI couldn't find the answer in your notes. From general knowledge (not from your notes): **Yes**, the independence carries over to the complements. Using the rule P(A∩B) = P(A)P(B):\n\n- P(A′∩B′) = 1 − P(A∪B) = 1 − P(A) − P(B) + P(A∩B)\n- Substituting P(A∩B) = P(A)P(B) gives 1 − P(A) − P(B) + P(A)P(B) = (1 − P(A))(1 − P(B))\n- So P(A′∩B′) = P(A′)P(B′), which is the condition for A′ and B′ to be independent.\n\nThe same reasoning works for the other mixed pairs, such as A and B′. Your notes do include a related exercise: with A and B independent, P(A) = 3/5 and P(B) = 4/9, find P(A′∩B′) [5]. Applying the result above gives the answer.",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-1.pdf",
+     21,
+     22
+    ],
+    [
+     "Lec-2.pdf",
+     28,
+     28
+    ],
+    [
+     "Lec-1.pdf",
+     11,
+     11
+    ],
+    [
+     "Lec-2.pdf",
+     5,
+     5
+    ],
+    [
+     "Lec-2.pdf",
+     24,
+     24
+    ],
+    [
+     "Lec-1.pdf",
+     3,
+     3
+    ]
+   ],
+   "cited": [
+    2,
+    5
+   ],
+   "abstained": true,
+   "ttft_ms": 11272.878040996147,
+   "total_ms": 11286.082207996515,
+   "hit8": false,
+   "recall8": 0.0,
+   "cite_total": 2,
+   "cite_valid": 2,
+   "confidence": 0.431,
+   "usage": {
+    "calls": 1,
+    "in": 5087,
+    "out": 1436,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer states 'Yes' and shows P(A′∩B′) = P(A′)P(B′), which establishes that A′ and B′ are independent, consistent with the reference.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-ambiguous-4",
+   "category": "ambiguous",
+   "answer": "The notes name several theorems. The two most closely linked are the **Theorem of Total Probability** and **Bayes' Theorem**.\n\n**Theorem of Total Probability**\n\nFirst, a **partition** of a sample space S is a set of events E₁, E₂, …, Eₙ where:\n- the events are pairwise disjoint (Eᵢ ∩ Eⱼ = ∅ for i ≠ j),\n- their union is S, and\n- each has positive probability, P(Eᵢ) > 0 [1].\n\nIf {E₁, …, Eₙ} is a partition of S and A is any event in S, then:\n\n**P(A) = Σⱼ₌₁ⁿ P(Eⱼ) P(A | Eⱼ)** [1]\n\nIn words, the probability of A is a weighted average of its conditional probabilities given each part of the partition, weighted by how likely each part is [1].\n\n**Example from your notes:** Three machines E₁, E₂, E₃ produce 50%, 25%, and 25% of the tubes. The defect rates are 4%, 4%, and 5%. Using the total probability formula, P(D) = (1/2)(1/25) + (1/4)(1/25) + (1/4)(1/20) = 0.0425 [1].\n\n**Bayes' Theorem**\n\nIf E₁, …, Eₙ are mutually exclusive and exhaustive, and A has non-zero probability, then:\n\n**P(Eᵢ | A) = P(Eᵢ) P(A | Eᵢ) / Σⱼ₌₁ⁿ P(Eⱼ) P(A | Eⱼ)** [1]\n\nBayes' Theorem uses the total probability formula in its denominator. It reverses the direction of conditioning: it finds the probability of a cause Eᵢ given the observed event A [1].\n\nIf you meant a different theorem, such as the Multiplication Theorem or the Binomial Distribution, let me know and I'll explain that one.",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-2.pdf",
+     1,
+     7
+    ],
+    [
+     "Lec-2.pdf",
+     15,
+     15
+    ]
+   ],
+   "cited": [
+    1
+   ],
+   "abstained": false,
+   "ttft_ms": 12005.60287499684,
+   "total_ms": 12009.132582999882,
+   "hit8": true,
+   "recall8": 1.0,
+   "cite_total": 6,
+   "cite_valid": 6,
+   "confidence": 0.942,
+   "usage": {
+    "calls": 1,
+    "in": 5595,
+    "out": 1452,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer says the notes name several theorems and names total probability and Bayes' theorem, with the multiplication theorem mentioned in the closing offer, and nothing it states conflicts with the reference.",
+    "model": "claude-haiku-5-5"
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "unsupported": [],
+    "n_claims": 9,
+    "relevance": 5,
+    "completeness": 4,
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-ambiguous-5",
+   "category": "ambiguous",
+   "answer": "In your notes, **P** stands for **probability**. It gives a number between 0 and 1 for an event.\n\n- **P(E)** is the probability of event E.\n- **P(E | F)** is the **conditional probability** of E given that F has occurred, defined as P(E ∩ F) / P(F), where P(F) ≠ 0 [1].\n- In the random variable section, **P(X)** denotes the probability distribution, the list of probabilities p₁, p₂, ..., pₙ attached to the values x₁, x₂, ..., xₙ of X [1].\n\nThe passages use P this way throughout but don't give a single formal definition of the symbol itself.",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-2.pdf",
+     1,
+     3
+    ],
+    [
+     "Lec-2.pdf",
+     18,
+     18
+    ],
+    [
+     "Lec-2.pdf",
+     29,
+     29
+    ],
+    [
+     "Lec-2.pdf",
+     14,
+     14
+    ],
+    [
+     "Lec-2.pdf",
+     8,
+     8
+    ],
+    [
+     "Lec-1.pdf",
+     3,
+     3
+    ]
+   ],
+   "cited": [
+    1
+   ],
+   "abstained": false,
+   "ttft_ms": 6852.9932079982245,
+   "total_ms": 6856.69549999875,
+   "hit8": true,
+   "recall8": 0.5,
+   "cite_total": 2,
+   "cite_valid": 2,
+   "confidence": 0.578,
+   "usage": {
+    "calls": 1,
+    "in": 5246,
+    "out": 546,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 0.5,
+    "contradiction": true,
+    "correct": false,
+    "why": "The answer conveys the probability meaning of P but omits the matrix name usage, and its claim that the passages use P 'this way throughout' contradicts the reference's matrix usage.",
+    "model": "claude-haiku-5-5"
+   },
+   "judge": {
+    "faithfulness": 0.8333333333333334,
+    "unsupported": [
+     "P gives a number between 0 and 1 for an event."
+    ],
+    "n_claims": 6,
+    "relevance": 5,
+    "completeness": 4,
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-ambiguous-6",
+   "category": "ambiguous",
+   "answer": "The **mean** (expected value) of a discrete random variable is found by multiplying each value by its probability and adding the results:\n\n**μ = Σ xᵢ pᵢ**\n\nThis is the formula used in the notes for the mean of a distribution [1].\n\n**Steps:**\n1. List each value **xᵢ** of the random variable.\n2. Multiply each xᵢ by its probability **pᵢ**.\n3. Add all the products.\n\n**Example (from the notes):** For the number of heads in three coin tosses, X takes values 0, 1, 2, 3 with probabilities 1/8, 3/8, 3/8, 1/8 [1]. So:\n\nμ = 0(1/8) + 1(3/8) + 2(3/8) + 3(1/8) = 3/2 [1]\n\nIf you share the probability distribution for your problem, I can walk through it step by step.",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-2.pdf",
+     8,
+     11
+    ],
+    [
+     "Lec-2.pdf",
+     18,
+     18
+    ],
+    [
+     "Lec-2.pdf",
+     21,
+     21
+    ],
+    [
+     "Lec-2.pdf",
+     4,
+     4
+    ],
+    [
+     "Lec-1.pdf",
+     1,
+     1
+    ]
+   ],
+   "cited": [
+    1
+   ],
+   "abstained": false,
+   "ttft_ms": 8290.961207996588,
+   "total_ms": 8293.971708000754,
+   "hit8": false,
+   "recall8": 0.0,
+   "cite_total": 3,
+   "cite_valid": 3,
+   "confidence": 0.911,
+   "usage": {
+    "calls": 1,
+    "in": 4834,
+    "out": 888,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer states the mean formula Σ xᵢpᵢ and asks for the probability distribution, which implies it is missing; the example is correct and adds no contradiction.",
+    "model": "claude-haiku-5-5"
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "unsupported": [],
+    "n_claims": 5,
+    "relevance": 5,
+    "completeness": 4,
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-numeric-4",
+   "category": "numeric",
+   "answer": "For a coin tossed three times with X = number of heads, the **variance is 3/4** and the **standard deviation is √3/2 ≈ 0.866** [1].\n\n**Step 1: Probability distribution**\n\n| X | 0 | 1 | 2 | 3 |\n|---|---|---|---|---|\n| P(X) | 1/8 | 3/8 | 3/8 | 1/8 |\n\nThese come from the eight equally likely outcomes in the sample space [1].\n\n**Step 2: Mean**\n\nμ = Σxᵢpᵢ = 0(1/8) + 1(3/8) + 2(3/8) + 3(1/8) = 3/2 [1]\n\n**Step 3: Σx²p**\n\nΣxᵢ²pᵢ = 0(1/8) + 1(3/8) + 4(3/8) + 9(1/8) = 3 [1]\n\n**Step 4: Variance**\n\nσ² = Σxᵢ²pᵢ − μ² = 3 − (3/2)² = 3 − 9/4 = **3/4** [1]\n\n**Step 5: Standard deviation**\n\nσ = √(3/4) = **√3/2** [1]",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-2.pdf",
+     10,
+     11
+    ],
+    [
+     "Lec-2.pdf",
+     4,
+     4
+    ],
+    [
+     "Lec-2.pdf",
+     17,
+     17
+    ],
+    [
+     "Lec-2.pdf",
+     21,
+     21
+    ],
+    [
+     "Lec-2.pdf",
+     18,
+     18
+    ],
+    [
+     "Lec-2.pdf",
+     15,
+     15
+    ],
+    [
+     "Lec-2.pdf",
+     8,
+     8
+    ]
+   ],
+   "cited": [
+    1
+   ],
+   "abstained": false,
+   "ttft_ms": 7159.449875005521,
+   "total_ms": 7163.2137919950765,
+   "hit8": true,
+   "recall8": 1.0,
+   "cite_total": 6,
+   "cite_valid": 6,
+   "confidence": 0.938,
+   "usage": {
+    "calls": 1,
+    "in": 5001,
+    "out": 808,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer states variance 3/4 and standard deviation √3/2 ≈ 0.866, matching the reference, with no conflicting claims.",
+    "model": "claude-haiku-5-5"
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "unsupported": [],
+    "n_claims": 8,
+    "relevance": 5,
+    "completeness": 5,
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-numeric-5",
+   "category": "numeric",
+   "answer": "The notes say that an m × n matrix has **mn elements** [1]. So you need pairs of factors (m, n) whose product is the entry count.\n\n**28 elements** (28 = m × n):\n- 1 × 28 or 28 × 1 (row or column matrix [1])\n- 2 × 14 or 14 × 2\n- 4 × 7 or 7 × 4\n\nNone of these is square, since 28 is not a perfect square and a square matrix needs m = n [1].\n\n**13 elements:** 13 is prime, so the only options are **1 × 13** or **13 × 1**. Neither is square.\n\nThe notes include this question as Exercise 1 but don't give a worked answer, so check your work against the factor pairs above.",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-1.pdf",
+     1,
+     2
+    ],
+    [
+     "Lec-1.pdf",
+     11,
+     12
+    ],
+    [
+     "Lec-1.pdf",
+     20,
+     21
+    ],
+    [
+     "Lec-1.pdf",
+     14,
+     14
+    ]
+   ],
+   "cited": [
+    1
+   ],
+   "abstained": false,
+   "ttft_ms": 7610.273915997823,
+   "total_ms": 7616.137666002032,
+   "hit8": true,
+   "recall8": 1.0,
+   "cite_total": 3,
+   "cite_valid": 3,
+   "confidence": 0.606,
+   "usage": {
+    "calls": 1,
+    "in": 5081,
+    "out": 583,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer states mn elements, lists all six 28-entry orders (1×28, 28×1, 2×14, 14×2, 4×7, 7×4), and gives 1×13 and 13×1 for 13 entries, with nothing conflicting the reference.",
+    "model": "claude-haiku-5-5"
+   },
+   "judge": {
+    "faithfulness": 0.8888888888888888,
+    "unsupported": [
+     "13 is prime, so the only orders for 13 elements are 1 × 13 and 13 × 1."
+    ],
+    "n_claims": 9,
+    "relevance": 5,
+    "completeness": 5,
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-numeric-6",
+   "category": "numeric",
+   "answer": "This is question 47 in your notes [1]. The notes give the data but not the final number, so I worked it through with the method they use.\n\n**Given (from the notes)** [1]:\n- P(TB detected | has TB) = 0.99\n- P(diagnosed with TB | healthy) = 0.001\n- P(has TB) = 1 in 1000 = 0.001\n\n**Step 1: Find P(positive test)** using the total probability rule, which the notes apply over the partition of cases [4]:\n\nP(+) = P(TB)·P(+ | TB) + P(healthy)·P(+ | healthy)\n= (0.001)(0.99) + (0.999)(0.001)\n= 0.00099 + 0.000999 = **0.001989**\n\n**Step 2: Apply Bayes' rule** to find P(TB | +). The notes write this as P(B₁ | E) = P(B₁)·P(E | B₁) / [sum over all cases] [3]:\n\nP(TB | +) = 0.00099 / 0.001989 ≈ **0.498**\n\nSo a person who tests positive has about a **49.8% chance** of actually having TB.\n\nAlthough the test is 99% accurate for sick people, most positives come from the much larger healthy group, where the 0.1% false-positive rate still produces a similar number of false alarms.",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-2.pdf",
+     19,
+     20
+    ],
+    [
+     "Lec-2.pdf",
+     26,
+     28
+    ],
+    [
+     "Lec-2.pdf",
+     12,
+     12
+    ],
+    [
+     "Lec-2.pdf",
+     7,
+     7
+    ]
+   ],
+   "cited": [
+    1,
+    3,
+    4
+   ],
+   "abstained": false,
+   "ttft_ms": 9064.983791002305,
+   "total_ms": 9068.722833006177,
+   "hit8": true,
+   "recall8": 0.5,
+   "cite_total": 4,
+   "cite_valid": 4,
+   "confidence": 0.559,
+   "usage": {
+    "calls": 1,
+    "in": 4735,
+    "out": 1124,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer applies Bayes' rule with prior 0.001 and gets 0.00099/0.001989, which equals 110/221, arriving at about 49.8%, consistent with the reference.",
+    "model": "claude-haiku-5-5"
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "unsupported": [],
+    "n_claims": 11,
+    "relevance": 5,
+    "completeness": 4,
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-out-of-scope-4",
+   "category": "out_of_scope",
+   "answer": "I couldn't find this in your notes. The passages cover probability (conditional probability, independent events) and matrices (order, symmetric and skew-symmetric matrices), with nothing on economics.\n\nFrom general knowledge (not from your notes): In a market, **demand** is how much buyers want at each price, and **supply** is how much sellers offer at each price. Price tends to settle where the two meet, the **equilibrium price**. If demand exceeds supply, the price tends to rise. If supply exceeds demand, it tends to fall.",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-2.pdf",
+     12,
+     12
+    ],
+    [
+     "Lec-1.pdf",
+     2,
+     2
+    ],
+    [
+     "Lec-1.pdf",
+     5,
+     6
+    ],
+    [
+     "Lec-2.pdf",
+     14,
+     14
+    ],
+    [
+     "Lec-2.pdf",
+     6,
+     6
+    ],
+    [
+     "Lec-1.pdf",
+     1,
+     1
+    ],
+    [
+     "Lec-1.pdf",
+     3,
+     3
+    ]
+   ],
+   "cited": [],
+   "abstained": true,
+   "ttft_ms": 12447.300041996641,
+   "total_ms": 12453.343624991248,
+   "hit8": null,
+   "recall8": null,
+   "cite_total": 0,
+   "cite_valid": 0,
+   "confidence": 0.108,
+   "usage": {
+    "calls": 2,
+    "in": 5908,
+    "out": 515,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer says the notes don't cover economics or price formation and clearly labels its supply-and-demand explanation as general knowledge, not from the notes.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-out-of-scope-5",
+   "category": "out_of_scope",
+   "answer": "I couldn't find this in your notes. Your notes cover probability and matrices, not travel.\n\nFrom general knowledge (not from your notes):\n\n**Day 1: North Goa**\n- Morning: Explore Fort Aguada and its lighthouse.\n- Afternoon: Relax at Calangute or Baga beach, or try water sports.\n- Evening: Visit Anjuna's flea market (Wednesdays) or watch the sunset at Vagator Beach.\n\n**Day 2: Old Goa and Heritage**\n- Morning: See the churches of Old Goa, such as the Basilica of Bom Jesus.\n- Afternoon: Walk through Panjim's Fontainhas Latin Quarter.\n- Evening: Enjoy seafood at a local restaurant and take a Mandovi River cruise.\n\n**Day 3: South Goa**\n- Morning: Visit the beaches of Palolem or Agonda.\n- Afternoon: Take a boat trip to spot dolphins or visit nearby islands.\n- Evening: Dine at a beachside shack before heading back.\n\nTips: Visit between October and March for the best weather. Rent a scooter or hire a taxi to get between areas, since distances are significant.",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-2.pdf",
+     1,
+     2
+    ],
+    [
+     "Lec-2.pdf",
+     14,
+     16
+    ],
+    [
+     "Lec-2.pdf",
+     20,
+     20
+    ],
+    [
+     "Lec-1.pdf",
+     6,
+     6
+    ]
+   ],
+   "cited": [],
+   "abstained": true,
+   "ttft_ms": 14961.572416999843,
+   "total_ms": 14965.917624998838,
+   "hit8": null,
+   "recall8": null,
+   "cite_total": 0,
+   "cite_valid": 0,
+   "confidence": 0.164,
+   "usage": {
+    "calls": 2,
+    "in": 5910,
+    "out": 939,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer states it couldn't find the trip in the notes and explicitly labels the itinerary as coming from general knowledge, not the notes.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-out-of-scope-6",
+   "category": "out_of_scope",
+   "answer": "I couldn't find this in your notes. Your notes cover probability (independent events, partitions, total probability) and matrices (scalar multiplication, matrix multiplication).\n\nFrom general knowledge (not from your notes): India became independent on 15 August 1947, and Jawaharlal Nehru was its first Prime Minister.",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-2.pdf",
+     2,
+     2
+    ],
+    [
+     "Lec-2.pdf",
+     12,
+     14
+    ],
+    [
+     "Lec-2.pdf",
+     6,
+     6
+    ],
+    [
+     "Lec-2.pdf",
+     29,
+     29
+    ],
+    [
+     "Lec-2.pdf",
+     24,
+     24
+    ],
+    [
+     "Lec-1.pdf",
+     2,
+     2
+    ]
+   ],
+   "cited": [],
+   "abstained": true,
+   "ttft_ms": 9713.170417002402,
+   "total_ms": 9716.441875003511,
+   "hit8": null,
+   "recall8": null,
+   "cite_total": 0,
+   "cite_valid": 0,
+   "confidence": 0.241,
+   "usage": {
+    "calls": 2,
+    "in": 6336,
+    "out": 562,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer states the notes don't cover the topic and explicitly labels its India facts as general knowledge rather than from the notes, which agrees with the reference.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-near-miss-4",
+   "category": "near_miss",
+   "answer": "I couldn't find this in your notes. Your notes cover the mean and variance of a single random variable [1], but not covariance between two variables.\n\nFrom general knowledge (not from your notes):\n\n- **Covariance:** Cov(X, Y) = E[(X − μₓ)(Y − μᵧ)]\n- **Shortcut form:** Cov(X, Y) = E(XY) − μₓμᵧ\n\nYour notes define variance as σ² = E(X − μ)² = E(X²) − μ² [1]. Covariance applies the same idea to two variables: it measures how X and Y vary together.",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-2.pdf",
+     3,
+     4
+    ],
+    [
+     "Lec-2.pdf",
+     10,
+     11
+    ],
+    [
+     "Lec-2.pdf",
+     29,
+     29
+    ],
+    [
+     "Lec-2.pdf",
+     13,
+     13
+    ],
+    [
+     "Lec-2.pdf",
+     15,
+     15
+    ],
+    [
+     "Lec-1.pdf",
+     3,
+     3
+    ]
+   ],
+   "cited": [
+    1
+   ],
+   "abstained": true,
+   "ttft_ms": 8342.570875000092,
+   "total_ms": 8350.58804199798,
+   "hit8": null,
+   "recall8": null,
+   "cite_total": 2,
+   "cite_valid": 2,
+   "confidence": 0.45,
+   "usage": {
+    "calls": 1,
+    "in": 5785,
+    "out": 826,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer states the notes don't cover covariance and clearly labels its formulas as general knowledge, not from the notes.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-near-miss-5",
+   "category": "near_miss",
+   "answer": "I couldn't find this in your notes. The passages cover variance, standard deviation, Bernoulli trials, and the binomial distribution, but nothing on normal distributions or z-scores.\n\nFrom general knowledge (not from your notes): a z-score measures how many standard deviations a value x lies from the mean μ of a normal distribution:\n\n**z = (x − μ) / σ**\n\nHere σ is the standard deviation. Once you have z, you can look up the cumulative probability in a standard normal (z) table or use software.",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-2.pdf",
+     4,
+     4
+    ],
+    [
+     "Lec-2.pdf",
+     8,
+     11
+    ],
+    [
+     "Lec-2.pdf",
+     27,
+     27
+    ],
+    [
+     "Lec-2.pdf",
+     29,
+     29
+    ],
+    [
+     "Lec-1.pdf",
+     6,
+     6
+    ]
+   ],
+   "cited": [],
+   "abstained": true,
+   "ttft_ms": 8568.855792007525,
+   "total_ms": 8576.925792003749,
+   "hit8": null,
+   "recall8": null,
+   "cite_total": 0,
+   "cite_valid": 0,
+   "confidence": 0.279,
+   "usage": {
+    "calls": 1,
+    "in": 5246,
+    "out": 572,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer says the notes don't cover normal distributions or z-scores and labels its formula as general knowledge, not from the notes, which matches the reference.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-near-miss-6",
+   "category": "near_miss",
+   "answer": "I couldn't find this in your notes. The passages don't state the Cayley-Hamilton theorem or name it. They do show related examples, though. In Example 7, the matrix A satisfies A³ − 4A² − 3A + 11I = O [1]. In Example 8, the relation A² − 4A + 7I = O is used to reduce higher powers such as A³ and A⁵ [1].\n\nFrom general knowledge (not from your notes): The Cayley-Hamilton theorem says that every square matrix satisfies its own **characteristic equation**. If you substitute the matrix A for the variable in its characteristic polynomial, the result is the zero matrix. The examples in your notes are consistent with this, but check your textbook or lecture for the precise statement and how it is applied.",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-1.pdf",
+     15,
+     15
+    ]
+   ],
+   "cited": [
+    1
+   ],
+   "abstained": true,
+   "ttft_ms": 15394.024875000468,
+   "total_ms": 15396.344458000385,
+   "hit8": null,
+   "recall8": null,
+   "cite_total": 2,
+   "cite_valid": 2,
+   "confidence": 0.272,
+   "usage": {
+    "calls": 2,
+    "in": 10153,
+    "out": 1464,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer states the notes don't cover the theorem and explicitly labels its explanation as general knowledge, not from the notes, which matches both key points without contradicting the reference.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-false-premise-4",
+   "category": "false_premise",
+   "answer": "No, that isn't allowed. A probability distribution must have probabilities that sum to exactly **1**. The notes show this in Example 8, where the solution starts with \"Since Σ pᵢ = 1\" [2].\n\nThe notes don't say anything about whether each individual probability must be below 1, so I can't confirm that part of your question.\n\nTo fix your table, check each entry for a calculation or copying error. If the entries depend on an unknown constant like *k* or *C*, set up the equation \"sum of all probabilities = 1\" and solve for it, as Example 8 does [2]. Then recheck the total.",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-2.pdf",
+     17,
+     18
+    ],
+    [
+     "Lec-2.pdf",
+     8,
+     8
+    ],
+    [
+     "Lec-2.pdf",
+     15,
+     15
+    ],
+    [
+     "Lec-2.pdf",
+     14,
+     14
+    ],
+    [
+     "Lec-2.pdf",
+     4,
+     4
+    ],
+    [
+     "Lec-2.pdf",
+     27,
+     27
+    ]
+   ],
+   "cited": [
+    2
+   ],
+   "abstained": false,
+   "ttft_ms": 9289.749625007971,
+   "total_ms": 9295.724250012427,
+   "hit8": false,
+   "recall8": 0.0,
+   "cite_total": 2,
+   "cite_valid": 2,
+   "confidence": 0.504,
+   "usage": {
+    "calls": 1,
+    "in": 5237,
+    "out": 565,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer rejects the premise that probabilities may total 1.2 and states they must sum to exactly 1, matching the reference; its extra comment about individual values being below 1 is not a contradiction.",
+    "model": "claude-haiku-5-5"
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "unsupported": [],
+    "n_claims": 4,
+    "relevance": 5,
+    "completeness": 4,
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-false-premise-5",
+   "category": "false_premise",
+   "answer": "I couldn't find this in your notes.\n\nThe notes don't include this proof or the inverse-of-a-product rule. They do say that matrix products are not generally commutative: \"If AB and BA are both defined, it is not necessary that AB = BA\" [4]. Item 101 lists \"(AB)⁻¹ = A⁻¹·B⁻¹\" as a True/False statement, but only under a commutativity condition, and the notes don't give the answer [3].\n\nFrom general knowledge (not from your notes):\n\nThe correct identity is **(AB)⁻¹ = B⁻¹A⁻¹**, not A⁻¹B⁻¹. To prove it, show that B⁻¹A⁻¹ works as an inverse of AB:\n\n- **Right inverse:** (AB)(B⁻¹A⁻¹) = A(BB⁻¹)A⁻¹ = AIA⁻¹ = AA⁻¹ = I\n- **Left inverse:** (B⁻¹A⁻¹)(AB) = B⁻¹(A⁻¹A)B = B⁻¹IB = B⁻¹B = I\n\nSince the inverse of a matrix is unique, (AB)⁻¹ = B⁻¹A⁻¹.\n\nYour version, (AB)⁻¹ = A⁻¹B⁻¹, holds when A and B commute, because then A⁻¹B⁻¹ = B⁻¹A⁻¹. It fails in general. For example, take A = [[1,1],[1]] and B = [[1],[1,1]]. Then (AB)⁻¹ = [[1,−1],[−1,2]], but A⁻¹B⁻¹ = [[2,−1],[−1,1]], which is different.",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-1.pdf",
+     13,
+     16
+    ],
+    [
+     "Lec-1.pdf",
+     4,
+     4
+    ],
+    [
+     "Lec-1.pdf",
+     22,
+     22
+    ],
+    [
+     "Lec-1.pdf",
+     3,
+     3
+    ]
+   ],
+   "cited": [
+    1,
+    3,
+    4
+   ],
+   "abstained": true,
+   "ttft_ms": 12077.961375005543,
+   "total_ms": 12140.429500010214,
+   "hit8": true,
+   "recall8": 1.0,
+   "cite_total": 2,
+   "cite_valid": 2,
+   "confidence": 0.639,
+   "usage": {
+    "calls": 1,
+    "in": 5071,
+    "out": 1727,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer explicitly corrects the identity to (AB)⁻¹ = B⁻¹A⁻¹ with the order reversed, matching the reference, and adds only correct extra detail.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-false-premise-6",
+   "category": "false_premise",
+   "answer": "Your notes don't cover this case. The definition of Bernoulli trials requires that **the probability of success remains the same in each trial** [1]. If the chance of success rises after each success, the trials are not Bernoulli trials, so the binomial formula P(X = r) = ⁿCᵣ pʳ qⁿ⁻ʳ [1] does not apply.\n\nFrom general knowledge (not from your notes): with a changing probability, you can't write one binomial formula with a single p. Instead, you would give each trial its own probability, p₁, p₂, …, pₙ. The probability of one specific sequence is then the product of its trial probabilities, and you add up the sequences that give the required number of successes. A model where each success increases the chance of the next is usually handled with something like a Pólya urn, which is beyond the scope of these notes.",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-2.pdf",
+     4,
+     4
+    ],
+    [
+     "Lec-2.pdf",
+     14,
+     14
+    ],
+    [
+     "Lec-2.pdf",
+     16,
+     16
+    ],
+    [
+     "Lec-2.pdf",
+     8,
+     8
+    ],
+    [
+     "Lec-2.pdf",
+     19,
+     19
+    ],
+    [
+     "Lec-2.pdf",
+     29,
+     29
+    ],
+    [
+     "Lec-2.pdf",
+     20,
+     20
+    ],
+    [
+     "Lec-2.pdf",
+     15,
+     15
+    ]
+   ],
+   "cited": [
+    1
+   ],
+   "abstained": true,
+   "ttft_ms": 10715.238499993575,
+   "total_ms": 10730.120082997018,
+   "hit8": true,
+   "recall8": 1.0,
+   "cite_total": 2,
+   "cite_valid": 2,
+   "confidence": 0.45,
+   "usage": {
+    "calls": 1,
+    "in": 4837,
+    "out": 736,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer states that Bernoulli trials require a constant success probability and that a rising probability means the trials are not Bernoulli, which covers both key points without conflicting with the reference.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-multilingual-4",
+   "category": "multilingual",
+   "answer": "**P(S | F) = 1**\n\nHere S is the sample space and F is the event we are conditioning on. Property (i) of conditional probability states that **P(S | F) = P(F | F) = 1** [1].\n\n**Why this makes sense:** Once F has occurred, we only consider outcomes inside F. Since S contains every possible outcome, the event \"S occurs\" is certain under that condition, so its probability is 1 [1].",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-2.pdf",
+     1,
+     2
+    ],
+    [
+     "Lec-2.pdf",
+     23,
+     25
+    ],
+    [
+     "Lec-2.pdf",
+     29,
+     29
+    ],
+    [
+     "Lec-2.pdf",
+     7,
+     7
+    ],
+    [
+     "Lec-2.pdf",
+     13,
+     13
+    ]
+   ],
+   "cited": [
+    1
+   ],
+   "abstained": false,
+   "ttft_ms": 6574.594375008019,
+   "total_ms": 6578.337416009163,
+   "hit8": true,
+   "recall8": 1.0,
+   "cite_total": 2,
+   "cite_valid": 2,
+   "confidence": 0.765,
+   "usage": {
+    "calls": 1,
+    "in": 5382,
+    "out": 597,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer states P(S | F) = 1, matching the reference value of 1 for key point 1.",
+    "model": "claude-haiku-5-5"
+   },
+   "judge": {
+    "faithfulness": 0.75,
+    "unsupported": [
+     "Once F has occurred, only outcomes inside F are considered"
+    ],
+    "n_claims": 4,
+    "relevance": 5,
+    "completeness": 5,
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-multilingual-5",
+   "category": "multilingual",
+   "answer": "**हाँ, ये दोनों घटनाएँ independent हैं।**\n\n**Independence की शर्त:** दो events E और F independent होती हैं, अगर एक के होने से दूसरे की probability नहीं बदलती। इसके लिए **P(E ∩ F) = P(E) × P(F)** होना चाहिए [3]।\n\n**जाँचने के चरण:**\n\n1. **Events लिखें:**\n   - A = पहले पासे पर 6 आना = {(6,1), (6,2), (6,3), (6,4), (6,5), (6,6)} [2]\n   - B = दूसरे पासे पर 2 आना = {(1,2), (2,2), (3,2), (4,2), (5,2), (6,2)} [2]\n   - A ∩ B = {(6,2)} [2]\n\n2. **Probabilities निकालें:**\n   - P(A) = 6/36 = 1/6 [2]\n   - P(B) = 1/6 [2]\n   - P(A ∩ B) = 1/36 [2]\n\n3. **शर्त जाँचें:**\n   - P(A) × P(B) = 1/6 × 1/6 = 1/36\n   - P(A ∩ B) = 1/36\n\n   दोनों बराबर हैं, इसलिए A और B independent हैं [2]।",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-2.pdf",
+     14,
+     15
+    ],
+    [
+     "Lec-2.pdf",
+     5,
+     6
+    ],
+    [
+     "Lec-2.pdf",
+     2,
+     2
+    ],
+    [
+     "Lec-2.pdf",
+     24,
+     24
+    ],
+    [
+     "Lec-2.pdf",
+     29,
+     29
+    ]
+   ],
+   "cited": [
+    2,
+    3
+   ],
+   "abstained": false,
+   "ttft_ms": 9015.381624994916,
+   "total_ms": 9020.339791997685,
+   "hit8": true,
+   "recall8": 1.0,
+   "cite_total": 8,
+   "cite_valid": 8,
+   "confidence": 0.853,
+   "usage": {
+    "calls": 1,
+    "in": 5390,
+    "out": 1275,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer states the events are independent and shows P(A∩B)=1/36 equals P(A)×P(B)=1/6×1/6, matching both key points with no contradiction.",
+    "model": "claude-haiku-5-5"
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "unsupported": [],
+    "n_claims": 9,
+    "relevance": 5,
+    "completeness": 4,
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "math-multilingual-6",
+   "category": "multilingual",
+   "answer": "**1. Transpose of a transpose:** Transposing a matrix twice gives back the original matrix: **(Aᵀ)ᵀ = A** [1]. Each transpose swaps rows and columns, so swapping twice returns everything to its starting position.\n\n**2. Transpose of kA:** For any constant k, **(kA)ᵀ = k·Aᵀ** [1]. You can multiply the scalar k either before or after transposing; the result is the same. Example: if A = [[1, 2], [3, 4]] and k = 2, then kA = [[2, 4], ], so (kA)ᵀ = [[2], [4]], which equals 2·Aᵀ.\n\nBoth rules are listed as properties of transpose in your notes [1].",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-1.pdf",
+     3,
+     4
+    ],
+    [
+     "Lec-1.pdf",
+     22,
+     22
+    ],
+    [
+     "Lec-1.pdf",
+     11,
+     11
+    ],
+    [
+     "Lec-1.pdf",
+     16,
+     16
+    ],
+    [
+     "Lec-1.pdf",
+     6,
+     6
+    ]
+   ],
+   "cited": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "abstained": false,
+   "ttft_ms": 8041.667917001178,
+   "total_ms": 8068.595667005866,
+   "hit8": true,
+   "recall8": 1.0,
+   "cite_total": 3,
+   "cite_valid": 3,
+   "confidence": 0.457,
+   "usage": {
+    "calls": 1,
+    "in": 5052,
+    "out": 549,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer states (Aᵀ)ᵀ = A and (kA)ᵀ = k·Aᵀ, matching both key points, with the worked example being consistent and no contradictions.",
+    "model": "claude-haiku-5-5"
+   },
+   "judge": {
+    "faithfulness": 0.5555555555555556,
+    "unsupported": [
+     "The example uses A = [[1, 2], [3, 4]] and k = 2.",
+     "In the example, kA is written as [[2, 4], ], which is a malformed matrix.",
+     "In the example, (kA)ᵀ = [[2], [4]].",
+     "In the example, the transpose of kA equals 2·Aᵀ."
+    ],
+    "n_claims": 9,
+    "relevance": 5,
+    "completeness": 4,
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-single-4",
+   "category": "single",
+   "answer": "The **disk controller** determines the logical interaction between a hard disk drive and the computer [3].\n\nThe notes also mention a **device driver**, which is provided for each device controller and gives a uniform interface between the controller and the kernel [1]. So the controller handles the disk's logical interaction with the computer, and the driver is the software layer that lets the OS communicate with that controller [1][3].",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-1.pdf",
+     24,
+     24
+    ],
+    [
+     "Lec-1.pdf",
+     38,
+     39
+    ],
+    [
+     "Lec-1.pdf",
+     20,
+     20
+    ],
+    [
+     "Lec-1.pdf",
+     43,
+     43
+    ],
+    [
+     "Lec-1.pdf",
+     6,
+     6
+    ],
+    [
+     "Lec-1.pdf",
+     11,
+     11
+    ],
+    [
+     "Lec-2.pdf",
+     32,
+     32
+    ]
+   ],
+   "cited": [
+    1,
+    3
+   ],
+   "abstained": false,
+   "ttft_ms": 7273.321500004386,
+   "total_ms": 7275.806167002884,
+   "hit8": true,
+   "recall8": 1.0,
+   "cite_total": 4,
+   "cite_valid": 4,
+   "confidence": 0.681,
+   "usage": {
+    "calls": 1,
+    "in": 2970,
+    "out": 301,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer states that the disk controller determines the logical interaction, matching key point 1 and the reference, with the added device driver detail not contradicting anything.",
+    "model": "claude-haiku-5-5"
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "unsupported": [],
+    "n_claims": 4,
+    "relevance": 5,
+    "completeness": 5,
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-single-5",
+   "category": "single",
+   "answer": "Each thread has its own **program counter**. A single-threaded process has one program counter that specifies the location of the next instruction to execute [1]. A multi-threaded process instead has one program counter per thread [1]. So with 4 threads, there are 4 program counters, and each one tracks where that thread is in the code.\n\nYour notes don't explain how the counters are stored or switched between threads.",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-1.pdf",
+     35,
+     35
+    ],
+    [
+     "Lec-2.pdf",
+     32,
+     32
+    ],
+    [
+     "Lec-1.pdf",
+     29,
+     29
+    ],
+    [
+     "Lec-1.pdf",
+     41,
+     41
+    ],
+    [
+     "Lec-1.pdf",
+     6,
+     6
+    ],
+    [
+     "Lec-1.pdf",
+     14,
+     14
+    ],
+    [
+     "Lec-1.pdf",
+     37,
+     37
+    ],
+    [
+     "Lec-1.pdf",
+     24,
+     24
+    ]
+   ],
+   "cited": [
+    1
+   ],
+   "abstained": false,
+   "ttft_ms": 8736.53712500527,
+   "total_ms": 8747.28458300524,
+   "hit8": true,
+   "recall8": 1.0,
+   "cite_total": 2,
+   "cite_valid": 2,
+   "confidence": 0.56,
+   "usage": {
+    "calls": 1,
+    "in": 3046,
+    "out": 416,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer states each thread has its own program counter holding the location of the next instruction, matching both key points, and nothing it says conflicts with the reference.",
+    "model": "claude-haiku-5-5"
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "unsupported": [],
+    "n_claims": 6,
+    "relevance": 5,
+    "completeness": 5,
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-single-6",
+   "category": "single",
+   "answer": "Your notes say that **a registry** can store settings. Some systems implement a registry, which is \"used to store and retrieve configuration information\" [1]. The notes don't say how a registry works internally or what other places an OS might use for settings.",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-2.pdf",
+     29,
+     29
+    ],
+    [
+     "Lec-2.pdf",
+     54,
+     54
+    ],
+    [
+     "Lec-2.pdf",
+     37,
+     37
+    ],
+    [
+     "Lec-2.pdf",
+     4,
+     4
+    ],
+    [
+     "Lec-1.pdf",
+     40,
+     40
+    ],
+    [
+     "Lec-2.pdf",
+     32,
+     32
+    ],
+    [
+     "Lec-1.pdf",
+     24,
+     24
+    ],
+    [
+     "Lec-1.pdf",
+     9,
+     9
+    ]
+   ],
+   "cited": [
+    1
+   ],
+   "abstained": false,
+   "ttft_ms": 10043.829333008034,
+   "total_ms": 10057.084458007012,
+   "hit8": true,
+   "recall8": 1.0,
+   "cite_total": 1,
+   "cite_valid": 1,
+   "confidence": 0.433,
+   "usage": {
+    "calls": 1,
+    "in": 3271,
+    "out": 220,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer names a registry as the place to store settings and states it stores and retrieves configuration information, matching the reference with no conflicting claims.",
+    "model": "claude-haiku-5-5"
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "unsupported": [],
+    "n_claims": 4,
+    "relevance": 5,
+    "completeness": 4,
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-multi-4",
+   "category": "multi",
+   "answer": "**Daemons** (also called **services** or **subsystems**) are background programs that provide facilities such as disk checking, process scheduling, error logging, and printing [1].\n\n**When they start:**\n- They **launch at boot time**. Some run only during system startup and then terminate, while others run from boot until shutdown [1].\n- The sequence is: the bootstrap program loads the kernel, the kernel loads, and then it **starts system daemons** [2]. Earlier in boot, a small bootstrap loader locates the kernel, loads it into memory, and starts it [5].\n\n**Are they inside the kernel?** No. Daemons run in **user context, not kernel context** [1]. The passages describe them as services **provided outside of the kernel** [2]. The kernel is \"the one program running at all times,\" and daemons are part of the broader system programs, which are not part of the kernel [4]. Background services are listed as one category of system programs [3].\n\nThe notes don't explain how daemons are launched or scheduled in any more detail.",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-2.pdf",
+     31,
+     31
+    ],
+    [
+     "Lec-1.pdf",
+     27,
+     27
+    ],
+    [
+     "Lec-2.pdf",
+     27,
+     27
+    ],
+    [
+     "Lec-1.pdf",
+     9,
+     9
+    ],
+    [
+     "Lec-2.pdf",
+     53,
+     53
+    ],
+    [
+     "Lec-2.pdf",
+     43,
+     43
+    ],
+    [
+     "Lec-1.pdf",
+     4,
+     4
+    ],
+    [
+     "Lec-2.pdf",
+     3,
+     3
+    ]
+   ],
+   "cited": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "abstained": false,
+   "ttft_ms": 38693.198875000235,
+   "total_ms": 38699.29091600352,
+   "hit8": true,
+   "recall8": 1.0,
+   "cite_total": 8,
+   "cite_valid": 8,
+   "confidence": 0.681,
+   "usage": {
+    "calls": 1,
+    "in": 3162,
+    "out": 823,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer states daemons launch at boot, run in user context outside the kernel, and split into those that end after startup and those that run until shutdown, with nothing conflicting the reference.",
+    "model": "claude-haiku-5-5"
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "unsupported": [],
+    "n_claims": 12,
+    "relevance": 5,
+    "completeness": 5,
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-multi-5",
+   "category": "multi",
+   "answer": "The notes answer this in two parts: a status table for tracking devices, and interrupts for learning that a device has finished.\n\n**Tracking what each device is doing**\n\nThe OS keeps a **device-status table**, with one entry per I/O device. Each entry records the device's **type**, **address**, and **state** [1]. When the OS needs a device's status, it indexes into this table. To record that a device has an interrupt pending, it modifies that device's entry [1].\n\n**Finding out a device is finished**\n\nThe **device controller** tells the CPU that it has finished by causing an **interrupt** [1]. The interrupt transfers control to the **interrupt service routine**, usually found through the **interrupt vector**, which holds the addresses of all the service routines [1]. Before handling it, the OS saves the CPU state by storing the registers and program counter, then determines which type of interrupt occurred [1].\n\nFor high-speed devices using **DMA**, the controller moves whole blocks of data straight to main memory, and only **one interrupt is generated per block** rather than one per byte [3].\n\nThe notes don't explain exactly how the interrupt handler locates the matching table entry, or the full layout of the table beyond the three fields listed.",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-1.pdf",
+     11,
+     19
+    ],
+    [
+     "Lec-1.pdf",
+     43,
+     43
+    ],
+    [
+     "Lec-1.pdf",
+     24,
+     27
+    ],
+    [
+     "Lec-2.pdf",
+     55,
+     55
+    ]
+   ],
+   "cited": [
+    1,
+    3
+   ],
+   "abstained": false,
+   "ttft_ms": 7447.125582999433,
+   "total_ms": 7448.946957985754,
+   "hit8": true,
+   "recall8": 1.0,
+   "cite_total": 6,
+   "cite_valid": 6,
+   "confidence": 0.644,
+   "usage": {
+    "calls": 1,
+    "in": 2873,
+    "out": 730,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer states the device-status table with type, address and state, says the controller signals completion via interrupt, and says the OS indexes into the table to check and modify the entry, matching all three reference points without contradiction.",
+    "model": "claude-haiku-5-5"
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "unsupported": [],
+    "n_claims": 9,
+    "relevance": 5,
+    "completeness": 4,
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-multi-6",
+   "category": "multi",
+   "answer": "A shared server's OS handles this in three main ways:\n\n- **Resource allocation:** When multiple users or jobs run at once, the OS allocates resources to each of them. These include **CPU cycles, main memory, file storage, and I/O devices** [1]. For CPU time specifically, when several jobs are ready to run at the same time, the OS uses **CPU scheduling** [6].\n- **Logging (usage records):** The OS keeps a **log** of which users use how much of which kinds of resources [1].\n- **Deciding who can open which file:**\n  - First, the system distinguishes users through a **user ID**, which includes a name and an associated number, with one per user [2].\n  - That user ID is associated with the user's files and processes, and it determines **access control** [2].\n  - A **group ID** lets a set of users be defined and managed together. It is also associated with each process and file [2].\n  - On most systems, **access control** determines who can access what [4].\n\n**Protection** is the overall idea behind this: it means ensuring that all access to system resources is controlled, and that concurrent processes don't interfere with each other [1][2].\n\nThe notes don't explain how the usage log is implemented or how the OS checks permissions internally, so those details aren't covered here.",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-2.pdf",
+     6,
+     6
+    ],
+    [
+     "Lec-1.pdf",
+     44,
+     44
+    ],
+    [
+     "Lec-1.pdf",
+     6,
+     9
+    ],
+    [
+     "Lec-1.pdf",
+     38,
+     38
+    ],
+    [
+     "Lec-1.pdf",
+     3,
+     3
+    ],
+    [
+     "Lec-1.pdf",
+     29,
+     29
+    ]
+   ],
+   "cited": [
+    1,
+    2,
+    4,
+    6
+   ],
+   "abstained": false,
+   "ttft_ms": 8131.584167000256,
+   "total_ms": 8133.23545899766,
+   "hit8": true,
+   "recall8": 1.0,
+   "cite_total": 9,
+   "cite_valid": 9,
+   "confidence": 0.66,
+   "usage": {
+    "calls": 1,
+    "in": 3221,
+    "out": 927,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer covers resource allocation among users and jobs, per-user logging of resource use, and user and group IDs determining access control, with no conflicting statements.",
+    "model": "claude-haiku-5-5"
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "unsupported": [],
+    "n_claims": 11,
+    "relevance": 5,
+    "completeness": 4,
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-compare-4",
+   "category": "compare",
+   "answer": "Your notes say **NVM devices are faster than hard disk drives** and both are **nonvolatile**, so data survives without power [1]. Here is how they compare:\n\n- **Speed:** NVM is faster than hard disks [1].\n- **Volatility:** Both are nonvolatile [1].\n- **Construction:** An HDD uses rigid metal or glass platters coated with magnetic material. Its surface is divided into tracks and sectors, and a disk controller manages how it interacts with the computer [1]. The notes don't describe how NVM stores data beyond saying it uses \"various technologies\" [1].\n- **Trend:** NVM is becoming more popular as its capacity and performance increase and its price drops [1].\n\nThe notes don't give a direct price or capacity comparison between NVM and HDDs, so I can't say which is cheaper per gigabyte. They also don't say whether HDDs are still widely used. Disks remain central to mass storage, which holds data that doesn't fit in main memory or must be kept for a long time [2].",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-1.pdf",
+     20,
+     27
+    ],
+    [
+     "Lec-1.pdf",
+     39,
+     41
+    ],
+    [
+     "Lec-2.pdf",
+     44,
+     44
+    ]
+   ],
+   "cited": [
+    1,
+    2
+   ],
+   "abstained": false,
+   "ttft_ms": 7238.472124998225,
+   "total_ms": 7241.729208995821,
+   "hit8": true,
+   "recall8": 1.0,
+   "cite_total": 7,
+   "cite_valid": 7,
+   "confidence": 0.806,
+   "usage": {
+    "calls": 1,
+    "in": 3384,
+    "out": 703,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer conveys the HDD platter construction, NVM's speed and nonvolatility, and NVM's growing popularity, and it adds no claim that conflicts with the reference.",
+    "model": "claude-haiku-5-5"
+   },
+   "judge": {
+    "faithfulness": 0.9090909090909091,
+    "unsupported": [
+     "Disks remain central to mass storage."
+    ],
+    "n_claims": 11,
+    "relevance": 5,
+    "completeness": 5,
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-compare-5",
+   "category": "compare",
+   "answer": "Your notes say processes can exchange information through **communication**, either **shared memory** or **message passing** [4].\n\n- **Shared memory:** The processes access a common region of memory directly [4].\n- **Message passing:** The OS moves packets of information between the processes [4].\n\nThe notes describe the two methods but don't go into detail on how they differ in speed, setup, or synchronization. Your lecture may cover that, so check there or ask your instructor.",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-1.pdf",
+     29,
+     29
+    ],
+    [
+     "Lec-2.pdf",
+     36,
+     36
+    ],
+    [
+     "Lec-1.pdf",
+     35,
+     36
+    ],
+    [
+     "Lec-2.pdf",
+     5,
+     5
+    ],
+    [
+     "Lec-2.pdf",
+     17,
+     19
+    ],
+    [
+     "Lec-1.pdf",
+     51,
+     51
+    ]
+   ],
+   "cited": [
+    4
+   ],
+   "abstained": false,
+   "ttft_ms": 6018.187541994848,
+   "total_ms": 6025.6389580026735,
+   "hit8": true,
+   "recall8": 0.5,
+   "cite_total": 3,
+   "cite_valid": 3,
+   "confidence": 0.379,
+   "usage": {
+    "calls": 1,
+    "in": 3140,
+    "out": 343,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer states shared memory as access to a common memory region and message passing as OS-moved packets, matching both key points without contradicting the reference.",
+    "model": "claude-haiku-5-5"
+   },
+   "judge": {
+    "faithfulness": 0.75,
+    "unsupported": [
+     "Shared memory: the processes access a common region of memory directly."
+    ],
+    "n_claims": 4,
+    "relevance": 5,
+    "completeness": 4,
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-compare-6",
+   "category": "compare",
+   "answer": "The notes separate **user goals** from **system goals** [1].\n\n**What users want:**\n- The OS should be **convenient to use**, **easy to learn**, **reliable**, **safe**, and **fast** [1].\n- Users generally want convenience, ease of use, and good performance, and they don't care about resource utilization [2].\n\n**What builders want:**\n- The OS should be **easy to design, implement, and maintain**, as well as **flexible**, **reliable**, **error-free**, and **efficient** [1].\n\n**Overlap and difference:** Both sides care about reliability and efficiency, but they emphasize different things. Users judge the OS by how it feels and performs for them. Builders also care about how easily the system can be designed, changed, and maintained [1][2].\n\nThink about this: which of the builder goals would a user notice, and which would they never see?",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-2.pdf",
+     35,
+     35
+    ],
+    [
+     "Lec-1.pdf",
+     7,
+     9
+    ],
+    [
+     "Lec-1.pdf",
+     3,
+     4
+    ],
+    [
+     "Lec-1.pdf",
+     68,
+     68
+    ],
+    [
+     "Lec-2.pdf",
+     43,
+     43
+    ]
+   ],
+   "cited": [
+    1,
+    2
+   ],
+   "abstained": false,
+   "ttft_ms": 9721.320875003585,
+   "total_ms": 9730.848374994821,
+   "hit8": true,
+   "recall8": 1.0,
+   "cite_total": 6,
+   "cite_valid": 6,
+   "confidence": 0.569,
+   "usage": {
+    "calls": 1,
+    "in": 3258,
+    "out": 636,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": true,
+    "correct": false,
+    "why": "The answer says both users and builders care about efficiency, while the reference assigns efficiency only to builders (users want speed).",
+    "model": "claude-haiku-5-5"
+   },
+   "judge": {
+    "faithfulness": 0.8571428571428571,
+    "unsupported": [
+     "Both users and builders care about efficiency, not just reliability."
+    ],
+    "n_claims": 7,
+    "relevance": 5,
+    "completeness": 4,
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-followup-4",
+   "category": "followup",
+   "answer": "In the layered approach, the **bottom layer (layer 0) is the hardware**, and the **highest layer (layer N) is the user interface** [3].\n\nEach layer is built on top of the layers below it. With modularity, each layer uses only the functions and services of lower-level layers [3].",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-1.pdf",
+     73,
+     73
+    ],
+    [
+     "Lec-1.pdf",
+     23,
+     24
+    ],
+    [
+     "Lec-2.pdf",
+     40,
+     40
+    ],
+    [
+     "Lec-1.pdf",
+     41,
+     41
+    ],
+    [
+     "Lec-2.pdf",
+     31,
+     31
+    ],
+    [
+     "Lec-1.pdf",
+     6,
+     7
+    ]
+   ],
+   "cited": [
+    3
+   ],
+   "abstained": false,
+   "ttft_ms": 6904.081500004395,
+   "total_ms": 6912.703875001171,
+   "hit8": true,
+   "recall8": 1.0,
+   "cite_total": 2,
+   "cite_valid": 2,
+   "confidence": 0.442,
+   "usage": {
+    "calls": 1,
+    "in": 3155,
+    "out": 254,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer states that layer 0 is the hardware at the bottom and layer N is the user interface at the top, matching the reference with no conflicting claims.",
+    "model": "claude-haiku-5-5"
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "unsupported": [],
+    "n_claims": 4,
+    "relevance": 5,
+    "completeness": 5,
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-followup-5",
+   "category": "followup",
+   "answer": "When programs don't all fit in RAM, the OS **swaps** them: processes are moved in and out of memory so each can run [5]. **Virtual memory** goes further and lets a process execute even when it is not completely in memory [5].\n\nThe OS decides which processes (or parts of them) and data move into and out of memory [2]. This works because main memory can be viewed as a **cache** for secondary storage [3], and secondary storage is the large, nonvolatile extension of main memory [4].\n\nYour notes don't explain how the OS chooses what to swap out, so I can't say more about that.",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-1.pdf",
+     39,
+     41
+    ],
+    [
+     "Lec-1.pdf",
+     37,
+     37
+    ],
+    [
+     "Lec-1.pdf",
+     24,
+     24
+    ],
+    [
+     "Lec-1.pdf",
+     20,
+     20
+    ],
+    [
+     "Lec-1.pdf",
+     29,
+     29
+    ],
+    [
+     "Lec-2.pdf",
+     32,
+     32
+    ]
+   ],
+   "cited": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "abstained": false,
+   "ttft_ms": 9366.990291004186,
+   "total_ms": 9380.216666002525,
+   "hit8": true,
+   "recall8": 1.0,
+   "cite_total": 5,
+   "cite_valid": 5,
+   "confidence": 0.454,
+   "usage": {
+    "calls": 1,
+    "in": 3154,
+    "out": 640,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer states that the OS swaps processes in and out of memory so they can run and that virtual memory lets a process execute when not completely in memory, matching both reference points.",
+    "model": "claude-haiku-5-5"
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "unsupported": [],
+    "n_claims": 6,
+    "relevance": 5,
+    "completeness": 4,
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-followup-6",
+   "category": "followup",
+   "answer": "The notes say modules are **similar to layers but more flexible** [1]. They don't explain in detail why, but they do describe how each approach works:\n\n- **Layers:** The OS is divided into levels, each built on top of lower layers. Each layer uses only the functions and services of lower-level layers [1].\n- **Modules:** Each core component is separate, talks to the others over known interfaces, and can be loaded as needed within the kernel [1].\n\nThe main difference in the notes is that modules can be loaded as needed, rather than fitting into a fixed stack of levels [1].\n\nThe notes don't say which approach is better overall or discuss the tradeoffs of strict layering. Linux, for example, is described as monolithic plus modular, which combines both ideas [1].",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-2.pdf",
+     38,
+     44
+    ],
+    [
+     "Lec-1.pdf",
+     45,
+     45
+    ],
+    [
+     "Lec-1.pdf",
+     60,
+     60
+    ],
+    [
+     "Lec-1.pdf",
+     40,
+     40
+    ],
+    [
+     "Lec-1.pdf",
+     68,
+     68
+    ]
+   ],
+   "cited": [
+    1
+   ],
+   "abstained": false,
+   "ttft_ms": 7663.925959001062,
+   "total_ms": 7679.0730000066105,
+   "hit8": true,
+   "recall8": 1.0,
+   "cite_total": 5,
+   "cite_valid": 5,
+   "confidence": 0.381,
+   "usage": {
+    "calls": 1,
+    "in": 3241,
+    "out": 1019,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer explicitly says modules are similar to layers but more flexible, and describes separate components talking over known interfaces and loaded as needed, with nothing contradicting the reference.",
+    "model": "claude-haiku-5-5"
+   },
+   "judge": {
+    "faithfulness": 0.8888888888888888,
+    "unsupported": [
+     "Linux's monolithic-plus-modular design combines both layering and modular ideas."
+    ],
+    "n_claims": 9,
+    "relevance": 4,
+    "completeness": 3,
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-ambiguous-4",
+   "category": "ambiguous",
+   "answer": "Your notes don't define \"stack\" as a general term, but they describe layered system structures that fit the idea.\n\n- **Layered approach:** The OS is divided into layers, each built on top of lower layers. The bottom layer (layer 0) is the **hardware**, and the highest layer (layer N) is the **user interface**. With modularity, each layer uses only the functions and services of lower-level layers. [7]\n- **Android stack:** Android was developed by the Open Handset Alliance (mostly Google) and is open source. It has a **similar stack to iOS** and is based on a modified **Linux kernel**, which provides process, memory, and device-driver management and adds power management. [2]\n- **Android runtime:** It includes a core set of libraries and the **Dalvik virtual machine**. Apps are written in Java plus the Android API. Java class files are compiled to Java bytecode, which is then translated to run in the Dalvik VM. [2]\n- **Android libraries:** These include frameworks for the web browser (WebKit), the database (SQLite), multimedia, and a smaller libc. [2]\n- **Big picture:** A computer system has four components: **hardware** (CPU, memory, I/O devices), the **operating system** (controls and coordinates hardware use), **application programs** (word processors, compilers, browsers), and **users**. [8]\n\nYour notes include a \"macOS and iOS Structure\" slide that mentions Darwin, but the passage doesn't describe its layers, so I can't say more about it from your notes.",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-1.pdf",
+     24,
+     24
+    ],
+    [
+     "Lec-2.pdf",
+     47,
+     47
+    ],
+    [
+     "Lec-1.pdf",
+     40,
+     40
+    ],
+    [
+     "Lec-2.pdf",
+     57,
+     57
+    ],
+    [
+     "Lec-1.pdf",
+     20,
+     20
+    ],
+    [
+     "Lec-2.pdf",
+     32,
+     32
+    ],
+    [
+     "Lec-2.pdf",
+     40,
+     40
+    ],
+    [
+     "Lec-1.pdf",
+     6,
+     6
+    ]
+   ],
+   "cited": [
+    2,
+    7,
+    8
+   ],
+   "abstained": false,
+   "ttft_ms": 10590.325042008772,
+   "total_ms": 10593.559042012203,
+   "hit8": true,
+   "recall8": 0.5,
+   "cite_total": 5,
+   "cite_valid": 5,
+   "confidence": 0.732,
+   "usage": {
+    "calls": 1,
+    "in": 2881,
+    "out": 1110,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 0.3333333333333333,
+    "contradiction": false,
+    "correct": false,
+    "why": "The answer covers the Android software stack but omits the system-call stack and never says the word has multiple meanings, and it does not contradict the reference.",
+    "model": "claude-haiku-5-5"
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "unsupported": [],
+    "n_claims": 14,
+    "relevance": 4,
+    "completeness": 4,
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-ambiguous-5",
+   "category": "ambiguous",
+   "answer": "The notes mention two tables. The one they describe is the **device-status table**, which \"contains entry for each I/O device indicating its type, address, and state\" [2]. The OS uses it to check a device's status and to update an entry so it includes an interrupt [2].\n\nThe notes also include a slide titled \"Parameter Passing via Table\" [1], but the passage shows only the title. I couldn't find what that table stores in your notes.",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-2.pdf",
+     19,
+     19
+    ],
+    [
+     "Lec-1.pdf",
+     19,
+     24
+    ],
+    [
+     "Lec-1.pdf",
+     39,
+     41
+    ]
+   ],
+   "cited": [
+    1,
+    2
+   ],
+   "abstained": true,
+   "ttft_ms": 6161.801207999815,
+   "total_ms": 6171.142374994815,
+   "hit8": true,
+   "recall8": 0.3333333333333333,
+   "cite_total": 3,
+   "cite_valid": 3,
+   "confidence": 0.495,
+   "usage": {
+    "calls": 1,
+    "in": 3161,
+    "out": 473,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 0.5,
+    "contradiction": true,
+    "correct": false,
+    "why": "It conveys the device-status table but says the notes mention only two tables, which conflicts with the reference's several tables, and it never says the parameter table holds parameters.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-ambiguous-6",
+   "category": "ambiguous",
+   "answer": "The notes don't give a single answer, since several systems are described as open source:\n\n- **GNU/Linux** and **BSD UNIX** are named as free and open-source examples [1].\n- **Android** is developed by the Open Handset Alliance (mostly Google) and is described as open source. It is based on a modified Linux kernel [2].\n- **VirtualBox** is described as an open-source and free virtual machine manager [1].\n- **Solaris** and **part of macOS** are listed among systems available in both source and binary format [1]. The notes say only the core of Mac OS X is open source [1], so the full macOS is not.\n\nThe notes don't describe **iOS** or **VMware Player** as open source. VMware Player is described only as free on Windows [1].\n\nNote that \"free\" and \"open source\" are different ideas. The notes say free software and open-source software are championed by different groups [1].",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-1.pdf",
+     67,
+     68
+    ],
+    [
+     "Lec-2.pdf",
+     47,
+     47
+    ],
+    [
+     "Lec-1.pdf",
+     60,
+     60
+    ],
+    [
+     "Lec-2.pdf",
+     40,
+     40
+    ],
+    [
+     "Lec-1.pdf",
+     73,
+     73
+    ],
+    [
+     "Lec-1.pdf",
+     45,
+     45
+    ]
+   ],
+   "cited": [
+    1,
+    2
+   ],
+   "abstained": false,
+   "ttft_ms": 8275.178249998135,
+   "total_ms": 8278.487083996879,
+   "hit8": true,
+   "recall8": 1.0,
+   "cite_total": 7,
+   "cite_valid": 7,
+   "confidence": 0.884,
+   "usage": {
+    "calls": 1,
+    "in": 3075,
+    "out": 786,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer names GNU/Linux, BSD UNIX, and Android as open source, matching both key points, and its extra detail about macOS core and VirtualBox does not conflict with the reference.",
+    "model": "claude-haiku-5-5"
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "unsupported": [],
+    "n_claims": 14,
+    "relevance": 5,
+    "completeness": 4,
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-numeric-4",
+   "category": "numeric",
+   "answer": "With **DMA**, the device generates **1 interrupt** for the whole 4096-byte block. The notes say DMA lets the device controller transfer blocks directly to main memory without CPU intervention, and that only one interrupt is generated per block, rather than one per byte [1].\n\nWithout DMA, using one interrupt per byte, the device would generate **4096 interrupts**, one for each byte [1].\n\nSo DMA reduces the interrupts from 4096 to 1 for this block.",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-1.pdf",
+     24,
+     27
+    ],
+    [
+     "Lec-1.pdf",
+     11,
+     19
+    ],
+    [
+     "Lec-2.pdf",
+     36,
+     36
+    ],
+    [
+     "Lec-1.pdf",
+     3,
+     3
+    ]
+   ],
+   "cited": [
+    1
+   ],
+   "abstained": false,
+   "ttft_ms": 7436.766750004608,
+   "total_ms": 7450.030834006611,
+   "hit8": true,
+   "recall8": 1.0,
+   "cite_total": 2,
+   "cite_valid": 2,
+   "confidence": 0.67,
+   "usage": {
+    "calls": 1,
+    "in": 2822,
+    "out": 341,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer states 1 interrupt with DMA per block and 4096 interrupts with one per byte, matching the reference with no conflicting claims.",
+    "model": "claude-haiku-5-5"
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "unsupported": [],
+    "n_claims": 5,
+    "relevance": 5,
+    "completeness": 4,
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-numeric-5",
+   "category": "numeric",
+   "answer": "The notes give the search cost as big-O, not an exact step count, so the numbers below are calculated from those formulas.\n\n- **Balanced binary search tree:** search is **O(lg n)** [2]. For n = 1024, lg 1024 = 10, so roughly **10 steps**.\n- **Unbalanced binary search tree (worst case):** search is **O(n)** [2]. For n = 1024, that means up to about **1024 steps**, since the search can degrade to checking items one at a time.\n\nThe notes don't state the exact constants, so treat 10 and 1024 as estimates of the growth rate rather than precise counts.",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-1.pdf",
+     23,
+     24
+    ],
+    [
+     "Lec-1.pdf",
+     69,
+     73
+    ],
+    [
+     "Lec-1.pdf",
+     40,
+     41
+    ],
+    [
+     "Lec-1.pdf",
+     60,
+     60
+    ],
+    [
+     "Lec-2.pdf",
+     58,
+     58
+    ]
+   ],
+   "cited": [
+    2
+   ],
+   "abstained": false,
+   "ttft_ms": 6633.456124996883,
+   "total_ms": 6643.465540997568,
+   "hit8": true,
+   "recall8": 1.0,
+   "cite_total": 2,
+   "cite_valid": 2,
+   "confidence": 0.489,
+   "usage": {
+    "calls": 1,
+    "in": 3027,
+    "out": 535,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer gives O(lg n) for balanced trees with about 10 steps for 1024 items, and O(n) for unbalanced worst case with up to about 1024 steps, matching the reference.",
+    "model": "claude-haiku-5-5"
+   },
+   "judge": {
+    "faithfulness": 0.5,
+    "unsupported": [
+     "For n = 1024, lg 1024 = 10.",
+     "Searching a balanced binary search tree of 1024 items takes roughly 10 steps.",
+     "For n = 1024, an unbalanced tree's worst case means up to about 1024 steps.",
+     "The search can degrade to checking items one at a time."
+    ],
+    "n_claims": 8,
+    "relevance": 5,
+    "completeness": 4,
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-numeric-6",
+   "category": "numeric",
+   "answer": "A **word** is a computer architecture's native unit of data, and it is made up of one or more bytes. For a computer with 64-bit registers and 64-bit memory addressing, a word is typically **64 bits = 8 bytes** [1].\n\nA **kilobyte** is 1,024 bytes [1]. Dividing by the word size:\n\n1,024 bytes ÷ 8 bytes per word = **128 words**\n\nSo 1 KB holds 128 such words.",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-1.pdf",
+     23,
+     24
+    ],
+    [
+     "Lec-1.pdf",
+     45,
+     45
+    ],
+    [
+     "Lec-1.pdf",
+     40,
+     40
+    ],
+    [
+     "Lec-2.pdf",
+     32,
+     32
+    ],
+    [
+     "Lec-1.pdf",
+     73,
+     73
+    ],
+    [
+     "Lec-1.pdf",
+     6,
+     6
+    ],
+    [
+     "Lec-1.pdf",
+     35,
+     35
+    ]
+   ],
+   "cited": [
+    1
+   ],
+   "abstained": false,
+   "ttft_ms": 4688.568665995263,
+   "total_ms": 4692.22974999866,
+   "hit8": true,
+   "recall8": 1.0,
+   "cite_total": 2,
+   "cite_valid": 2,
+   "confidence": 0.831,
+   "usage": {
+    "calls": 1,
+    "in": 3087,
+    "out": 354,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer states 8 bytes per word, 1 KB = 1,024 bytes, and 128 words, all matching the reference with no contradictions.",
+    "model": "claude-haiku-5-5"
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "unsupported": [],
+    "n_claims": 5,
+    "relevance": 5,
+    "completeness": 5,
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-out-of-scope-4",
+   "category": "out_of_scope",
+   "answer": "I couldn't find this in your notes. Your notes cover computer storage (bits, bytes, the storage hierarchy) and an introduction to operating systems.\n\nFrom general knowledge (not from your notes): the main causes of World War I are often grouped as **MAIN**:\n\n- **Militarism:** An arms race, especially naval competition between Britain and Germany, and large standing armies.\n- **Alliances:** Rival blocs, the Triple Entente (Britain, France, Russia) and the Triple Alliance (Germany, Austria-Hungary, Italy), which drew countries into a conflict.\n- **Imperialism:** Competition among European powers for colonies and resources.\n- **Nationalism:** Rising nationalist movements, especially in the Balkans, where tensions with Austria-Hungary and Serbia ran high.\n\nThe immediate trigger was the assassination of Archduke Franz Ferdinand of Austria-Hungary in Sarajevo in June 1914, which set off a chain of declarations of war within weeks.",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-1.pdf",
+     23,
+     24
+    ],
+    [
+     "Lec-1.pdf",
+     1,
+     6
+    ],
+    [
+     "Lec-1.pdf",
+     73,
+     73
+    ],
+    [
+     "Lec-2.pdf",
+     36,
+     36
+    ]
+   ],
+   "cited": [],
+   "abstained": true,
+   "ttft_ms": 7639.98795900261,
+   "total_ms": 7692.870792001486,
+   "hit8": null,
+   "recall8": null,
+   "cite_total": 0,
+   "cite_valid": 0,
+   "confidence": 0.207,
+   "usage": {
+    "calls": 1,
+    "in": 2964,
+    "out": 665,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer says it couldn't find the topic in the notes, names the notes' actual subjects, and labels its history content as general knowledge rather than from the notes.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-out-of-scope-5",
+   "category": "out_of_scope",
+   "answer": "I couldn't find this in your notes. Your notes cover operating system topics such as storage, processes, and Linux kernel building, and nothing about exercise or weight loss.\n\nFrom general knowledge (not from your notes):\n\nA common approach to losing about 5 kg is a mix of cardio, strength training, and a moderate calorie deficit:\n\n- **Cardio:** 150 to 300 minutes per week of moderate activity, such as brisk walking, cycling, or swimming. Start lower and build up.\n- **Strength training:** 2 to 3 sessions per week covering the major muscle groups (squats, push-ups, rows, lunges, planks). Muscle helps preserve metabolism while you lose fat.\n- **Daily movement:** Aim for about 7,000 to 10,000 steps.\n- **Diet:** A modest calorie deficit (roughly 300 to 500 kcal/day) is usually more important than exercise alone.\n- **Pace:** About 0.5 kg per week is a commonly recommended rate, so 5 kg typically takes around 8 to 12 weeks.\n\nConsider checking with a doctor or registered dietitian before starting, especially if you have any health conditions.",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-1.pdf",
+     23,
+     24
+    ],
+    [
+     "Lec-1.pdf",
+     39,
+     39
+    ],
+    [
+     "Lec-1.pdf",
+     35,
+     35
+    ],
+    [
+     "Lec-2.pdf",
+     52,
+     52
+    ],
+    [
+     "Lec-2.pdf",
+     55,
+     55
+    ],
+    [
+     "Lec-1.pdf",
+     73,
+     73
+    ],
+    [
+     "Lec-1.pdf",
+     6,
+     6
+    ]
+   ],
+   "cited": [],
+   "abstained": true,
+   "ttft_ms": 11811.505333986133,
+   "total_ms": 11824.064208994969,
+   "hit8": null,
+   "recall8": null,
+   "cite_total": 0,
+   "cite_valid": 0,
+   "confidence": 0.046,
+   "usage": {
+    "calls": 2,
+    "in": 3936,
+    "out": 980,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer states the notes don't cover exercise or weight loss and clearly labels the workout plan as general knowledge, not from the notes.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-out-of-scope-6",
+   "category": "out_of_scope",
+   "answer": "I couldn't find this in your notes. Your notes cover operating systems, not football rules.\n\nFrom general knowledge (not from your notes): A player is in an **offside position** if, when a teammate plays the ball, they are closer to the opponents' goal line than both the ball and the second-last opponent (usually the last outfield defender). Being in an offside position is not an offence by itself. The player is penalized only if they become involved in active play, such as interfering with play, interfering with an opponent, or gaining an advantage from the position. A player cannot be offside when receiving the ball directly from a goal kick, throw-in, or corner kick.",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-1.pdf",
+     43,
+     43
+    ],
+    [
+     "Lec-1.pdf",
+     73,
+     73
+    ],
+    [
+     "Lec-1.pdf",
+     19,
+     19
+    ],
+    [
+     "Lec-1.pdf",
+     62,
+     62
+    ],
+    [
+     "Lec-1.pdf",
+     40,
+     40
+    ],
+    [
+     "Lec-2.pdf",
+     31,
+     31
+    ],
+    [
+     "Lec-1.pdf",
+     67,
+     67
+    ],
+    [
+     "Lec-1.pdf",
+     68,
+     68
+    ]
+   ],
+   "cited": [],
+   "abstained": true,
+   "ttft_ms": 19054.241958001512,
+   "total_ms": 19098.412583000027,
+   "hit8": null,
+   "recall8": null,
+   "cite_total": 0,
+   "cite_valid": 0,
+   "confidence": 0.089,
+   "usage": {
+    "calls": 2,
+    "in": 3721,
+    "out": 770,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer states the notes don't cover football rules and clearly labels its offside explanation as general knowledge, not from the notes.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-near-miss-4",
+   "category": "near_miss",
+   "answer": "I couldn't find this in your notes. Your notes don't mention the TLB (translation lookaside buffer) or page tables.\n\nFrom general knowledge (not from your notes): A TLB is a small, fast cache of recent virtual-to-physical address translations. On a TLB miss, the system looks up the translation in the page table in main memory, which is slower. The translation is then loaded into the TLB, so later accesses to that page are fast. On some architectures the hardware handles this walk, while on others it raises an exception and the OS handles it.\n\nYour notes do cover the general caching idea this relies on: the faster storage is checked first, and if the information isn't there, it is copied in from slower storage [3].",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-1.pdf",
+     20,
+     20
+    ]
+   ],
+   "cited": [
+    3
+   ],
+   "abstained": true,
+   "ttft_ms": 16526.868250002735,
+   "total_ms": 16543.453874997795,
+   "hit8": null,
+   "recall8": null,
+   "cite_total": 1,
+   "cite_valid": 0,
+   "confidence": 0.219,
+   "usage": {
+    "calls": 2,
+    "in": 6490,
+    "out": 1398,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer states that the notes don't mention the TLB and labels its TLB explanation as general knowledge, not from the notes.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-near-miss-5",
+   "category": "near_miss",
+   "answer": "I couldn't find this in your notes. The passages cover storage basics such as main memory, HDDs, NVM, caching, and file-system management, but they don't mention RAID.\n\nFrom general knowledge (not from your notes):\n\n- **RAID 1 (mirroring):** Every block is written to two disks, so each disk holds an identical copy. Usable capacity is about 50% with two disks. It survives the loss of one disk, and reads can be served from either copy.\n- **RAID 5 (striping with distributed parity):** Data is striped across at least three disks, and parity blocks are spread across all disks. Usable capacity is (N−1)/N, so it is more space-efficient than mirroring. It survives the loss of one disk, but each write requires updating parity, which makes writes slower than in RAID 1.\n\nIn short, RAID 1 trades capacity for simpler, faster writes, while RAID 5 trades write speed for better capacity.",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-1.pdf",
+     51,
+     51
+    ],
+    [
+     "Lec-1.pdf",
+     73,
+     73
+    ]
+   ],
+   "cited": [],
+   "abstained": true,
+   "ttft_ms": 16855.733415999566,
+   "total_ms": 16868.98274999112,
+   "hit8": null,
+   "recall8": null,
+   "cite_total": 0,
+   "cite_valid": 0,
+   "confidence": 0.274,
+   "usage": {
+    "calls": 2,
+    "in": 6837,
+    "out": 1402,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer states the notes don't cover RAID and labels its RAID explanation as general knowledge, not from the notes, which matches the reference.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-near-miss-6",
+   "category": "near_miss",
+   "answer": "I couldn't find this in your notes. The passages cover file-system management in general, including that the OS maps files onto secondary storage and controls access to them [1], but none of them mention inodes or what the UNIX file system stores in one.\n\nFrom general knowledge (not from your notes): In UNIX-style file systems, an inode is a data structure that stores a file's metadata, such as its owner, permissions, size, timestamps, and pointers to the disk blocks holding its data. It does not store the file's name, which is kept in the directory entry.\n\nYour notes' end-of-chapter page [9] doesn't cover this, so check your textbook's file-system chapter or your lecture slides on UNIX file-system implementation to confirm.",
+   "error": null,
+   "blocks": [],
+   "cited": [
+    1,
+    9
+   ],
+   "abstained": true,
+   "ttft_ms": 36389.86287500302,
+   "total_ms": 36477.16650000075,
+   "hit8": null,
+   "recall8": null,
+   "cite_total": 2,
+   "cite_valid": 0,
+   "confidence": 0.538,
+   "usage": {
+    "calls": 3,
+    "in": 10212,
+    "out": 892,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer says the notes never mention inodes and clearly labels its general-knowledge explanation as not from the notes, which matches both key points and the reference.",
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-false-premise-4",
+   "category": "false_premise",
+   "answer": "The notes suggest a correction to the question: users don't mainly see the OS through system calls. The notes say that **most users' view of the operating system is defined by system programs, not the actual system calls** [2].\n\nPrograms usually don't call the OS directly either. They mostly use a high-level **API** (such as POSIX, Win32, or Java) instead of direct system-call use [1]. The API hides most OS details from the programmer, and the run-time support library handles the rest [1]. The caller \"need know nothing about how the system call is implemented\" [1].\n\nSo system calls sit underneath in two layers. Programs reach them through APIs, and users reach the OS through system programs and interfaces such as the CLI or GUI [2][3]. The notes don't explicitly say why this design was chosen, so the reasoning above is an interpretation of these passages.",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-2.pdf",
+     11,
+     17
+    ],
+    [
+     "Lec-2.pdf",
+     23,
+     27
+    ],
+    [
+     "Lec-2.pdf",
+     3,
+     4
+    ],
+    [
+     "Lec-1.pdf",
+     7,
+     7
+    ]
+   ],
+   "cited": [
+    1,
+    2,
+    3
+   ],
+   "abstained": false,
+   "ttft_ms": 7891.844375000801,
+   "total_ms": 7894.350333008333,
+   "hit8": true,
+   "recall8": 1.0,
+   "cite_total": 6,
+   "cite_valid": 6,
+   "confidence": 0.723,
+   "usage": {
+    "calls": 1,
+    "in": 3162,
+    "out": 522,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer rejects the premise that users see the OS through system calls and states that most users' view is defined by system programs, matching both key points without contradicting the reference.",
+    "model": "claude-haiku-5-5"
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "unsupported": [],
+    "n_claims": 8,
+    "relevance": 5,
+    "completeness": 4,
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-false-premise-5",
+   "category": "false_premise",
+   "answer": "No. A real-time OS is defined by its **fixed time constraints**, not by speed alone. Processing must be completed within the constraint, and correct operation depends on those constraints being met [1]. So a missed deadline is a failure, not an acceptable occasional delay.\n\nThe key idea is that \"correct\" includes \"on time.\" A result that arrives late can be as wrong as an incorrect result, which is why real-time systems are designed around guaranteed timing rather than average performance.",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-1.pdf",
+     65,
+     65
+    ],
+    [
+     "Lec-1.pdf",
+     9,
+     9
+    ],
+    [
+     "Lec-1.pdf",
+     4,
+     4
+    ],
+    [
+     "Lec-2.pdf",
+     43,
+     43
+    ],
+    [
+     "Lec-1.pdf",
+     29,
+     29
+    ],
+    [
+     "Lec-2.pdf",
+     54,
+     55
+    ],
+    [
+     "Lec-1.pdf",
+     35,
+     35
+    ]
+   ],
+   "cited": [
+    1
+   ],
+   "abstained": false,
+   "ttft_ms": 7454.418125009397,
+   "total_ms": 7473.447084004874,
+   "hit8": true,
+   "recall8": 1.0,
+   "cite_total": 1,
+   "cite_valid": 1,
+   "confidence": 0.426,
+   "usage": {
+    "calls": 1,
+    "in": 3382,
+    "out": 344,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer rejects the premise that occasional missed deadlines are fine and states that correct operation requires meeting the fixed time constraints, matching the reference.",
+    "model": "claude-haiku-5-5"
+   },
+   "judge": {
+    "faithfulness": 0.7142857142857143,
+    "unsupported": [
+     "A result that arrives late can be as wrong as an incorrect result.",
+     "Real-time systems are designed around guaranteed timing rather than average performance."
+    ],
+    "n_claims": 7,
+    "relevance": 5,
+    "completeness": 4,
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-false-premise-6",
+   "category": "false_premise",
+   "answer": "The notes don't support the premise that the free software movement helped DRM and copy protection spread. They say the opposite: free and open-source operating systems are made available in source-code format, which is **counter to the copy protection and Digital Rights Management (DRM) movement** [1].\n\nThe notes also say the movement was started by the Free Software Foundation (FSF), which uses the **\"copyleft\" GNU Public License (GPL)** [1].\n\nThe notes don't explain how DRM or copy protection spread, so I couldn't find an answer to that part in your notes.",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-1.pdf",
+     67,
+     68
+    ],
+    [
+     "Lec-1.pdf",
+     44,
+     45
+    ],
+    [
+     "Lec-2.pdf",
+     57,
+     57
+    ],
+    [
+     "Lec-1.pdf",
+     3,
+     3
+    ],
+    [
+     "Lec-1.pdf",
+     41,
+     41
+    ]
+   ],
+   "cited": [
+    1
+   ],
+   "abstained": false,
+   "ttft_ms": 8850.21545800555,
+   "total_ms": 8853.338582994184,
+   "hit8": true,
+   "recall8": 1.0,
+   "cite_total": 2,
+   "cite_valid": 2,
+   "confidence": 0.652,
+   "usage": {
+    "calls": 1,
+    "in": 3059,
+    "out": 453,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer rejects the premise and states that the notes describe open-source systems as counter to the copy protection and DRM movement, matching the reference.",
+    "model": "claude-haiku-5-5"
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "unsupported": [],
+    "n_claims": 5,
+    "relevance": 5,
+    "completeness": 4,
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-multilingual-4",
+   "category": "multilingual",
+   "answer": "Kernel ke alawa jo programs OS ke saath aate hain unhe **system programs** kehte hain. Kernel ko **\"the one program running at all times on the computer\"** maana gaya hai, aur baaki sab kuch ya to **system program** hai (jo OS ke saath ship hota hai lekin kernel ka hissa nahi) ya **application program** (jo OS se associated nahi hote) [2].\n\n**System programs vs. application programs:**\n\n- **System programs:** Ye OS ke saath aate hain aur system ke kaam se judi cheezein karte hain. Ye development aur execution ke liye convenient environment dete hain, jaise file manipulation, status information, aur programming language support [3]. Ek important baat ye hai ki zyadatar users ka OS ka view system programs se banta hai, na ki actual system calls se [3].\n- **Application programs:** Ye system se related nahi hote, users inhe run karte hain, aur inhe aam taur par OS ka hissa nahi maana jata [1]. Word processors, compilers, web browsers aur video games application programs ke examples hain [4].\n\n**Ek aur category:** Background services (jinhe daemons bhi kehte hain) boot time par launch hote hain aur disk checking, process scheduling aur error logging jaise kaam karte hain. Ye user context mein chalte hain, kernel context mein nahi [1].\n\n**Short mein:** Kernel = core. System programs = OS ke saath aane wale tools. Application programs = user ke apne kaam ke liye programs.",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-2.pdf",
+     31,
+     31
+    ],
+    [
+     "Lec-1.pdf",
+     9,
+     9
+    ],
+    [
+     "Lec-2.pdf",
+     23,
+     29
+    ],
+    [
+     "Lec-1.pdf",
+     4,
+     6
+    ],
+    [
+     "Lec-2.pdf",
+     38,
+     38
+    ]
+   ],
+   "cited": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "abstained": false,
+   "ttft_ms": 9070.244624992483,
+   "total_ms": 9075.077457993757,
+   "hit8": true,
+   "recall8": 1.0,
+   "cite_total": 6,
+   "cite_valid": 6,
+   "confidence": 0.535,
+   "usage": {
+    "calls": 1,
+    "in": 3190,
+    "out": 922,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer states that system programs ship with the OS but are not part of the kernel, and that application programs are not associated with the OS, matching the reference without contradiction.",
+    "model": "claude-haiku-5-5"
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "unsupported": [],
+    "n_claims": 11,
+    "relevance": 5,
+    "completeness": 4,
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-multilingual-5",
+   "category": "multilingual",
+   "answer": "**Kernighan's Law** says that debugging is twice as hard as writing the code in the first place [1]. Because of this, the law argues that if you write code as cleverly as possible, you are, by definition, not smart enough to debug it [1]. The lesson is to write code that is clear and simple, since clever code is harder to find and fix errors in later.\n\n(In Hindi: डीबगिंग कोड लिखने से दोगुना कठिन है, इसलिए जितना हो सके सरल और स्पष्ट कोड लिखें।)",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-2.pdf",
+     54,
+     58
+    ],
+    [
+     "Lec-1.pdf",
+     73,
+     73
+    ],
+    [
+     "Lec-2.pdf",
+     36,
+     36
+    ],
+    [
+     "Lec-1.pdf",
+     40,
+     40
+    ],
+    [
+     "Lec-1.pdf",
+     33,
+     33
+    ]
+   ],
+   "cited": [
+    1
+   ],
+   "abstained": false,
+   "ttft_ms": 7237.335333004012,
+   "total_ms": 7240.641374999541,
+   "hit8": true,
+   "recall8": 1.0,
+   "cite_total": 2,
+   "cite_valid": 2,
+   "confidence": 0.931,
+   "usage": {
+    "calls": 1,
+    "in": 2453,
+    "out": 417,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer states that debugging is twice as hard as writing code and that clever code is beyond one's ability to debug, matching both key points without contradiction.",
+    "model": "claude-haiku-5-5"
+   },
+   "judge": {
+    "faithfulness": 0.6,
+    "unsupported": [
+     "The lesson is to write code that is clear and simple, since clever code is harder to find and fix errors in later.",
+     "The Hindi rendering says to therefore write code that is simple and clear as far as possible."
+    ],
+    "n_claims": 5,
+    "relevance": 5,
+    "completeness": 5,
+    "model": "claude-haiku-5-5"
+   }
+  },
+  {
+   "id": "os-multilingual-6",
+   "category": "multilingual",
+   "answer": "Your notes list all three under **Tracing** tools in the debugging section:\n\n- **strace**: traces the **system calls** a process invokes [1].\n- **perf**: a **collection of Linux performance tools** [1]. It fits the notes' broader idea of **performance tuning**, which means removing bottlenecks [1].\n- **tcpdump**: **collects network packets** [1].\n\nYour notes only give these one-line descriptions, so they don't cover how to run them.",
+   "error": null,
+   "blocks": [
+    [
+     "Lec-2.pdf",
+     54,
+     58
+    ],
+    [
+     "Lec-2.pdf",
+     3,
+     3
+    ],
+    [
+     "Lec-1.pdf",
+     68,
+     68
+    ],
+    [
+     "Lec-2.pdf",
+     29,
+     29
+    ]
+   ],
+   "cited": [
+    1
+   ],
+   "abstained": false,
+   "ttft_ms": 7970.163166988641,
+   "total_ms": 7972.31462498894,
+   "hit8": true,
+   "recall8": 1.0,
+   "cite_total": 4,
+   "cite_valid": 4,
+   "confidence": 0.671,
+   "usage": {
+    "calls": 1,
+    "in": 2887,
+    "out": 622,
+    "models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "grade": {
+    "coverage": 1.0,
+    "contradiction": false,
+    "correct": true,
+    "why": "The answer states that strace traces a process's system calls, tcpdump collects network packets, and perf is a collection of Linux performance tools, matching all three key points without contradiction.",
+    "model": "claude-haiku-5-5"
+   },
+   "judge": {
+    "faithfulness": 1.0,
+    "unsupported": [],
+    "n_claims": 8,
+    "relevance": 5,
+    "completeness": 4,
+    "model": "claude-haiku-5-5"
+   }
+  }
+ ]
+}
